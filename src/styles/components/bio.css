@@ -346,6 +346,20 @@ a.bio-cat-main:focus-visible {
   margin-bottom: 0.5rem;
 }
 
+.bio-art-card-variant {
+  display: inline-block;
+  margin-left: 0.45em;
+  padding: 0.04em 0.35em;
+  border: 1px solid var(--color-primary);
+  border-radius: 2px;
+  font-family: var(--font-sans-serif);
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  vertical-align: middle;
+}
+
 .bio-art-card-desc {
   font-family: var(--font-serif);
   font-size: 1.25rem;

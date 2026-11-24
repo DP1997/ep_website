@@ -241,7 +241,7 @@ const allWorksSorted = [...allWorks].sort(compareWorks);
                             </div>
                           )}
                           <div class="bio-art-card-year">{item.data.date}</div>
-                          <div class="bio-art-card-title">{item.data.title}{item.data.dim && <span class="bio-art-card-dim">dim</span>}</div>
+                          <div class="bio-art-card-title">{item.data.title}<span class:list={['bio-art-card-variant', item.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{item.data.dim ? 'B' : 'A'}</span></div>
                           {item.data.location && <div class="bio-art-card-location">{item.data.location}</div>}
                           {item.data.short && <div class="bio-art-card-desc">{item.data.short}</div>}
                         </a>
@@ -317,7 +317,7 @@ const allWorksSorted = [...allWorks].sort(compareWorks);
                     </div>
                   )}
                   <div class="bio-art-card-year">{item.data.date}</div>
-                  <div class="bio-art-card-title">{item.data.title}{item.data.dim && <span class="bio-art-card-dim">dim</span>}</div>
+                  <div class="bio-art-card-title">{item.data.title}<span class:list={['bio-art-card-variant', item.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{item.data.dim ? 'B' : 'A'}</span></div>
                   {item.data.location && <div class="bio-art-card-location">{item.data.location}</div>}
                   {item.data.short && <div class="bio-art-card-desc">{item.data.short}</div>}
                 </a>
