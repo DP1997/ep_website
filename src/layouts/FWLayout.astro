@@ -288,7 +288,7 @@ const img = getSingleImage(frontmatter.image_dir);
               <Image src={prevImg} alt="" width={400} sizes="280px" loading="lazy" />
             </span>
             <span class="bio-art-card-year">{prevWork!.data.date || '–'}</span>
-            <span class="bio-art-card-title">{prevWork!.data.title}<span class:list={['bio-art-card-variant', prevWork!.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{prevWork!.data.dim ? 'B' : 'A'}</span></span>
+            <span class="bio-art-card-title">{prevWork!.data.title}</span>
             {prevWork!.data.location && (
               <span class="bio-art-card-location">{prevWork!.data.location}</span>
             )}
@@ -304,7 +304,7 @@ const img = getSingleImage(frontmatter.image_dir);
               <Image src={nextImg} alt="" width={400} sizes="280px" loading="lazy" />
             </span>
             <span class="bio-art-card-year">{nextWork!.data.date || '–'}</span>
-            <span class="bio-art-card-title">{nextWork!.data.title}<span class:list={['bio-art-card-variant', nextWork!.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{nextWork!.data.dim ? 'B' : 'A'}</span></span>
+            <span class="bio-art-card-title">{nextWork!.data.title}</span>
             {nextWork!.data.location && (
               <span class="bio-art-card-location">{nextWork!.data.location}</span>
             )}
