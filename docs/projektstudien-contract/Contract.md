@@ -1,6 +1,6 @@
 # Contract — Kunst-Layout-Vertrag
 
-**Version:** 3.5.1 (normativ: Optimierung mit Nachweis; Meta-Zentrierung nur zwischen Inhalt; Band-Copy-Spalten)
+**Version:** 3.6.0 (normativ: Optimierung mit Nachweis; Hero optional und viewport-gebunden; Meta-Zentrierung nur zwischen Inhalt; Band-Copy-Spalten)
 **Stand:** 22.11.2026
 **Goldstandard:** 8 Projektstudien-Seiten (PDF-Rekonstruktion) + 16 KAB-Projekte (Inventar) + 3 Vertrags-Tests (Bademaxx, Aufbruch, Regenwald).
 **Zweck:** ein generischer, maschinen- und menschenlesbarer Gestaltungsvertrag, mit dem KI oder Mensch **Kunst- und Bauprojekte** nach denselben Prinzipien layouten kann — nicht nur Projektstudien.
@@ -403,6 +403,8 @@ Gilt für alle KAB-Seiten (`kabp`, `kabs`, Basis **und** Dim). Ergänzt A2/A3/A5
 
 ### 18.2 A12 — Hero-Dominanz & Viewport
 - Der Hero ist das **flächengrößte** Bild: Hero-Fläche ≥ 1,3 × jedes andere Bild (Ziel 1,4×).
+- **Hero ist optional:** Ein Werk darf ohne Hero layouten; dann tragen die Details und die Copy die Komposition.
+- **Hero-Viewport-Fit (MUSS):** Wenn ein Hero vorhanden ist, wird seine Fläche maximiert, solange **Hero + Titel + Subtitel (Description)** gleichzeitig im Ziel-Viewport (1920×953) sichtbar bleiben. Der Hero darf dafür kompakt skaliert werden; kein Crop, keine Verzerrung.
 - Der Hero darf kompakt skaliert werden; Dichte hat Vorrang vor „Hero füllt den Viewport".
 - **Viewport (MUSS):** Jedes Bild passt bei 100 % Zoom vollständig in den Viewport (gerenderte Höhe ≤ 100 svh).
 - `hero_fit` ist Default: `W = min(82vw, 100svh · fitAR)`; `fitAR` = Minimum über alle Bildrollen (Hero, Zeilen, `copy_image`).

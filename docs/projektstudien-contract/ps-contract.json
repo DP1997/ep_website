@@ -1,5 +1,5 @@
 {
-  "version": "3.5.1",
+  "version": "3.6.0",
   "status": "gold-standard",
   "reference": "docs/projektstudien-contract/Contract.md (normativ)",
   "unit": {
@@ -186,6 +186,9 @@
   "thresholds": {
     "heroShare": 1.3,
     "heroShareTarget": 1.4,
+    "heroOptional": true,
+    "heroViewportFit": true,
+    "heroViewport": [1920, 953],
     "typeFloor": 12,
     "arrowSize": 44,
     "frameMargin": "3 % client beidseitig",
@@ -263,6 +266,8 @@
     "IRONCLAD: Width first - Blatt waechst zuerst in die Breite; Verengung nur durch Bild-Constraint (§18.1)",
     "IRONCLAD: jedes Bild passt bei 100 % Zoom vollstaendig in den Viewport (Hoehe <= 100svh)",
     "IRONCLAD: Hero ist das flaechengroesste Bild (>= 1.3x jedes andere, Ziel 1.4x) - auch bei Band-Layouts (§18.2)",
+    "IRONCLAD: Hero ist optional; ohne Hero tragen Details und Copy die Komposition (§18.2)",
+    "IRONCLAD: Wenn Hero vorhanden: Flaeche maximieren, solange Hero + Titel + Subtitel (Description) gemeinsam im Ziel-Viewport 1920x953 sichtbar bleiben; kein Crop/Verzerrung (§18.2)",
     "IRONCLAD: Copy-Zeile uebernimmt das Spaltenraster der Bildzeile; Meta unter schmaler, Body unter breiter Spalte (§18.3)",
     "SOFT: Meta-Ink-Ziel 0.75 (Diagnose); Flushness hat Vorrang (§18.4)",
     "IRONCLAD: Meta-/Textfeld oben und unten buendig mit seiner Zeile/Zelle; spannende Felder werden gestreckt, F5 entfaellt (§18.4)",

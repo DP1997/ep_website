@@ -262,7 +262,7 @@
   margin: 0 0 calc(var(--gap) + var(--slack-title, 0px));
 }
 
-.wc-dim-badge {
+.wc-variant-badge {
   display: inline-block;
   margin-left: 0.6em;
   padding: 0.08em 0.45em;

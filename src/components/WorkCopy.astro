@@ -31,7 +31,7 @@ const { frontmatter, dim, variant = 'stacked', style, aside = null, asideCol, as
 <div class:list={['wc-copy', `wc-copy--${variant}`, copyClass]} style={style}>
   <div class="wc-meta">
     <h1 class="wc-title">
-      {frontmatter.title}{dim && <>{' '}<span class="wc-dim-badge">dim</span></>}
+      {frontmatter.title}{' '}<span class:list={['wc-variant-badge', dim ? 'wc-variant-badge--b' : 'wc-variant-badge--a']}>{dim ? 'B' : 'A'}</span>
     </h1>
     {frontmatter.description && <p class="wc-desc">{frontmatter.description}</p>}
     <div class="wc-labels">
