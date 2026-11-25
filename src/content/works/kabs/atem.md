@@ -12,6 +12,24 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
+optimization:
+  status: optimized
+  viewport: [1920, 953]
+  candidates:
+    - id: base
+      pattern: base
+      fill: 0.8269
+      chosen: true
+    - id: kompakt
+      pattern: kompakt
+      fill: 0.7956
+    - id: heroleft
+      pattern: heroleft
+      fill: 0.7629
+  search:
+    grid: contract-v3.6.0-kabs-a-1920x953
+    evaluated: 10
+    exhausted: true
 ---
 
 Zwei Fenster stehen sich gegenüber, und sie sprechen verschiedene Sprachen. Das linke ist warm – ein tiefes, körperliches Rot, das die Fläche füllt und drängt, durchzogen von Grün und Blau wie von Adern. Das rechte ist kühl – Blaugrün, fließend, transparent, mit einer Leichtigkeit, die das andere nicht hat. Beide sind groß, beide füllen den Raum. Und beide brauchen einander, um vollständig zu sein.

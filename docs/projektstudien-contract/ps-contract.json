@@ -235,14 +235,14 @@
       "paragraph", "paragraph-dim", "platine", "platine-dim",
       "regenwald", "regenwald-dim", "säulen",
       "scribere", "scribere-dim", "villa_fuss", "villa_fuss-dim",
-      "atem", "atem-dim", "dornenkrone", "dornenkrone-dim",
-      "durchbruch", "durchbruch-dim", "ecce_homo", "ecce_homo-dim",
-      "ernte", "ernte-dim", "glied", "glied-dim",
-      "himmelsband", "himmelsband-dim", "himmelspforten", "himmelspforten-dim",
-      "lot", "lot-dim", "maria", "maria-dim",
-      "nimm", "nimm-dim", "quell", "quell-dim",
-      "schichtungen", "schichtungen-dim", "schwelle", "schwelle-dim",
-      "weite", "weite-dim", "zeichen", "zeichen-dim"
+      "atem-dim", "dornenkrone-dim",
+      "durchbruch-dim", "ecce_homo-dim",
+      "ernte-dim", "glied-dim",
+      "himmelsband-dim", "himmelspforten-dim",
+      "lot-dim", "maria-dim",
+      "nimm-dim", "quell-dim",
+      "schichtungen-dim", "schwelle-dim",
+      "weite-dim", "zeichen-dim"
     ]
   },
   "rules": [

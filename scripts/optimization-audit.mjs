@@ -24,7 +24,8 @@ function files(dir) {
 }
 
 function frontmatter(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const clean = text.replace(/^\uFEFF/, '');
+  const m = clean.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   return m ? load(m[1]) : null;
 }
 

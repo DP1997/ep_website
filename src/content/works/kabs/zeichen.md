@@ -12,6 +12,25 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Bürgerhaus']
   material: ['Glas']
+layout_mode: 'duo'
+optimization:
+  status: optimized
+  viewport: [1920, 953]
+  candidates:
+    - id: duo
+      pattern: duo
+      fill: 0.8027
+      chosen: true
+    - id: portraitgrid
+      pattern: portraitgrid
+      fill: 0.7049
+    - id: band
+      pattern: band
+      fill: 0.6832
+  search:
+    grid: contract-v3.6.0-kabs-a-1920x953
+    evaluated: 10
+    exhausted: true
 ---
 
 Drei schmale Fenster, hoch oben zwischen Wand und Decke – kaum zu übersehen, und doch nicht aufdringlich. Die Fusinggläser, je etwa 50 × 180 cm, sitzen dort wo der Raum aufhört und das Licht beginnt. Von unten betrachtet wirken sie wie Zeichen, die jemand hinterlassen hat: knapp, präzise, unübersetzbar.

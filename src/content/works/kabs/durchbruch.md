@@ -13,6 +13,24 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
+optimization:
+  status: optimized
+  viewport: [1920, 953]
+  candidates:
+    - id: base
+      pattern: base
+      fill: 0.8228
+      chosen: true
+    - id: mosaic4
+      pattern: mosaic4
+      fill: 0.8228
+    - id: threecol
+      pattern: threecol
+      fill: 0.7783
+  search:
+    grid: contract-v3.6.0-kabs-a-1920x953
+    evaluated: 10
+    exhausted: true
 ---
 
 Die Geometrie gibt den Rahmen vor – strenge Rechtecke, klare Diagonalen, das Raster der Bleifassung. Und dann brechen die Formen hindurch. Organisch, farbig, unaufhaltsam. Echtantik- und Strukturgläser, bemalt und geätzt, drängen sich gegen die Ordnung – nicht um sie zu zerstören, sondern um sie lebendig zu machen.

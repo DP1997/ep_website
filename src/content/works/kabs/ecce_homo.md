@@ -13,6 +13,25 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Plexiglas']
+layout_mode: 'duo'
+optimization:
+  status: optimized
+  viewport: [1920, 953]
+  candidates:
+    - id: base
+      pattern: base
+      fill: 0.7953
+    - id: duo
+      pattern: duo
+      fill: 0.8721
+      chosen: true
+    - id: kompakt
+      pattern: kompakt
+      fill: 0.6784
+  search:
+    grid: contract-v3.6.0-kabs-a-1920x953
+    evaluated: 10
+    exhausted: true
 ---
 
 Eine studentische Gemeinschaftsarbeit, entstanden anlässlich des 17. Evangelischen Kirchentages: Mehrere fragmentierte Plexiglasspiegel, an die Fassade der Katharinenkirche montiert, mitten im Strom der Frankfurter Innenstadt.

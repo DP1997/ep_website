@@ -13,6 +13,25 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
+layout_mode: 'kompakt'
+optimization:
+  status: optimized
+  viewport: [1920, 953]
+  candidates:
+    - id: base
+      pattern: base
+      fill: 0.7461
+    - id: kompakt
+      pattern: kompakt
+      fill: 0.8629
+      chosen: true
+    - id: portraitgrid
+      pattern: portraitgrid
+      fill: 0.7976
+  search:
+    grid: contract-v3.6.0-kabs-a-1920x953
+    evaluated: 10
+    exhausted: true
 ---
 
 Die große Glaswand teilt den Raum ohne ihn zu verschließen. Das Licht fällt durch sie hindurch, gebrochen und gefiltert, und verwandelt die Fläche in etwas Schwebendes. Diagonale Bewegungen durchziehen das Glas, goldene Akzente setzen Ruhepunkte. Die Wand spricht nicht – sie hält.

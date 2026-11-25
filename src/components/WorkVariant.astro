@@ -22,7 +22,8 @@ interface Props {
     stack_copy_swapped?: boolean;
     stack_swap_columns?: boolean;
     band_narrow_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -316,7 +317,11 @@ const impulsDimHeroHcqw = 32 / impulsPortraitAR;
 // 'kompakt': Hero | Copy in einer Zeile, Details in Zeilen darunter.
 // 'stack':   Hero links ueber alle Zeilen, Details rechts gestapelt, Copy unten.
 // 'reihen':  Hero, Copy, dann jedes Detail in einer eigenen Zeile.
-const dimMode = dim ? frontmatter.dim_layout : undefined;
+const dimMode = import.meta.env.DEV
+  ? (new URL(Astro.request.url).searchParams.get('layout_mode') as typeof frontmatter.layout_mode) ?? frontmatter.layout_mode ?? (dim ? frontmatter.dim_layout : undefined)
+  : frontmatter.layout_mode ?? (dim ? frontmatter.dim_layout : undefined);
+const duoHeroAR = heroImg ? arOf(heroImg) : 1;
+const duoDetailAR = gallery[0] ? arOf(gallery[0].img) : 1;
 const dimCropOf = (g: { img: ImageMetadata; index: number }) =>
   frontmatter.dim_crops?.[String(g.index)] ?? arOf(g.img);
 const dimStackHeroAR = heroImg
@@ -644,6 +649,36 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <slot />
       </WorkCopy>
     </>
+  ) : dimMode === 'duo' ? (
+    <>
+      <div style="display: flex; flex-direction: column; gap: var(--gap);">
+        {heroImg && (
+          <WorkFigure
+            img={heroImg}
+            alt={frontmatter.title}
+            index={0}
+            figureClass="wc-hero"
+            style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
+            eager
+            sizes="(min-width: 741px) 92vw, 94vw"
+            widths={[800, 1200, 1600, 2000]}
+          />
+        )}
+        {gallery.slice(0, 1).map((g) => (
+          <WorkFigure
+            img={g.img}
+            alt={`${frontmatter.title} — Bild ${g.index}`}
+            index={g.index}
+            style={`width: min(97%, calc(100svh * ${duoDetailAR} * 0.97)); align-self: flex-end;`}
+            sizes="(min-width: 741px) 90vw, 92vw"
+            widths={[800, 1200, 1600, 2000]}
+          />
+        ))}
+      </div>
+      <WorkCopy frontmatter={frontmatter} dim={dim} variant="wide">
+        <slot />
+      </WorkCopy>
+    </>
   ) : dimMode === 'kompakt' ? (
     <>
       <div
@@ -685,6 +720,39 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         </div>
       ))}
     </>
+  ) : dimMode === 'portraitgrid' ? (
+    <div style="display: flex; flex-direction: column; gap: var(--gap); max-width: min(100%, 1285px); margin-inline: auto;">
+      {heroImg && (
+        <WorkFigure
+          img={heroImg}
+          alt={frontmatter.title}
+          index={0}
+          figureClass="wc-hero"
+          eager
+          sizes="(min-width: 741px) 67vw, 92vw"
+          widths={[800, 1200, 1600]}
+        />
+      )}
+      <WorkCopy
+        frontmatter={frontmatter}
+        dim={dim}
+        variant="split"
+        style="grid-template-columns: 40% minmax(0, 1fr); --meta-col: 1 / 2; --body-col: 2 / -1;"
+      >
+        <slot />
+      </WorkCopy>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap);">
+        {gallery.map((g) => (
+          <WorkFigure
+            img={g.img}
+            alt={`${frontmatter.title} — Bild ${g.index}`}
+            index={g.index}
+            sizes="(min-width: 741px) 33vw, 46vw"
+            widths={[600, 900, 1200]}
+          />
+        ))}
+      </div>
+    </div>
   ) : dimMode === 'stack' ? (
     <>
       <div
