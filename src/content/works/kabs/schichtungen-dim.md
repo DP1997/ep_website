@@ -13,6 +13,7 @@ tags:
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
+dim_layout: mosaic4
 variant_of: 'schichtungen'
 sortOrder: 2007.5
 ---

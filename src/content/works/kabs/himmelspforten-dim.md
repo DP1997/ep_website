@@ -14,6 +14,7 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
+dim_layout: portraitgrid
 variant_of: 'himmelspforten'
 sortOrder: -0.5
 ---

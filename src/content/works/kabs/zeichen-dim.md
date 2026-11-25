@@ -13,6 +13,8 @@ tags:
   gebaeudetyp: ['Bürgerhaus']
   material: ['Glas']
 dim: true
+dim_layout: kompakt
+copy_align: bottom
 variant_of: 'zeichen'
 sortOrder: 2002.5
 ---

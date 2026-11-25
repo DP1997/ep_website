@@ -14,6 +14,8 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
+dim_layout: kompakt
+copy_align: bottom
 variant_of: 'maria'
 sortOrder: 1999.5
 ---

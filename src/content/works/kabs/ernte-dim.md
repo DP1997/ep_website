@@ -13,6 +13,8 @@ tags:
   gebaeudetyp: ['Pflegeheim']
   material: ['Glas']
 dim: true
+dim_layout: kompakt
+copy_align: bottom
 variant_of: 'ernte'
 sortOrder: 1993.5
 ---

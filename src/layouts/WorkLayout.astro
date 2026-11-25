@@ -16,11 +16,12 @@ interface Props {
     client?: string;
     image_layout: string;
     image_dir: string;
+    exclude_images?: number[];
     lightbox_max?: boolean;
     dim?: boolean;
     variant_of?: string;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow';
   };
   category?: string;
   slug?: string;
@@ -94,9 +95,10 @@ for (const [key, mod] of Object.entries(allImages)) {
 const ordered = [...byIndex.entries()]
   .sort((a, b) => a[0] - b[0])
   .map(([index, v]) => ({ index, img: v.img }));
-const heroEntry = ordered.find((e) => e.index === 1) ?? ordered[0] ?? null;
+const visible = ordered.filter((e) => !frontmatter.exclude_images?.includes(e.index));
+const heroEntry = visible.find((e) => e.index === 1) ?? visible[0] ?? null;
 const heroImg = heroEntry?.img ?? null;
-const gallery = ordered
+const gallery = visible
   .filter((e) => e !== heroEntry)
   .map(({ index, img }) => ({ img, index }));
 

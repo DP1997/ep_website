@@ -7,6 +7,7 @@ date: "1992"
 client: 'Bischoefl. Bauamt Mainz (MZ)'
 image_layout: "1-4w"
 image_dir: 'durchbruch'
+exclude_images: [2, 3]
 hero_fit: true
 tags:
   kategorie: ['Kunst am Bau']
@@ -14,6 +15,7 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
+dim_layout: duorow
 variant_of: 'durchbruch'
 sortOrder: 1991.5
 ---

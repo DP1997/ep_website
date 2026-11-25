@@ -13,6 +13,8 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
+dim_layout: kompakt
+copy_align: bottom
 variant_of: 'glied'
 sortOrder: 1994.5
 ---

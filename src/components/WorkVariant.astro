@@ -22,8 +22,8 @@ interface Props {
     stack_copy_swapped?: boolean;
     stack_swap_columns?: boolean;
     band_narrow_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -675,9 +675,43 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           />
         ))}
       </div>
-      <WorkCopy frontmatter={frontmatter} dim={dim} variant="wide">
+      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
+    </>
+  ) : dimMode === 'duorow' ? (
+    <>
+      {heroImg && (
+        <WorkFigure
+          img={heroImg}
+          alt={frontmatter.title}
+          index={0}
+          figureClass="wc-hero"
+          style="width: 100%;"
+          eager
+          sizes="(min-width: 741px) 92vw, 94vw"
+          widths={[800, 1200, 1600, 2000]}
+        />
+      )}
+      <WorkCopy
+        frontmatter={frontmatter}
+        dim={dim}
+        variant="wide"
+        style="margin-top: calc(-1 * var(--gap));"
+      >
+        <slot />
+      </WorkCopy>
+      <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(gallery)};`}>
+        {gallery.map((g) => (
+          <WorkFigure
+            img={g.img}
+            alt={`${frontmatter.title} — Bild ${g.index}`}
+            index={g.index}
+            sizes="(min-width: 741px) 45vw, 92vw"
+            widths={[800, 1200, 1600, 2000]}
+          />
+        ))}
+      </div>
     </>
   ) : dimMode === 'kompakt' ? (
     <>

@@ -249,6 +249,15 @@
   margin-bottom: auto;
 }
 .wc[data-copy-align='bottom'] .wc-copy--stacked .wc-body { margin-top: auto; }
+.wc[data-copy-align='bottom'] .wc-copy--wide .wc-body,
+.wc[data-copy-align='bottom'] .wc-copy--split .wc-body,
+.wc[data-copy-align='bottom'] .wc-copy--heroleft .wc-body { justify-content: flex-end; }
+
+/* Bündigkeit: Hero-Unterkante und Textfeld-Unterkante enden auf derselben Kante. */
+.wc-top > .wc-hero,
+.wv-heroside > .wc-hero,
+.wc[data-layout='dim'] .wv-heroside > div > .wc-hero { align-self: end; }
+.wc[data-layout='dim'] .wv-heroside > div { justify-content: flex-end; }
 
 .wc-title {
   font-family: var(--font-serif);

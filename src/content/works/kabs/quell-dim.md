@@ -14,6 +14,7 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Textil']
 dim: true
+dim_layout: stack
 variant_of: 'quell'
 sortOrder: 1999.5
 ---

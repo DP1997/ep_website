@@ -13,6 +13,8 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
+dim_layout: kompakt
+copy_align: bottom
 variant_of: 'lot'
 sortOrder: -0.5
 ---

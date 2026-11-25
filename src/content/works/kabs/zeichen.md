@@ -19,7 +19,7 @@ optimization:
   candidates:
     - id: duo
       pattern: duo
-      fill: 0.8027
+      fill: 0.8196
       chosen: true
     - id: portraitgrid
       pattern: portraitgrid

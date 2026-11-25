@@ -23,7 +23,7 @@ optimization:
       fill: 0.7953
     - id: duo
       pattern: duo
-      fill: 0.8721
+      fill: 0.8263
       chosen: true
     - id: kompakt
       pattern: kompakt
