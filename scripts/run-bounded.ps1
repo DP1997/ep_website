@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 
 if (-not $WorkDir) { $WorkDir = (Get-Location).Path }
 # Log-Ablage im Arbeitsverzeichnis (globale AGENTS.md-Regel), nicht in %TEMP%.
-if (-not $LogDir) { $LogDir = Join-Path (Split-Path $PSScriptRoot -Parent) '.logs' }
+if (-not $LogDir) { $LogDir = Join-Path $WorkDir '.logs' }
 
 if (-not (Test-Path -LiteralPath $LogDir)) {
   New-Item -ItemType Directory -Path $LogDir -Force | Out-Null

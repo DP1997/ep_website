@@ -37,9 +37,12 @@ $root = Split-Path $PSScriptRoot -Parent
 # npm-Shim `node_modules\.bin\astro.cmd` -> `..\astro\bin\astro.mjs`), aber
 # keinen fremden Worktree (`...\worktree\projektstudien\...`).
 $script:RootPrefix = $root + '\'
-$script:AstroBinPath = Join-Path $root 'node_modules\astro\bin\astro.mjs'
 $pidFile = Join-Path $root ".dev-$Port.pid"
-$logDir = Join-Path $root '.logs'
+# Laufzeit-Logs des Dev-Servers ausserhalb des Projektwurzelbaums: der
+# Astro-Watcher beobachtet den Projektroot und wuerde auf jede Logzeile
+# reagieren. Der Bounded-Runner legt seine Logs dagegen in .logs/ im
+# Arbeitsverzeichnis ab (globale AGENTS.md-Regel).
+$logDir = Join-Path $env:TEMP 'opencode'
 $worktreeName = Split-Path $root -Leaf
 $outLog = Join-Path $logDir "dev-$worktreeName-$Port.out.log"
 $errLog = Join-Path $logDir "dev-$worktreeName-$Port.err.log"
@@ -81,11 +84,17 @@ function Get-ListenerPid([int]$PortNumber) {
 }
 
 function Get-ProcessCommandLine([int]$ProcessId) {
-  # $null = Abfrage fehlgeschlagen (unbekannt), '' = Prozess existiert nicht.
+  # '' = Prozess existiert nicht (belegt), $null = Zustand unbekannt.
+  # Get-Process ist der schnelle Liveness-Nachweis; die CIM-Abfrage liefert
+  # die Kommandozeile. Ein Fehler in der Abfrage darf NICHT wie "Prozess
+  # weg" aussehen - sonst wuerde stop einen laufenden Server melden.
+  if (-not (Get-Process -Id $ProcessId -ErrorAction SilentlyContinue)) { return '' }
   try {
-    $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $ProcessId" -ErrorAction SilentlyContinue
-    if ($null -eq $proc) { return '' }
-    return [string]$proc.CommandLine
+    $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $ProcessId" -ErrorAction Stop
+    if ($null -eq $proc) { return $null }
+    $cmdLine = [string]$proc.CommandLine
+    if ([string]::IsNullOrWhiteSpace($cmdLine)) { return $null }
+    return $cmdLine
   }
   catch { return $null }
 }
@@ -206,9 +215,9 @@ function Stop-Server {
     Write-Host "stopped port=$Port (pid $target laeuft nicht mehr)"
     return 0
   }
-  if ($cmdLine -notmatch 'astro\.mjs' -and $cmdLine -notmatch 'node') {
+  if ($cmdLine -notmatch 'astro\.mjs') {
     if ($source -eq 'pidfile') { Clear-Pid }
-    Write-Host "ABGELEHNT port=$Port pid=$target (fremder Prozess, nicht beendet)"
+    Write-Host "ABGELEHNT port=$Port pid=$target (kein Astro-Server, nicht beendet)"
     return 1
   }
   if (-not $cmdLine.Contains($script:RootPrefix)) {

@@ -121,7 +121,30 @@ Ports treffen kann.
   *"Dev server already running at http://localhost:4322 (pid 27024)"* zurueck
   und blockiert **nicht**.
 
+## H10 — Zwei Astro-Instanzen teilen den Content-Store (BEKANNTE EINSCHRAENNKUNG)
+
+Der Selbsttest startet eine zweite Astro-Instanz (Port 4399) im **selben
+Projektroot** (Worktree). Beide Instanzen teilen `.astro/data-store.json`
+und `.astro/collections`. Messung: die Session-Instanz (4322) meldet
+danach *"Astro config changed → Clearing content store → Re-optimizing
+dependencies"* und startet den Content-Layer neu — sie bleibt lauffaehig,
+verliert aber kurz den Cache.
+
+Konsequenz: Der Selbsttest ist technisch korrekt (5/5 gruen), aber er
+beruehrt den Cache der Session-Instanz. Astro bietet keine CLI-Option fuer
+einen eigenen `cacheDir` pro Instanz; eine Isolation gaenge nur ueber ein
+eigenes Projekt-Root (Kopie + Junction auf `node_modules`). Bewusst nicht
+umgesetzt: der Aufwand (Projektkopie im Test) steht nicht im Verhaeltnis zum
+Nutzen (Cache wird neu aufgebaut, keine Fehlfunktion).
+
+Zusaetzlich: Laufzeit-Logs des Dev-Servers liegen **ausserhalb** des
+Projektroots (`%TEMP%\opencode`), damit der Astro-Watcher nicht auf jede
+Logzeile reagiert. Der Bounded-Runner legt seine (kurzlebigen) Logs dagegen
+in `.logs/` im Arbeitsverzeichnis ab - globale AGENTS.md-Regel
+("Arbeitsverzeichnis = Standardablage, nicht in %TEMP%").
+
 ## Konsequenz fuer den Fix
+
 
 1. Der generische Runner (`scripts/run-bounded.ps1`) muss **jede** Kommandozeile
    hart begrenzen (Exit 124) — unabhaengig davon, ob der Aufruf im Skript oder
