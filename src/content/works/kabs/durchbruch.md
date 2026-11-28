@@ -8,7 +8,7 @@ client: 'Bischoefl. Bauamt Mainz (MZ)'
 image_layout: "1-4w"
 image_dir: 'durchbruch'
 exclude_images: [2, 3]
-layout_mode: 'brow'
+layout_mode: 'brow2'
 stack_swap_columns: true
 hero_fit: true
 tags:

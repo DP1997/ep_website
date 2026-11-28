@@ -13,7 +13,7 @@ tags:
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
-dim_layout: mosaic4
+dim_layout: brow
 variant_of: 'himmelsband'
 sortOrder: 2016.5
 ---

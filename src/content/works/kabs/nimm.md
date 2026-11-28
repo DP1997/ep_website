@@ -7,7 +7,7 @@ date: "2000"
 client: 't.b.d.'
 image_layout: "1-4"
 image_dir: 'nimm'
-layout_mode: 'brow'
+layout_mode: 'brow2'
 copy_align: bottom
 tags:
   kategorie: ['Kunst am Bau']

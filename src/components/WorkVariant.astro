@@ -22,8 +22,8 @@ interface Props {
     stack_copy_swapped?: boolean;
     stack_swap_columns?: boolean;
     band_narrow_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -678,6 +678,39 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
+    </>
+  ) : dimMode === 'brow2' ? (
+    <>
+      {heroImg && (
+        <WorkFigure
+          img={heroImg}
+          alt={frontmatter.title}
+          index={0}
+          figureClass="wc-hero"
+          style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
+          eager
+          sizes="(min-width: 741px) 92vw, 94vw"
+          widths={[800, 1200, 1600, 2000]}
+        />
+      )}
+      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+        <slot />
+      </WorkCopy>
+      {[gallery.slice(0, Math.ceil(gallery.length / 2)), gallery.slice(Math.ceil(gallery.length / 2))].map((row) =>
+        row.length ? (
+          <div class="wv-strip" style={`grid-template-columns: repeat(${row.length}, minmax(0, 1fr));`}>
+            {row.map((g) => (
+              <WorkFigure
+                img={g.img}
+                alt={`${frontmatter.title} — Bild ${g.index}`}
+                index={g.index}
+                sizes="(min-width: 741px) 30vw, 46vw"
+                widths={[600, 900, 1200]}
+              />
+            ))}
+          </div>
+        ) : null
+      )}
     </>
   ) : (dimMode === 'browstack' || dimMode === 'browstack-l') ? (
     <>
