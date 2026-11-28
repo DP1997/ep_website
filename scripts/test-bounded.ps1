@@ -1,0 +1,113 @@
+# test-bounded.ps1
+# Selbsttest der gehaerteten Shell-Aufrufe. Exit 0 nur wenn alle vier
+# Assertions gruen sind; je Fall eine Zeile Ausgabe.
+#
+# Aufruf:
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-bounded.ps1
+#
+# Testet:
+#   1. schnelles Kommando      -> Exit 0, Dauer < 2 s
+#   2. Exit-Code-Weitergabe     -> Exit 7
+#   3. haengendes Kommando     -> Exit 124, Timeout gemeldet, PID tot
+#   4. Dev-Server restart x3    -> je <= TimeoutSec + 12 s, danach running + HTTP 200
+
+param(
+  [int]$Port = 4399,
+  [int]$TimeoutSec = 20
+)
+
+$ErrorActionPreference = 'Continue'
+
+$root = Split-Path $PSScriptRoot -Parent
+$runner = Join-Path $PSScriptRoot 'run-bounded.ps1'
+$devServer = Join-Path $PSScriptRoot 'dev-server.ps1'
+$failures = 0
+
+function Invoke-Runner([int]$Seconds, [string]$CmdLine) {
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  $output = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $runner -TimeoutSec $Seconds -CommandLine $CmdLine 2>&1 | Out-String
+  $code = $LASTEXITCODE
+  $sw.Stop()
+  return [pscustomobject]@{ ExitCode = $code; Seconds = [Math]::Round($sw.Elapsed.TotalSeconds, 2); Output = $output }
+}
+
+function Assert-True([bool]$Condition, [string]$Message) {
+  if ($Condition) { return $true }
+  Write-Host ("FAIL: {0}" -f $Message)
+  return $false
+}
+
+Write-Host '--- Fall 1: schnelles Kommando (Exit 0, < 2 s) ---'
+$r1 = Invoke-Runner 5 'cmd /c exit 0'
+$ok1 = (Assert-True ($r1.ExitCode -eq 0) ("Exit-Code war {0}, erwartet 0" -f $r1.ExitCode))
+$ok2 = (Assert-True ($r1.Seconds -lt 2) ("Dauer war {0}s, erwartet < 2 s" -f $r1.Seconds))
+if ($ok1 -and $ok2) { Write-Host ("PASS 1: exit=0 dauer={0}s" -f $r1.Seconds) } else { $failures++ }
+
+Write-Host '--- Fall 2: Exit-Code-Weitergabe (Exit 7) ---'
+$r2 = Invoke-Runner 5 'cmd /c exit 7'
+if (Assert-True ($r2.ExitCode -eq 7) ("Exit-Code war {0}, erwartet 7" -f $r2.ExitCode)) {
+  Write-Host ("PASS 2: exit=7 dauer={0}s" -f $r2.Seconds)
+}
+else { $failures++ }
+
+Write-Host '--- Fall 3: haengendes Kommando (Exit 124, PID weg) ---'
+# Bewusst ohne > & | - cmd wuerde diese Zeichen als redirection/pipeline lesen.
+$r3 = Invoke-Runner 3 'node -e "setInterval(function(){},1000)"'
+$timeoutReported = $r3.Output -match 'TIMEOUT'
+$pidMatch = [regex]::Match($r3.Output, 'pid\s+(\d+)')
+$pidAlive = $false
+if ($pidMatch.Success) {
+  $hungPid = [int]$pidMatch.Groups[1].Value
+  $pidAlive = [bool](Get-Process -Id $hungPid -ErrorAction SilentlyContinue)
+}
+$ok3a = (Assert-True ($r3.ExitCode -eq 124) ("Exit-Code war {0}, erwartet 124" -f $r3.ExitCode))
+$ok3b = (Assert-True ($r3.Seconds -le 6) ("Dauer war {0}s, erwartet <= 6 s" -f $r3.Seconds))
+$ok3c = (Assert-True $timeoutReported 'Ausgabe enthaelt kein TIMEOUT')
+$ok3d = (Assert-True (-not $pidAlive) 'Kind-Prozess lebt nach dem Timeout noch')
+if ($ok3a -and $ok3b -and $ok3c -and $ok3d) {
+  Write-Host ("PASS 3: exit=124 dauer={0}s pid_tot" -f $r3.Seconds)
+}
+else { $failures++ }
+
+Write-Host ("--- Fall 4: Dev-Server restart x3 auf Port {0} ---" -f $Port)
+$maxRestart = $TimeoutSec + 12
+$restartOk = $true
+for ($i = 1; $i -le 3; $i++) {
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $devServer restart -Port $Port 2>&1 | Out-String
+  $sw.Stop()
+  $secs = [Math]::Round($sw.Elapsed.TotalSeconds, 2)
+  if ($secs -gt $maxRestart) {
+    Write-Host ("FAIL: restart {0} dauerte {1}s, erlaubt {2}s" -f $i, $secs, $maxRestart)
+    $restartOk = $false
+  }
+  else {
+    Write-Host ("  restart {0}: {1}s" -f $i, $secs)
+  }
+}
+$statusOut = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $devServer status -Port $Port 2>&1 | Out-String
+$running = $statusOut -match 'running'
+$httpOk = $false
+try {
+  $response = Invoke-WebRequest -Uri ("http://localhost:{0}/ep_website/" -f $Port) -UseBasicParsing -TimeoutSec 10
+  $httpOk = ($response.StatusCode -eq 200)
+}
+catch { $httpOk = $false }
+
+# Test-Artefakt aufraeumen: der Test-Server wird nicht stehen gelassen.
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $devServer stop -Port $Port 2>&1 | Out-Null
+
+$ok4a = (Assert-True $restartOk 'Mindestens ein restart war zu langsam')
+$ok4b = (Assert-True $running 'status meldet keinen laufenden Server')
+$ok4c = (Assert-True $httpOk 'HTTP-Request auf /ep_website/ lieferte kein 200')
+if ($ok4a -and $ok4b -and $ok4c) {
+  Write-Host ("PASS 4: restart x3 ok, status=running, HTTP 200 auf Port {0}" -f $Port)
+}
+else { $failures++ }
+
+if ($failures -gt 0) {
+  Write-Host ("SELBSTTEST FEHLGESCHLAGEN: {0} Fall(e) fehlgeschlagen" -f $failures)
+  exit 1
+}
+Write-Host 'SELBSTTEST OK (4/4)'
+exit 0
