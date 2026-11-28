@@ -27,7 +27,7 @@
 - **Bounded-Runner:** `scripts/run-bounded.ps1 -TimeoutSec 10 -CommandLine "npm run build"` — killt den Prozessbaum bei Ueberschreitung, meldet `TIMEOUT` und liefert Exit-Code 124.
 - **Verboten in Agent-Pfaden:** `-Wait`, `Wait-Process`, `Get-Content -Wait`, `taskkill /IM <name>` (nur `taskkill /PID <pid> /T /F` mit PID aus Listener oder `.dev-<port>.pid`; nie einen Prozess eines anderen Worktrees beenden).
 - **Kein `Start-Process` fuer langlebige Kindprozesse:** `Start-Process` erbt die stdout-Pipe des Aufrufers — eine nachgelagerte PowerShell-Pipe (`| Out-String`) wartet dann auf EOF der geerbten Pipe und blockiert bis zum Ende des Kindes. Detached ueber `cmd /c start "" /b ...` starten (kein Handle-Erbe).
-- **Readiness gedeckelt:** hoechstens 12 Poll-Iterationen (je ~0,15–0,5 s Pruefung + 250 ms Sleep), nie laenger.
+- **Readiness gedeckelt:** Readiness ueber eine Deadline (`-TimeoutSec`, Default 20 s), Poll alle 250 ms — nie laenger als die Deadline. Ein fester Iterationsdeckel reicht fuer den kalten Astro-Start nicht (~3,5 s gemessen).
 - **Ausgabe begrenzen:** Log-Tails (max. 40 Zeilen) statt Voll-Logs; Logpfade nennen.
 - **Messgrundlage:** `PROBE-FINDINGS.md` (Ursachen der bisherigen Haenger, mit Messwerten).
 

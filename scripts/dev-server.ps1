@@ -262,13 +262,16 @@ function Get-Status {
 }
 
 function Wait-Ready([int]$MaxSeconds) {
-  # Readiness gedeckelt pollen: max. 12 Iterationen. Je Iteration kostet die
-  # Pruefung ~0,15-0,5 s (netstat + Cmdlet), der Sleep 250 ms.
-  $iterations = [Math]::Min(12, [Math]::Max(1, [int]($MaxSeconds * 4)))
-  for ($i = 0; $i -lt $iterations; $i++) {
+  # Deadline statt Iterationsdeckel: ein kalter Astro-Start braucht hier
+  # ~3,4 s (gemessen), auf langsameren Rechnern mehr. Ein fester Deckel von
+  # 12 Iterationen endete reproduzierbar kurz VOR "ready" und meldete
+  # faelschlich "stopped". Gebunden bleibt es durch die Deadline.
+  $deadline = (Get-Date).AddSeconds([Math]::Max(1, $MaxSeconds))
+  do {
     if ((Get-ListenerPid $Port) -gt 0) { return $true }
+    if ((Get-Date) -ge $deadline) { break }
     Start-Sleep -Milliseconds 250
-  }
+  } while ($true)
   return (Get-ListenerPid $Port) -gt 0
 }
 
