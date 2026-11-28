@@ -17,6 +17,7 @@ devserver.err.log
 .dev.pid
 .dev-*.pid
 dev*.log
+.logs/
 
 
 # environment variables

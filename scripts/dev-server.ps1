@@ -33,9 +33,13 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path $PSScriptRoot -Parent
+# Trailing Separator: erkennt JEDEN Prozess dieses Worktrees (auch ueber den
+# npm-Shim `node_modules\.bin\astro.cmd` -> `..\astro\bin\astro.mjs`), aber
+# keinen fremden Worktree (`...\worktree\projektstudien\...`).
+$script:RootPrefix = $root + '\'
 $script:AstroBinPath = Join-Path $root 'node_modules\astro\bin\astro.mjs'
 $pidFile = Join-Path $root ".dev-$Port.pid"
-$logDir = Join-Path $env:TEMP 'opencode'
+$logDir = Join-Path $root '.logs'
 $worktreeName = Split-Path $root -Leaf
 $outLog = Join-Path $logDir "dev-$worktreeName-$Port.out.log"
 $errLog = Join-Path $logDir "dev-$worktreeName-$Port.err.log"
@@ -49,9 +53,12 @@ function Get-PortHasSocket([int]$PortNumber) {
   # Schneller Vorfilter: netstat braucht ~13 ms, Get-NetTCPConnection ~130 ms
   # bis 0,5 s. Nur der Port wird geprueft - die Status-Spalte ist lokalisiert
   # (LISTENING / ABHOEREN), deshalb nicht auswerten.
-  # Liefert netstat gar keine Ausgabe (Tool fehlt), ist das Ergebnis
+  # Liefert netstat nichts (Tool fehlt oder Fehler), ist das Ergebnis
   # unbestimmt -> true, damit das Cmdlet entscheidet.
-  $netstat = netstat.exe -ano 2>$null
+  try {
+    $netstat = netstat.exe -ano 2>$null
+  }
+  catch { return $true }
   if (-not $netstat) { return $true }
   foreach ($line in $netstat) {
     if ($line -match '^\s*TCP\s+\S+:' + $PortNumber + '\s') { return $true }
@@ -74,12 +81,13 @@ function Get-ListenerPid([int]$PortNumber) {
 }
 
 function Get-ProcessCommandLine([int]$ProcessId) {
+  # $null = Abfrage fehlgeschlagen (unbekannt), '' = Prozess existiert nicht.
   try {
     $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $ProcessId" -ErrorAction SilentlyContinue
-    if ($proc) { return [string]$proc.CommandLine }
+    if ($null -eq $proc) { return '' }
+    return [string]$proc.CommandLine
   }
-  catch { }
-  return ''
+  catch { return $null }
 }
 
 function Get-AstroPid([int]$PortNumber) {
@@ -91,7 +99,7 @@ function Get-AstroPid([int]$PortNumber) {
     $procs = Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue
     foreach ($p in $procs) {
       if ($p.CommandLine -and
-        $p.CommandLine.Contains($script:AstroBinPath) -and
+        $p.CommandLine.Contains($script:RootPrefix) -and
         $p.CommandLine -match 'astro\.mjs.+--port\s+' + $PortNumber + '(\s|$)') {
         return [int]$p.ProcessId
       }
@@ -189,16 +197,22 @@ function Stop-Server {
   #                            Worktree oder fremden Programm belegt)
   #   - fremder Worktree    -> ebenfalls NICHT beenden
   $cmdLine = Get-ProcessCommandLine $target
-  if ([string]::IsNullOrWhiteSpace($cmdLine)) {
+  if ($null -eq $cmdLine) {
+    Write-Host "ABGELEHNT port=$Port pid=$target (Prozessabfrage fehlgeschlagen, nicht beendet)"
+    return 1
+  }
+  if ($cmdLine -eq '') {
     Clear-Pid
     Write-Host "stopped port=$Port (pid $target laeuft nicht mehr)"
     return 0
   }
   if ($cmdLine -notmatch 'astro\.mjs' -and $cmdLine -notmatch 'node') {
+    if ($source -eq 'pidfile') { Clear-Pid }
     Write-Host "ABGELEHNT port=$Port pid=$target (fremder Prozess, nicht beendet)"
     return 1
   }
-  if (-not $cmdLine.Contains($script:AstroBinPath)) {
+  if (-not $cmdLine.Contains($script:RootPrefix)) {
+    if ($source -eq 'pidfile') { Clear-Pid }
     Write-Host "ABGELEHNT port=$Port pid=$target (gehoert zu einem anderen Worktree, nicht beendet)"
     return 1
   }
@@ -206,8 +220,10 @@ function Stop-Server {
   # Nur der Baum des Ziel-PID wird gekillt - nie nach Prozessnamen filtern.
   taskkill.exe /PID $target /T /F 2>$null | Out-Null
 
-  # Nachlauf: begrenzt warten, bis der Listener weg ist (autoritative Pruefung).
-  for ($i = 0; $i -lt 10; $i++) {
+  # Nachlauf: begrenzt warten, bis der Listener weg ist (schneller Vorfilter
+  # zuerst, autoritative Pruefung danach; max. 6 Iterationen).
+  for ($i = 0; $i -lt 6; $i++) {
+    if (-not (Get-PortHasSocket $Port)) { break }
     if ((Get-ListenerPid $Port) -le 0) { break }
     Start-Sleep -Milliseconds 250
   }
