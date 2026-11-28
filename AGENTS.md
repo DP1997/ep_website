@@ -20,11 +20,16 @@
 
 - **Automatisch committen** nach erfolgreicher Umsetzung — ohne Aufforderung. Feststellung beim Eintreffen der nächsten Nutzer-Prompt: Fährt der Nutzer mit neuem Thema fort → committen. Geht er auf die Implementierung ein (Feedback, Korrektur, Feinschliff) → erst nacharbeiten, nicht committen.
 
-## Token-Effizienz
+## Shell-Aufrufe & Dev-Server
 
-- **Gezieltes Lesen:** Nur relevante Dateien lesen; vor dem Lesen per `grep`/`glob` eingrenzen, keine ganzen Repos/Verzeichnisse einlesen.
-- **Delegation:** Recherche/Analyse an den `explore`-Sub-Agent delegieren, damit nur das Ergebnis in den Kontext gelangt; große Dateien in segmentierten Read-Fenstern lesen.
-- **Output-Trimmen:** Kommandozeilen-Output IMMER auf das Relevante reduziert in den Kontext ziehen (z. B. `Select-String "error|Complete"`), nie rohe Vollausgaben. Die Reduktions-Muster stehen in `shell_strategy.md` Abschnitt 7 — nicht hier dupliziert.
+- **Harte Regel:** Jeder Shell-Aufruf kehrt innerhalb eines festen Zeitlimits zurueck. Ein haengender Aufruf blockiert die Session bis zum manuellen Abbruch.
+- **Dev-Server ausschliesslich ueber** `scripts/dev-server.ps1 start|stop|restart|status` (Port-Default 4321). Nie `npm run dev`, `astro dev` oder `npx astro dev` im Vordergrund aufrufen.
+- **Bounded-Runner:** `scripts/run-bounded.ps1 -TimeoutSec 10 -CommandLine "npm run build"` — killt den Prozessbaum bei Ueberschreitung, meldet `TIMEOUT` und liefert Exit-Code 124.
+- **Verboten in Agent-Pfaden:** `-Wait`, `Wait-Process`, `Get-Content -Wait`, `taskkill /IM <name>` (nur `taskkill /PID <pid> /T /F` mit PID aus Listener oder `.dev-<port>.pid`; nie einen Prozess eines anderen Worktrees beenden).
+- **Kein `Start-Process` fuer langlebige Kindprozesse:** `Start-Process` erbt die stdout-Pipe des Aufrufers — eine nachgelagerte PowerShell-Pipe (`| Out-String`) wartet dann auf EOF der geerbten Pipe und blockiert bis zum Ende des Kindes. Detached ueber `cmd /c start "" /b ...` starten (kein Handle-Erbe).
+- **Readiness gedeckelt:** hoechstens 12 Poll-Iterationen (je ~0,15–0,5 s Pruefung + 250 ms Sleep), nie laenger.
+- **Ausgabe begrenzen:** Log-Tails (max. 40 Zeilen) statt Voll-Logs; Logpfade nennen.
+- **Messgrundlage:** `PROBE-FINDINGS.md` (Ursachen der bisherigen Haenger, mit Messwerten).
 
 ## Bibliotheken
 
@@ -51,8 +56,20 @@
 
 ## Agenten-Regeln (aus Retrospektiven)
 
-- **Unklare Anforderungen erfragen:** Bei Unklarheit, Unsicherheit oder obskuren Namen aktiv nachfragen statt Annahmen treffen; Annahmen transparent als Frage zurückgeben. Bei komplexen Features zuerst das Konzept des Nutzers erfragen statt direkt Code-Struktur abzuleiten.
+- **Unklare Anforderungen erfragen:** Bei Unklarheit, Unsicherheit oder obskuren Namen aktiv nachfragen statt Annahmen treffen; Annahmen transparent als Frage zurückgeben. Bei System-/Datei-Aktionen zurückfragen und die Datei-Intention vor dem Edit klären, statt ungefragt auszuführen. Bei komplexen Features zuerst das Konzept des Nutzers erfragen statt direkt Code-Struktur abzuleiten.
 - **Edit vorher lesen:** Vor Edit den vollständigen Zielblock lesen, nicht nur Ausschnitt.
-- **Scope-vor-Massenoperationen:** Vor Massenoperationen (viele Dateien, lange Testläufe, Ordner-Umbau) Umfang und Vorgehen explizit abstimmen.
+- **Scope-vor-Massenoperationen:** Vor Massenoperationen (viele Dateien, lange Testläufe, Ordner-Umbau, Bulk-Änderungen) Umfang und Vorgehen explizit abstimmen; vor dem Volllauf ein Backup anlegen und den Ablauf an einem Sample (Dry-Run/Smoke-Test) validieren; danach mit Zählungen/Abgleichen verifizieren.
 - **Eigene-Test-Artefakte-aufräumen:** Nach Testläufen eigene Artefakte/Temp-Clones aufräumen; fremde Dateien unangetastet lassen.
 - **Tradeoffs-mit-Empfehlung:** Vor Umsetzung Kosten-Nutzen-Analyse mit Vor-/Nachteilen und begründeter Empfehlung liefern.
+- **Root-Cause-statt-Symptom:** Schlägt derselbe Edit wiederholt fehl, die Ursache in der Edit-Mechanik prüfen und beheben (vertauschte Such-/Ersetztexte, Parameter-Reihenfolge, Format) statt das Symptom erneut zu reproduzieren.
+- **Fakten-Verifikation:** Recherchierte Claims (Angebote, Preise, Spezifikationen) vor der Ausgabe selbst an Primärquellen verifizieren statt sie ungeprüft aus Modellwissen oder Subagent-Fazits zu übernehmen.
+- **Zahlen-Kontextualisierung:** Vergleichszahlen immer kontextualisieren: Preise gegen das Abrechnungsmodell normalisieren (Credits, Rabatte, Peak-Zonen) und Spezifikationen mit realistischer Nutzungsspanne einordnen — nie Listenwerte nackt als Entscheidungsbasis stehen lassen.
+- **Kriterien-upfront:** Bei Such-, Vergleichs- und Optimierungsaufgaben die Auswahlkriterien proaktiv nennen und die Ergebnisse priorisiert darauf beschränken, statt alle Optionen breit abzudecken.
+- **Caveat-Abschluss:** Antworten mit belastbaren Empfehlungen oder Zahlen um einen Caveat-Block ergänzen (Annahmen, Risikoquellen, Stichtag der Recherche).
+- **Tabellarische-Ergebnisberichte:** Ergebnisberichte (Korrekturen, Abgleiche, Restfälle) tabellarisch/strukturiert aufbereiten, damit die Abnahme ohne Rückfragen möglich ist.
+- **Evidenz-vor-Aktion:** Verifiziere Umgebung und Zustand per Tool, bevor du planst oder fixst; sammle Beleg statt zu raten.
+- **Beleg-statt-Behauptung:** Belege Aussagen mit konkreten Belegstellen statt bloßer Behauptung.
+- **Redundanz-vermeiden:** Vermeide doppelte Checks und melde Redundanz proaktiv.
+- **Robuste-idempotente-Datenabrufe:** Externe Datenabrufe parallelisieren, aber gedrosselt mit Retry/Throttle gegen Rate-Limits absichern und Skripte idempotent halten (Vorhandenes überspringen), damit Wiederholungen gefahrlos möglich sind.
+- **Langlauf-Pre-Flight-und-Fortschritt:** Vor langen oder verketteten Operationen zuerst einen 1-Einheit-Smoke-Test mit verifizierbarem Zielzustand ausführen, den Fortschritt über ein wachsendes Artefakt (Logzeile/Zähler) statt über Zeitstempel oder Prozess-Existenz prüfen und bei mehrschrittiger Recherche einen Zwischenbericht an den Nutzer liefern.
+- **Fehler-offen-korrigieren:** Entdeckte Fehler und falsche Annahmen — eigene wie fremde oder aus Quellen übernommene — offen als Korrektur benennen und richtigstellen, statt sie stillschweigend zu ersetzen oder zu übernehmen.
