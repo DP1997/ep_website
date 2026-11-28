@@ -13,9 +13,6 @@ tags:
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
-dim_layout: brow
-stack_swap_columns: true
-copy_align: bottom
 variant_of: 'atem'
 sortOrder: -0.5
 ---

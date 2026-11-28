@@ -12,25 +12,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
-layout_mode: 'mosaic4'
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.7996
-    - id: mosaic4
-      pattern: mosaic4
-      fill: 0.8016
-      chosen: true
-    - id: heroleft
-      pattern: heroleft
-      fill: 0.7630
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Die drei Rundbogenfenster sind von einer starken Vertikalen bestimmt. Das Blau steigt – in jedem der drei Fenster anders akzentuiert, aber immer aufwärts gerichtet. Echtantikgläser, bemalt und verbleit, fangen das Licht und brechen es in ein Spektrum, das von kühlem Türkis über warmes Gelb und Orange bis zu kräftigem Rot reicht. Die Horizontalen – Bänder, die sich durch alle drei Fenster ziehen – halten diese Bewegung, ohne sie zu bremsen. Sie verankern das Aufsteigende im Raum.

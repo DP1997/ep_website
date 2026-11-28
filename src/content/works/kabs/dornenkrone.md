@@ -12,24 +12,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Pflegeheim']
   material: ['Textil']
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.8341
-      chosen: true
-    - id: portraitgrid
-      pattern: portraitgrid
-      fill: 0.8277
-    - id: band
-      pattern: band
-      fill: 0.6536
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Das Triptychon trägt die Umrisse eines Gewandes. Grundstoff ist beigefarbenes Leinen, auf das verschiedene Applikationen unterschiedlicher Textilien sowie einige aufwendige Stickereien gearbeitet wurden. Hergestellt in der Paramentenwerkstatt des Elisabethenstiftes in Darmstadt. Insgesamt zwei Jahre hatte der Entstehungsprozess von der Auftragserteilung bis zur Einweihung gedauert. Allein die praktische Umsetzung des Entwurfes nahm an die 700 Arbeitsstunden in der Werkstatt in Anspruch.

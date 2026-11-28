@@ -7,31 +7,12 @@ date: "2003"
 client: 't.b.d.'
 image_layout: "1-2"
 image_dir: 'weite'
-layout_mode: 'band'
 gallery_swap: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.8902
-      chosen: true
-    - id: kompakt
-      pattern: kompakt
-      fill: 0.8614
-    - id: heroleft
-      pattern: heroleft
-      fill: 0.7616
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Die Fenster zeigen ein bewegtes Blau – tief, reliefhaft modelliert in Fusingglas, durchzogen von hellen, fast weißen Spuren, die sich durch die Fläche ziehen wie Atem durch Stille. Jedes Fenster eine eigenständige Form, und doch bewegt sich das Motiv als fließende Geste durch alle Räume hindurch.

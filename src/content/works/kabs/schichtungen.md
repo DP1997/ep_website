@@ -12,25 +12,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
-layout_mode: 'band'
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.7126
-    - id: threecol
-      pattern: threecol
-      fill: 0.7267
-      chosen: true
-    - id: kompakt
-      pattern: kompakt
-      fill: 0.7185
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Die acht Fenster entwickeln ihre volle Bedeutung erst im Zusammenspiel. Was von außen als eigenständige Gestaltung erscheint, entfaltet sich im Inneren als Dialog: mit dem Raum, mit dem Licht, und vor allem mit den gestifteten Meistermann-Fenstern, die sich hinter der Trennwand verbergen und erst zum Gottesdienst öffnen.

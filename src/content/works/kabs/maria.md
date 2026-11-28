@@ -13,25 +13,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
-layout_mode: 'mosaic4'
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.7535
-    - id: mosaic4
-      pattern: mosaic4
-      fill: 0.8314
-      chosen: true
-    - id: heroleft
-      pattern: heroleft
-      fill: 0.7696
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Die gesamte Konzeption der Fenstergestaltung bezieht sich auf die Textstelle in der Heiligen Schrift aus Offenbarung 12,1-2: „Und es erschien am Himmel ein großes Zeichen: eine Frau mit den Farben der Sonne bekleidet, der Mond unter ihren Füßen und auf ihrem Haupt ein Kranz von zwölf Sternen“. 

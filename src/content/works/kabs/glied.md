@@ -12,25 +12,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
-layout_mode: 'mosaic4'
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.7920
-    - id: mosaic4
-      pattern: mosaic4
-      fill: 0.8410
-      chosen: true
-    - id: threecol
-      pattern: threecol
-      fill: 0.7830
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 25 Fenster – kein durchgehendes Bild, sondern eine Folge. Jedes Fenster eine eigenständige Einheit und zugleich Teil eines Gefüges, das nur als Ganzes seinen vollen Sinn entfaltet.

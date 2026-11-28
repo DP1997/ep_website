@@ -12,25 +12,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kloster']
   material: ['Glas']
-layout_mode: 'portraitgrid'
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.7227
-    - id: portraitgrid
-      pattern: portraitgrid
-      fill: 0.7529
-      chosen: true
-    - id: band
-      pattern: band
-      fill: 0.6570
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Der Blick in den Andachtsraum des Klosters der Ewigen Anbetung in Mainz stellt eine Verbindung von zeitgenössischer Glaskunst und kontemplativer Architektur her.

@@ -12,25 +12,6 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Pflegeheim']
   material: ['Glas']
-layout_mode: 'mosaic4'
-optimization:
-  status: optimized
-  viewport: [1920, 953]
-  candidates:
-    - id: base
-      pattern: base
-      fill: 0.8090
-    - id: mosaic4
-      pattern: mosaic4
-      fill: 0.8503
-      chosen: true
-    - id: threecol
-      pattern: threecol
-      fill: 0.7884
-  search:
-    grid: contract-v3.6.0-kabs-a-1920x953
-    evaluated: 10
-    exhausted: true
 ---
 
 Das Wort Ernte trägt in sich, was dieser Raum trägt: das Ende eines Lebens als Vollendung, nicht als Abbruch. Die Fenster sprechen diese Sprache. Warmes Orange, tiefes Bernstein, reifes Gold – keine Trauerfarben im konventionellen Sinne, sondern Farben der Fülle. Farben, die sagen: hier war etwas. Hier ist etwas gewesen.
