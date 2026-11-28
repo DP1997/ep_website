@@ -14,7 +14,7 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Plexiglas']
 dim: true
-dim_layout: brow
+dim_layout: browstack
 variant_of: 'ecce_homo'
 sortOrder: 1986.5
 ---
