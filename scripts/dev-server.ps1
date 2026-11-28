@@ -85,10 +85,14 @@ function Get-ListenerPid([int]$PortNumber) {
 
 function Get-ProcessCommandLine([int]$ProcessId) {
   # '' = Prozess existiert nicht (belegt), $null = Zustand unbekannt.
-  # Get-Process ist der schnelle Liveness-Nachweis; die CIM-Abfrage liefert
-  # die Kommandozeile. Ein Fehler in der Abfrage darf NICHT wie "Prozess
-  # weg" aussehen - sonst wuerde stop einen laufenden Server melden.
-  if (-not (Get-Process -Id $ProcessId -ErrorAction SilentlyContinue)) { return '' }
+  # GetProcessById wirft ArgumentException, wenn die PID nicht existiert -
+  # unabhaengig von der Systemsprache. Andere Fehler (Zugriff verweigert)
+  # bedeuten "unbekannt": dann darf kein Kill passieren.
+  try {
+    $null = [Diagnostics.Process]::GetProcessById($ProcessId)
+  }
+  catch [ArgumentException] { return '' }
+  catch { return $null }
   try {
     $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $ProcessId" -ErrorAction Stop
     if ($null -eq $proc) { return $null }
@@ -207,7 +211,7 @@ function Stop-Server {
   #   - fremder Worktree    -> ebenfalls NICHT beenden
   $cmdLine = Get-ProcessCommandLine $target
   if ($null -eq $cmdLine) {
-    Write-Host "ABGELEHNT port=$Port pid=$target (Prozessabfrage fehlgeschlagen, nicht beendet)"
+    Write-Host "ABGELEHNT port=$Port pid=$target (Prozesszustand ungeklaert, nicht beendet)"
     return 1
   }
   if ($cmdLine -eq '') {
