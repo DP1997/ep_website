@@ -7,6 +7,7 @@ date: "t.b.d."
 client: 'Evang. Kirche Hessen-Nassau'
 image_layout: "1-3e"
 image_dir: 'himmelspforten'
+layout_mode: 'mosaic4'
 lightbox_max: true
 tags:
   kategorie: ['Kunst am Bau']

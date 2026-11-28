@@ -7,6 +7,7 @@ date: "1995"
 client: 'Evangelische Versoehnungskirchengemeinde Frankenthal'
 image_layout: "1-3"
 image_dir: 'glied'
+layout_mode: 'mosaic4'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

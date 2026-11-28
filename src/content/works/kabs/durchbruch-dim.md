@@ -15,7 +15,8 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
-dim_layout: brow
+dim_layout: stack
+stack_swap_columns: true
 variant_of: 'durchbruch'
 sortOrder: 1991.5
 ---
