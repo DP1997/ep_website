@@ -15,6 +15,7 @@ tags:
   material: ['Glas']
 dim: true
 dim_layout: stack
+stack_swap_columns: true
 variant_of: 'weite'
 sortOrder: 2002.5
 ---

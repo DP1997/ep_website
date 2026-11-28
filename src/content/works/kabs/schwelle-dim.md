@@ -13,6 +13,7 @@ tags:
   gebaeudetyp: ['Kloster']
   material: ['Glas']
 dim: true
+dim_layout: browstack
 variant_of: 'schwelle'
 sortOrder: 1995.5
 ---

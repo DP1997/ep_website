@@ -10,8 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "audit:optimization": "node scripts/optimization-audit.mjs",
-    "measure:fill": "node scripts/wc-fill.mjs"
+      "audit:optimization": "node scripts/optimization-audit.mjs",
+      "audit:kab": "node scripts/kab-audit.mjs",
+      "measure:fill": "node scripts/wc-fill.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.3.0",

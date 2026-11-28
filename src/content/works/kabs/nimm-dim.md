@@ -15,6 +15,7 @@ tags:
   material: ['Glas']
 dim: true
 dim_layout: stack
+stack_swap_columns: true
 variant_of: 'nimm'
 sortOrder: 1999.5
 ---

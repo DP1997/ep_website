@@ -1,0 +1,31 @@
+---
+import WorkLayout from '../../layouts/WorkLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works', ({ id }) => id.startsWith('kabs/'));
+  return works.map((work) => ({
+    params: { slug: work.id.split('/').pop()! },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const mode = Astro.url.searchParams.get('mode');
+const frontmatter = mode
+  ? {
+      ...work.data,
+      ...(work.data.dim ? { dim_layout: mode } : { layout_mode: mode }),
+      ...(work.data.dim && mode === 'stack' ? { stack_swap_columns: true } : {}),
+    }
+  : work.data;
+---
+
+<WorkLayout
+  frontmatter={frontmatter}
+  category="kabs"
+  slug={work.id.split('/').pop()}
+>
+  <Content />
+</WorkLayout>

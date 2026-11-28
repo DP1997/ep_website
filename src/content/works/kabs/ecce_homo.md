@@ -13,7 +13,8 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Plexiglas']
-layout_mode: 'duo'
+layout_mode: 'stack'
+stack_swap_columns: true
 optimization:
   status: optimized
   viewport: [1920, 953]

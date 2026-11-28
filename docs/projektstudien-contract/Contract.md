@@ -529,3 +529,18 @@ Gilt für alle KAB-Seiten (`kabp`, `kabs`, Basis **und** Dim). Ergänzt A2/A3/A5
 **Audit-Aufruf:** Seite im Browser laden → `page.addScriptTag({ path: 'docs/projektstudien-contract/ps-audit.js' })` → pro Viewport `page.evaluate(() => PSAudit.run(contract))`. Der Prüfer erwartet die `ps-*`-Struktur: Root `.ps-detail`, darin ein direktes `div[class^="ps-"]` als Blatt, Text in `[class*="-text"]`, Seiten in `[class*="-side"]`, plus `.site-foot`. Neue Templates übernehmen diesen Wrapper; Spalten/Zeilen/Zellen kommen aus dem Deskriptor, der Root nicht.
 
 **Caveat:** Die Skill-Recherche hat den Stichtag 17.11.2026. `pbakaus/impeccable@layout` existiert nicht als eigenes Paket; bewertet wurde die lokal installierte Referenz. Die Werk-Tokens sind `provided`, nicht an echten Werkseiten gemessen.
+
+---
+
+## 20. KAB-Amendment v3.7 - A2 als Gate, A/B als eigenstaendige Raster (MUSS)
+
+Gilt fuer alle KAB-Seiten (`kabp`, `kabs`, Basis und Dim). Verschaerft §18/§19; bei Konflikt gilt die strengere Regel.
+
+1. **A2 ist ein Filter, keine Kennzahl.** Jeder Kandidat wird vor der Dichtemessung gegen A2 geprueft: Flush <= 3 px, Copy-Zeile = Spaltenraster der Bildzeile, Meta/Body an genau einer Spalte (Span nur voller Span), Bild <= 100 svh, kein Overlap/H-Scroll. Ein Kandidat mit A2-Fehler ist ungueltig; `fill` wird fuer ihn nicht verglichen.
+2. **Deskriptor Pflicht.** Jede KAB-Seite deklariert ihr Raster (`layout: { rows, cols, copyRow, metaCol, bodyCol, family }`). Der Pruefer (`scripts/kab-audit.mjs`) misst das gerenderte DOM gegen diese Deklaration.
+3. **A/B sind eigenstaendig.** Dim muss sich in Zeilen- und/oder Spaltenzahl sowie Copy-Position signifikant von der Basis unterscheiden; die gleiche Anordnung mit anderem Modusnamen ist kein B.
+4. **Meta-Gruppe statt Spreizung.** Meta-Felder werden als Gruppe gestreckt (F1: Desc->Label1 und Label-Gaps gleichmaessig, <= 1 px Streuung). Ein einzelner Grossabstand oder `space-between` ueber die gesamte Feldhoehe ist unzulaessig; Labels bleiben oben als Block erkennbar.
+5. **Keine Kanten-Hacks.** `align-self`, negative Margins oder Transform duerfen keine Flush-Kante erzeugen. Kanten entstehen aus Raster + Spans.
+6. **Hochformate brauchen Desktop-Raster.** Ein Layout, das nur aus einer schmalen vertikalen Spalte besteht, ist fuer Mobile zulaessig, auf Desktop aber ungueltig (A11: Width first; mindestens zwei Hauptspalten, ausser A12 erzwingt es und es ist deklariert).
+7. **Vollstaendigkeit.** Alle Bilder der Galerie werden gerendert; `groupRows`-Restbilder (`asideImg`) und `duo`-Slices duerfen nicht verschwinden.
+8. **Durchsetzung.** `npm run audit:kab` muss 0 Fehler liefern; `optimization-audit` bleibt Metadatencheck, ersetzt A2 nicht.

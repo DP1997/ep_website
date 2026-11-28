@@ -8,7 +8,8 @@ client: 'Bischoefl. Bauamt Mainz (MZ)'
 image_layout: "1-4w"
 image_dir: 'durchbruch'
 exclude_images: [2, 3]
-layout_mode: 'reihen'
+layout_mode: 'stack'
+stack_swap_columns: true
 hero_fit: true
 tags:
   kategorie: ['Kunst am Bau']

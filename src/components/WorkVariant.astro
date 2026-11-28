@@ -1,4 +1,4 @@
-﻿---
+---
 import type { ImageMetadata } from 'astro';
 import WorkFigure from './WorkFigure.astro';
 import WorkCopy from './WorkCopy.astro';
@@ -22,8 +22,8 @@ interface Props {
     stack_copy_swapped?: boolean;
     stack_swap_columns?: boolean;
     band_narrow_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -33,7 +33,7 @@ interface Props {
 const { frontmatter, heroImg, gallery, dim } = Astro.props;
 
 // ---------------------------------------------------------------------------
-// Aufbau (Contract A1/A2, §8 Strip-Solver):
+// Aufbau (Contract A1/A2, Â§8 Strip-Solver):
 //
 //   Zeile 1   Hero                     volle Breite
 //   Zeile 2   Meta | Text | (Bild)     eine Textzeile
@@ -363,9 +363,9 @@ const dimBandCopyStyle =
     ? `grid-template-columns: ${rowTemplate(dimBandRow)}; --meta-col: 1 / ${dimBandMetaSpan + 1}; --body-col: ${dimBandMetaSpan + 1} / -1;`
     : `grid-template-columns: ${rowTemplate(dimBandRow)}; --meta-col: 1 / 2; --body-col: 2 / -1;`;
 
-// threecol: Hochformat gross in Spalte 1, die übrigen Details gestapelt in
+// threecol: Hochformat gross in Spalte 1, die Ã¼brigen Details gestapelt in
 // Spalte 2, Hero in Spalte 3 - alle gleich hoch (H). Copy: Meta unter dem
-// Hochformat, Body über die restlichen zwei Spalten (voller Span).
+// Hochformat, Body Ã¼ber die restlichen zwei Spalten (voller Span).
 const threePortrait =
   dimMode === 'threecol' ? gallery.find((g) => arOf(g.img) < 1) ?? null : null;
 const threeOthers =
@@ -432,7 +432,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         {heroSidePlanResult!.portraits.map((g, i) => (
           <WorkFigure
             img={g.img}
-            alt={`${frontmatter.title} — Bild ${g.index}`}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             figureClass={heroSidePortraitAspect[i] ? 'wc-fit-crop' : undefined}
             crop={Boolean(heroSidePortraitAspect[i])}
@@ -447,7 +447,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {row.map((g) => (
             <WorkFigure
               img={g.img}
-              alt={`${frontmatter.title} — Bild ${g.index}`}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
               index={g.index}
               sizes="(min-width: 741px) 27vw, 46vw"
               widths={[600, 900, 1200]}
@@ -476,7 +476,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       {mosPortrait && (
         <WorkFigure
           img={mosPortrait.img}
-          alt={`${frontmatter.title} — Bild ${mosPortrait.index}`}
+          alt={`${frontmatter.title} â€” Bild ${mosPortrait.index}`}
           index={mosPortrait.index}
           style="grid-column: 1; grid-row: 2 / span 2;"
           eager
@@ -495,7 +495,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       {mosLand.map((g, i) => (
         <WorkFigure
           img={g.img}
-          alt={`${frontmatter.title} — Bild ${g.index}`}
+          alt={`${frontmatter.title} â€” Bild ${g.index}`}
           index={g.index}
           style={`grid-column: 3; grid-row: ${i + 2};`}
           sizes="(min-width: 741px) 25vw, 46vw"
@@ -512,7 +512,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         {threePortrait && (
           <WorkFigure
             img={threePortrait.img}
-            alt={`${frontmatter.title} — Bild ${threePortrait.index}`}
+            alt={`${frontmatter.title} â€” Bild ${threePortrait.index}`}
             index={threePortrait.index}
             style="grid-column: 1;"
             eager
@@ -524,7 +524,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {threeOthers.map((g) => (
             <WorkFigure
               img={g.img}
-              alt={`${frontmatter.title} — Bild ${g.index}`}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
               index={g.index}
               sizes="(min-width: 741px) 25vw, 46vw"
               widths={[600, 900, 1200]}
@@ -574,7 +574,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {gallery.map((g) => (
             <WorkFigure
               img={g.img}
-              alt={`${frontmatter.title} — Bild ${g.index}`}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
               index={g.index}
               sizes="(min-width: 741px) 22vw, 46vw"
               widths={[400, 800, 1200]}
@@ -608,7 +608,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         {gallery.map((g) => (
           <WorkFigure
             img={g.img}
-            alt={`${frontmatter.title} — Bild ${g.index}`}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             sizes="(min-width: 741px) 67vw, 92vw"
             widths={[800, 1200, 1600]}
@@ -631,7 +631,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         {dimBandRow.map((g) => (
           <WorkFigure
             img={g.img}
-            alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} — Bild ${g.index}`}
+            alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             figureClass={g.index === 0 ? 'wc-hero' : undefined}
             eager={g.index === 0}
@@ -667,7 +667,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         {gallery.slice(0, 1).map((g) => (
           <WorkFigure
             img={g.img}
-            alt={`${frontmatter.title} — Bild ${g.index}`}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             style={`width: min(97%, calc(100svh * ${duoDetailAR} * 0.97)); align-self: flex-end;`}
             sizes="(min-width: 741px) 90vw, 92vw"
@@ -679,6 +679,150 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <slot />
       </WorkCopy>
     </>
+  ) : (dimMode === 'browstack', 'browstack-l' || dimMode === 'browstack-l') ? (
+    <>
+      {heroImg && (
+        <WorkFigure
+          img={heroImg}
+          alt={frontmatter.title}
+          index={0}
+          figureClass="wc-hero"
+          style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
+          eager
+          sizes="(min-width: 741px) 92vw, 94vw"
+          widths={[800, 1200, 1600, 2000]}
+        />
+      )}
+      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+        <slot />
+      </WorkCopy>
+      {gallery.length > 0 && (
+        <div
+          class="wv-strip"
+          style={`grid-template-columns: repeat(${gallery.length}, minmax(0, 1fr)); width: 70%; ${dimMode === 'browstack-l' ? 'margin-right' : 'margin-left'}: auto;`}
+        >
+          {gallery.map((g) => (
+            <WorkFigure
+              img={g.img}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
+              index={g.index}
+              sizes="(min-width: 741px) 24vw, 46vw"
+              widths={[600, 900, 1200]}
+            />
+          ))}
+        </div>
+      )}
+    </>
+  ) : dimMode === 'brow' ? (
+    <>
+      {heroImg && (
+        <WorkFigure
+          img={heroImg}
+          alt={frontmatter.title}
+          index={0}
+          figureClass="wc-hero"
+          style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
+          eager
+          sizes="(min-width: 741px) 92vw, 94vw"
+          widths={[800, 1200, 1600, 2000]}
+        />
+      )}
+      <WorkCopy
+        frontmatter={frontmatter}
+        dim={dim}
+        variant="split"
+        style={`grid-template-columns: repeat(${Math.max(2, gallery.length)}, minmax(0, 1fr)); --meta-col: 1 / 2; --body-col: 2 / -1;`}
+      >
+        <slot />
+      </WorkCopy>
+      {gallery.length > 0 && (
+        <div
+          class="wv-strip"
+          style={`grid-template-columns: repeat(${gallery.length}, minmax(0, 1fr));`}
+        >
+          {gallery.map((g) => (
+            <WorkFigure
+              img={g.img}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
+              index={g.index}
+              sizes="(min-width: 741px) 30vw, 46vw"
+              widths={[600, 900, 1200]}
+            />
+          ))}
+        </div>
+      )}
+    </>
+  ) : dimMode === 'duo-side' ? (
+    <>
+      {heroImg && (
+        <WorkFigure
+          img={heroImg}
+          alt={frontmatter.title}
+          index={0}
+          figureClass="wc-hero"
+          style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
+          eager
+          sizes="(min-width: 741px) 92vw, 94vw"
+          widths={[800, 1200, 1600, 2000]}
+        />
+      )}
+      <div
+        style="display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); align-items: start;"
+      >
+        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+          <slot />
+        </WorkCopy>
+        {gallery[0] && (
+          <WorkFigure
+            img={gallery[0].img}
+            alt={`${frontmatter.title} â€” Bild ${gallery[0].index}`}
+            index={gallery[0].index}
+            style="width: 100%;"
+            sizes="(min-width: 741px) 45vw, 92vw"
+            widths={[800, 1200, 1600]}
+          />
+        )}
+      </div>
+    </>
+  ) : dimMode === 'quell' ? (
+    <div
+      class="wv"
+      style="display: grid; grid-template-columns: 40% minmax(0, 1fr); column-gap: var(--gap); row-gap: var(--gap); align-items: start;"
+    >
+      <div style="grid-column: 1; display: flex; flex-direction: column; gap: var(--gap);">
+        {gallery.map((g) => (
+          <WorkFigure
+            img={g.img}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
+            index={g.index}
+            sizes="(min-width: 741px) 38vw, 46vw"
+            widths={[600, 900, 1200]}
+          />
+        ))}
+      </div>
+      {heroImg && (
+        <div style="grid-column: 2;">
+          <WorkFigure
+            img={heroImg}
+            alt={frontmatter.title}
+            index={0}
+            figureClass="wc-hero"
+            style="width: 100%;"
+            eager
+            sizes="(min-width: 741px) 55vw, 94vw"
+            widths={[800, 1200, 1600, 2000]}
+          />
+        </div>
+      )}
+      <WorkCopy
+        frontmatter={frontmatter}
+        dim={dim}
+        variant="split"
+        style="grid-column: 1 / -1; grid-template-columns: 40% minmax(0, 1fr); --meta-col: 1 / 2; --body-col: 2 / -1;"
+      >
+        <slot />
+      </WorkCopy>
+    </div>
   ) : dimMode === 'duorow' ? (
     <>
       {heroImg && (
@@ -701,11 +845,11 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       >
         <slot />
       </WorkCopy>
-      <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(gallery)};`}>
+      <div class="wv-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         {gallery.map((g) => (
           <WorkFigure
             img={g.img}
-            alt={`${frontmatter.title} — Bild ${g.index}`}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             sizes="(min-width: 741px) 45vw, 92vw"
             widths={[800, 1200, 1600, 2000]}
@@ -745,7 +889,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {row.map((g) => (
             <WorkFigure
               img={g.img}
-              alt={`${frontmatter.title} — Bild ${g.index}`}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
               index={g.index}
               sizes={perRow === 2 ? '(min-width: 741px) 41vw, 46vw' : '(min-width: 741px) 27vw, 46vw'}
               widths={perRow === 2 ? [600, 900, 1200] : [400, 800, 1200]}
@@ -753,6 +897,17 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           ))}
         </div>
       ))}
+      {asideImg && (
+        <div class="wv-strip" style="grid-template-columns: 1fr;">
+          <WorkFigure
+            img={asideImg.img}
+            alt={`${frontmatter.title} â€” Bild ${asideImg.index}`}
+            index={asideImg.index}
+            sizes="(min-width: 741px) 82vw, 92vw"
+            widths={[800, 1200, 1600]}
+          />
+        </div>
+      )}
     </>
   ) : dimMode === 'portraitgrid' ? (
     <div style="display: flex; flex-direction: column; gap: var(--gap); max-width: min(100%, 1285px); margin-inline: auto;">
@@ -779,7 +934,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         {gallery.map((g) => (
           <WorkFigure
             img={g.img}
-            alt={`${frontmatter.title} — Bild ${g.index}`}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             sizes="(min-width: 741px) 33vw, 46vw"
             widths={[600, 900, 1200]}
@@ -809,7 +964,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {gallery.map((g, i) => (
             <WorkFigure
               img={g.img}
-              alt={`${frontmatter.title} — Bild ${g.index}`}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
               index={g.index}
               crop={Boolean(frontmatter.dim_crops?.[String(g.index)])}
               style={`grid-column: ${frontmatter.stack_swap_columns ? 1 : 2}; grid-row: ${i + 1}; ${frontmatter.dim_crops?.[String(g.index)] ? `aspect-ratio: ${frontmatter.dim_crops[String(g.index)]};` : ''}`}
@@ -855,7 +1010,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <div class="wv-strip" style="grid-template-columns: 1fr;">
           <WorkFigure
             img={g.img}
-            alt={`${frontmatter.title} — Bild ${g.index}`}
+            alt={`${frontmatter.title} â€” Bild ${g.index}`}
             index={g.index}
             sizes="(min-width: 741px) 82vw, 92vw"
             widths={[800, 1200, 1600, 2000]}
@@ -870,7 +1025,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {impulsPortrait && (
             <WorkFigure
               img={impulsPortrait.img}
-              alt={`${frontmatter.title} — Bild ${impulsPortrait.index}`}
+              alt={`${frontmatter.title} â€” Bild ${impulsPortrait.index}`}
               index={impulsPortrait.index}
               figureClass="wc-hero"
               style="grid-column: 1; grid-row: 1;"
@@ -908,7 +1063,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             {impulsBand.map((g) => (
               <WorkFigure
                 img={g.img}
-                alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} — Bild ${g.index}`}
+                alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} â€” Bild ${g.index}`}
                 index={g.index}
                 figureClass={g.index === 0 ? 'wc-hero' : undefined}
                 eager={g.index === 0}
@@ -966,7 +1121,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               {villaUnder.map((g) => (
                 <WorkFigure
                   img={g.img}
-                  alt={`${frontmatter.title} — Bild ${g.index}`}
+                  alt={`${frontmatter.title} â€” Bild ${g.index}`}
                   index={g.index}
                   sizes="(min-width: 741px) 20vw, 46vw"
                   widths={[400, 800, 1200]}
@@ -1000,7 +1155,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               .map((g) => (
                 <WorkFigure
                   img={g.img}
-                  alt={`${frontmatter.title} — Bild ${g.index}`}
+                  alt={`${frontmatter.title} â€” Bild ${g.index}`}
                   index={g.index}
                   sizes="(min-width: 741px) 25vw, 46vw"
                   widths={[400, 800, 1200]}
@@ -1041,7 +1196,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           {strip.map((g, i) => (
             <WorkFigure
               img={g.img}
-              alt={`${frontmatter.title} — Bild ${g.index}`}
+              alt={`${frontmatter.title} â€” Bild ${g.index}`}
               index={g.index}
               style={stripCols[i] ? `grid-column: ${stripCols[i]};` : undefined}
               sizes={perRow === 2 ? '(min-width: 741px) 41vw, 46vw' : '(min-width: 741px) 27vw, 46vw'}
@@ -1055,7 +1210,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             {row.map((g) => (
               <WorkFigure
                 img={g.img}
-                alt={`${frontmatter.title} — Bild ${g.index}`}
+                alt={`${frontmatter.title} â€” Bild ${g.index}`}
                 index={g.index}
                 sizes={perRow === 2 ? '(min-width: 741px) 41vw, 46vw' : '(min-width: 741px) 27vw, 46vw'}
                 widths={perRow === 2 ? [600, 900, 1200] : [400, 800, 1200]}
@@ -1137,3 +1292,4 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     align-items: stretch;
   }
 </style>
+

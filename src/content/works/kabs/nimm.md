@@ -13,7 +13,7 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
-layout_mode: 'kompakt'
+layout_mode: 'brow'
 optimization:
   status: optimized
   viewport: [1920, 953]

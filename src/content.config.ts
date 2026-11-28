@@ -1,4 +1,4 @@
-﻿import { defineCollection, z } from 'astro:content';
+import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const works = defineCollection({
@@ -34,8 +34,8 @@ const works = defineCollection({
     band_swap_first_two: z.boolean().optional(),
     hero_crop: z.number().optional(),
     dim_crops: z.record(z.string(), z.number()).optional(),
-    dim_layout: z.enum(['kompakt', 'stack', 'reihen', 'band', 'heroleft', 'threecol', 'underhero', 'mosaic4', 'portraitgrid', 'duo', 'duorow']).optional(),
-    layout_mode: z.enum(['kompakt', 'stack', 'reihen', 'band', 'heroleft', 'threecol', 'underhero', 'mosaic4', 'portraitgrid', 'duo', 'duorow']).optional(),
+    dim_layout: z.enum(['kompakt', 'stack', 'reihen', 'band', 'heroleft', 'threecol', 'underhero', 'mosaic4', 'portraitgrid', 'duo', 'duorow', 'brow', 'duo-side', 'quell', 'browstack', 'browstack-l']).optional(),
+    layout_mode: z.enum(['kompakt', 'stack', 'reihen', 'band', 'heroleft', 'threecol', 'underhero', 'mosaic4', 'portraitgrid', 'duo', 'duorow', 'brow', 'duo-side', 'quell', 'browstack', 'browstack-l']).optional(),
     mosaic_meta_share: z.number().min(0.2).max(0.6).optional(),
     gallery_max_height: z.number().optional(),
     gallery_main_position: z.enum(['top', 'center', 'bottom']).optional(),

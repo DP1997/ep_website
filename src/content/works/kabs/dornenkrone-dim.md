@@ -13,7 +13,7 @@ tags:
   gebaeudetyp: ['Pflegeheim']
   material: ['Textil']
 dim: true
-dim_layout: heroleft
+dim_layout: browstack
 copy_align: bottom
 variant_of: 'dornenkrone'
 sortOrder: 1999.5

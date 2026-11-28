@@ -12,7 +12,7 @@ tags:
   kontext: ['Sakral']
   gebaeudetyp: ['Bürgerhaus']
   material: ['Glas']
-layout_mode: 'duo'
+layout_mode: 'browstack-l'
 optimization:
   status: optimized
   viewport: [1920, 953]
