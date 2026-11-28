@@ -76,6 +76,7 @@ function Write-Tail([string]$Path, [int]$Lines, [int]$MaxBytes) {
       $buffer = New-Object byte[] ($length - $offset)
       $null = $fs.Read($buffer, 0, $buffer.Length)
       $text = [Text.Encoding]::UTF8.GetString($buffer)
+      if ([string]::IsNullOrWhiteSpace($text)) { return }
       ($text -split "`r?`n") | Select-Object -Last $Lines
     }
     finally { $fs.Close() }
@@ -120,7 +121,9 @@ $proc.WaitForExit()
 $code = $proc.ExitCode
 $duration = -1
 try { $duration = [Math]::Round(($proc.ExitTime - $proc.StartTime).TotalSeconds, 2) } catch { }
-Write-Output ("exit={0} time={1}s" -f $code, $duration)
+# InvariantCulture: die Zeitangabe ist maschinenlesbar (Punkt statt Komma).
+$durationText = $duration.ToString('0.00', [Globalization.CultureInfo]::InvariantCulture)
+Write-Output ("exit={0} time={1}s" -f $code, $durationText)
 Write-Output '--- stdout (tail)'; Write-Tail $outLog 40 4096
 if ((Test-Path $errLog) -and (Get-Item $errLog).Length -gt 0) {
   Write-Output '--- stderr (tail)'; Write-Tail $errLog 20 4096

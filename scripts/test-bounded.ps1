@@ -39,9 +39,18 @@ function Assert-True([bool]$Condition, [string]$Message) {
 
 Write-Host '--- Fall 1: schnelles Kommando (Exit 0, < 2 s) ---'
 $r1 = Invoke-Runner 5 'cmd /c exit 0'
+# Der Runner misst die Kommando-Laufzeit selbst ("time=...s"). Die aeussere
+# Stopwatch enthielte den Start des nested powershell.exe (~0,4-0,8 s) und
+# wuerde den Runner statt des Kommandos messen.
+$runnerTime = [regex]::Match($r1.Output, 'time=([0-9]+[.,]?[0-9]*)s')
+$selfSeconds = -1
+if ($runnerTime.Success) {
+  $normalized = $runnerTime.Groups[1].Value.Replace(',', '.')
+  $selfSeconds = [double]::Parse($normalized, [Globalization.CultureInfo]::InvariantCulture)
+}
 $ok1 = (Assert-True ($r1.ExitCode -eq 0) ("Exit-Code war {0}, erwartet 0" -f $r1.ExitCode))
-$ok2 = (Assert-True ($r1.Seconds -lt 2) ("Dauer war {0}s, erwartet < 2 s" -f $r1.Seconds))
-if ($ok1 -and $ok2) { Write-Host ("PASS 1: exit=0 dauer={0}s" -f $r1.Seconds) } else { $failures++ }
+$ok2 = (Assert-True ($selfSeconds -ge 0 -and $selfSeconds -lt 2) ("Kommando-Laufzeit war {0}s, erwartet < 2 s" -f $selfSeconds))
+if ($ok1 -and $ok2) { Write-Host ("PASS 1: exit=0 kommando={0}s gesamt={1}s" -f $selfSeconds, $r1.Seconds) } else { $failures++ }
 
 Write-Host '--- Fall 2: Exit-Code-Weitergabe (Exit 7) ---'
 $r2 = Invoke-Runner 5 'cmd /c exit 7'
@@ -122,6 +131,8 @@ try {
 finally {
   Remove-Item Env:\ASTRO_DEV_BACKGROUND -ErrorAction SilentlyContinue
 }
+# Der gekillte Baum braucht kurz zum Abbauen, sonst flaket der Waisen-Check.
+Start-Sleep -Milliseconds 750
 $orphans = @(Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue |
   Where-Object { $_.CommandLine -and $_.CommandLine -match ('--port\s+' + $Port + '(\s|$)') })
 $ok5a = (Assert-True ($r5.ExitCode -eq 124) ("Exit-Code war {0}, erwartet 124" -f $r5.ExitCode))

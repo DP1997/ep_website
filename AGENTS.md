@@ -31,11 +31,12 @@
 - **Harte Regel:** Jeder Shell-Aufruf kehrt innerhalb eines festen Zeitlimits zurueck. Ein haengender Aufruf blockiert die Session bis zum manuellen Abbruch.
 - **Dev-Server ausschliesslich ueber** `scripts/dev-server.ps1 start|stop|restart|status` (Port-Default 4321). Nie `npm run dev`, `astro dev` oder `npx astro dev` im Vordergrund aufrufen.
 - **Bounded-Runner:** `scripts/run-bounded.ps1 -TimeoutSec 10 -CommandLine "npm run build"` — killt den Prozessbaum bei Ueberschreitung, meldet `TIMEOUT` und liefert Exit-Code 124.
-- **Verboten in Agent-Pfaden:** `-Wait`, `Wait-Process`, `Get-Content -Wait`, `taskkill /IM <name>` (nur `taskkill /PID <pid> /T /F` mit PID aus Listener oder `.dev.pid`).
+- **Verboten in Agent-Pfaden:** `-Wait`, `Wait-Process`, `Get-Content -Wait`, `taskkill /IM <name>` (nur `taskkill /PID <pid> /T /F` mit PID aus Listener oder `.dev-<port>.pid`; nie einen Prozess eines anderen Worktrees beenden).
 - **Kein `Start-Process` fuer langlebige Kindprozesse:** `Start-Process` erbt die stdout-Pipe des Aufrufers — eine nachgelagerte PowerShell-Pipe (`| Out-String`) wartet dann auf EOF der geerbten Pipe und blockiert bis zum Ende des Kindes. Detached ueber `cmd /c start "" /b ...` starten (kein Handle-Erbe).
-- **Readiness gedeckelt:** Hoechstens 20 × 250 ms pollen, nie laenger.
+- **Readiness gedeckelt:** hoechstens 12 Poll-Iterationen (je ~0,15–0,5 s Pruefung + 250 ms Sleep), nie laenger.
 - **Ausgabe begrenzen:** Log-Tails (max. 40 Zeilen) statt Voll-Logs; Logpfade nennen.
 - **Messgrundlage:** `PROBE-FINDINGS.md` (Ursachen der bisherigen Haenger, mit Messwerten).
+
 ## Bibliotheken
 
 - **Aktive Pflege:** Nur aktiv gepflegte Quellen (Commits in den letzten 1–2 Jahren, aktive Issues/PRs, klare Roadmap, moderne Build-Tooling/CI).

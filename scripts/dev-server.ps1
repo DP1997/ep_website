@@ -33,6 +33,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path $PSScriptRoot -Parent
+$script:AstroBinPath = Join-Path $root 'node_modules\astro\bin\astro.mjs'
 $pidFile = Join-Path $root ".dev-$Port.pid"
 $logDir = Join-Path $env:TEMP 'opencode'
 $worktreeName = Split-Path $root -Leaf
@@ -48,11 +49,12 @@ function Get-PortHasSocket([int]$PortNumber) {
   # Schneller Vorfilter: netstat braucht ~13 ms, Get-NetTCPConnection ~130 ms
   # bis 0,5 s. Nur der Port wird geprueft - die Status-Spalte ist lokalisiert
   # (LISTENING / ABHOEREN), deshalb nicht auswerten.
+  # Liefert netstat gar keine Ausgabe (Tool fehlt), ist das Ergebnis
+  # unbestimmt -> true, damit das Cmdlet entscheidet.
   $netstat = netstat.exe -ano 2>$null
-  if ($netstat) {
-    foreach ($line in $netstat) {
-      if ($line -match '^\s*TCP\s+\S+:' + $PortNumber + '\s') { return $true }
-    }
+  if (-not $netstat) { return $true }
+  foreach ($line in $netstat) {
+    if ($line -match '^\s*TCP\s+\S+:' + $PortNumber + '\s') { return $true }
   }
   return $false
 }
@@ -81,12 +83,16 @@ function Get-ProcessCommandLine([int]$ProcessId) {
 }
 
 function Get-AstroPid([int]$PortNumber) {
-  # PID des Astro-Kindprozesses per Kommandozeile finden (nur zur Anzeige und
-  # als PID-Datei-Fallback; gekillt wird ausschliesslich der Listener-PID).
+  # PID des Astro-Kindprozesses per Kommandozeile finden - nur aus DIESEM
+  # Worktree (Pfadpruefung), sonst wuerde die PID eines fremden Worktrees
+  # in die PID-Datei wandern. Nur zur Anzeige und als Fallback; gekillt wird
+  # ausschliesslich der Listener-PID.
   try {
     $procs = Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue
     foreach ($p in $procs) {
-      if ($p.CommandLine -and $p.CommandLine -match 'astro\.mjs.+--port\s+' + $PortNumber + '(\s|$)') {
+      if ($p.CommandLine -and
+        $p.CommandLine.Contains($script:AstroBinPath) -and
+        $p.CommandLine -match 'astro\.mjs.+--port\s+' + $PortNumber + '(\s|$)') {
         return [int]$p.ProcessId
       }
     }
@@ -118,7 +124,6 @@ function Get-AstroBin {
   if (Test-Path -LiteralPath $bin) { return $bin }
   return $null
 }
-
 function Start-Server {
   $listener = Get-ListenerPid $Port
   if ($listener -gt 0) {
@@ -153,7 +158,8 @@ function Start-Server {
   }
 
   # PID ermitteln: der Node-Prozess braucht wenige hundert ms, bis er im
-  # Prozessbild auftaucht - deshalb kurz und begrenzt pollen (max. 2 s).
+  # Prozessbild auftaucht - deshalb kurz und begrenzt pollen (8 x (CIM
+  # ~130 ms + 250 ms) = ~3 s Worst Case).
   $serverPid = 0
   for ($i = 0; $i -lt 8; $i++) {
     $serverPid = Get-AstroPid $Port
@@ -177,20 +183,32 @@ function Stop-Server {
     return 0
   }
 
-  # Sicherheitspruefung: nur ein Astro/Node-Prozess wird beendet. Ein
-  # fremder Prozess, der den Port uebernommen hat, wird NICHT gekillt.
+  # Sicherheitspruefung vor dem Kill:
+  #   - kein Prozess mehr   -> verwaiste PID-Datei aufraeumen, nichts zu tun
+  #   - fremder Prozess     -> NICHT beenden (z. B. Port von einem anderen
+  #                            Worktree oder fremden Programm belegt)
+  #   - fremder Worktree    -> ebenfalls NICHT beenden
   $cmdLine = Get-ProcessCommandLine $target
+  if ([string]::IsNullOrWhiteSpace($cmdLine)) {
+    Clear-Pid
+    Write-Host "stopped port=$Port (pid $target laeuft nicht mehr)"
+    return 0
+  }
   if ($cmdLine -notmatch 'astro\.mjs' -and $cmdLine -notmatch 'node') {
     Write-Host "ABGELEHNT port=$Port pid=$target (fremder Prozess, nicht beendet)"
+    return 1
+  }
+  if (-not $cmdLine.Contains($script:AstroBinPath)) {
+    Write-Host "ABGELEHNT port=$Port pid=$target (gehoert zu einem anderen Worktree, nicht beendet)"
     return 1
   }
 
   # Nur der Baum des Ziel-PID wird gekillt - nie nach Prozessnamen filtern.
   taskkill.exe /PID $target /T /F 2>$null | Out-Null
 
-  # Nachlauf: begrenzt warten, bis der Port frei ist.
-  for ($i = 0; $i -lt 20; $i++) {
-    if (-not (Get-PortHasSocket $Port)) { break }
+  # Nachlauf: begrenzt warten, bis der Listener weg ist (autoritative Pruefung).
+  for ($i = 0; $i -lt 10; $i++) {
+    if ((Get-ListenerPid $Port) -le 0) { break }
     Start-Sleep -Milliseconds 250
   }
 
@@ -215,8 +233,9 @@ function Get-Status {
 }
 
 function Wait-Ready([int]$MaxSeconds) {
-  # Readiness gedeckelt pollen: max. 20 x 250 ms.
-  $iterations = [Math]::Min(20, [Math]::Max(1, [int]($MaxSeconds * 4)))
+  # Readiness gedeckelt pollen: max. 12 Iterationen. Je Iteration kostet die
+  # Pruefung ~0,15-0,5 s (netstat + Cmdlet), der Sleep 250 ms.
+  $iterations = [Math]::Min(12, [Math]::Max(1, [int]($MaxSeconds * 4)))
   for ($i = 0; $i -lt $iterations; $i++) {
     if ((Get-ListenerPid $Port) -gt 0) { return $true }
     Start-Sleep -Milliseconds 250
