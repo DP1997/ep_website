@@ -66,6 +66,47 @@ IPC-Socket. `astro dev status` liest nur die Lock-Datei `.astro/dev.json`.
 `Get-Content <wachsendes Log> -Wait` laeuft nach 3 s noch, der Aufruf kehrt
 nie zurueck. Verboten in allen Agent-Pfaden.
 
+## H7 — Pipe-Erbe in einer PowerShell-Pipe (BESTAETIGT, zweiter Kontext)
+
+H2 gilt fuer den **Agent-Tool-Aufruf** (Warten auf den Prozess). In einer
+**PowerShell-Kette** (`& powershell.exe ... | Out-String`) wartet der Leser
+auf EOF der geerbten Pipe — und der geerbte Handle haengt am Kindprozess.
+Gemessen (Start-Varianten, Kind lebt 6 s, Eltern liest seine eigene
+stdout-Pipe):
+
+| Start-Variante | Rueckkehr des Lesers |
+|---|---|
+| `Start-Process node` (Redirect auf Dateien) | **6,26 s** (Pipe bleibt offen) |
+| `cmd /c start "" /b node ...` | **0,20 s** |
+| `astro dev --background` (Node spawn, stdio ignore) | **0,21 s** |
+
+Konsequenz: `Start-Process` ist fuer langlebige Kindprozesse ungeeignet,
+weil der Kindprozess den Pipe-Handle des Aufrufers erbt. `cmd /c start "" /b`
+und Astros eigener Background-Modus erben keine Handles.
+
+## H8 — `netstat`-Status ist lokalisiert (NEBENBEFUND)
+
+`netstat -ano` schreibt die Status-Spalte in der Systemsprache: auf diesem
+Host `ABHOEREN` (de-DE) statt `LISTENING` (en-US). Ein Regex auf `LISTENING`
+liefert hier **0 Treffer** bei 43 offenen Sockets — der Zweig waere toter
+Code, der Plan-Text nannte aber `Get-NetTCPConnection` als Primaerpfad.
+
+Konsequenz: `netstat` nur als schneller **Vorfilter** auf den Port
+(13 ms), die **autoritative** PID liefert `Get-NetTCPConnection -State Listen`
+(Enum, sprachunabhaengig, ~130 ms). Messung danach: `status` auf leerem Port
+0,31 s, auf belegtem Port 0,76 s.
+
+## H9 — `.dev.pid` mit leerem Inhalt (NEBENBEFUND)
+
+`(Get-Content $file -Raw).Trim()` wirft bei leerer Datei einen **terminierenden**
+Fehler (`$null.Trim()` bei `$ErrorActionPreference = 'Stop'`). Eine
+abgerissene PID-Datei (Prozess mitten im Schreiben beendet) haette `stop`
+mit Stack-Trace statt Statusmeldung abbrechen lassen.
+
+Konsequenz: PID-Datei immer auf Leerstring pruefen; zusaetzlich eine Datei
+pro Port (`.dev-<port>.pid`), damit `stop` nicht die PID eines anderen
+Ports treffen kann.
+
 ## Astro-7-Sonderbefund: Lock-Datei
 
 `astro dev` verwaltet eine Lock-Datei `.astro/dev.json`
@@ -93,5 +134,9 @@ nie zurueck. Verboten in allen Agent-Pfaden.
      neben dem Session-Server 4322),
    - die Lock-Datei eines fremden Astro-Servers nicht veraendert wird.
 3. `status`/`stop` lesen den **Listener-PID** des Zielports (nicht die
-   Lock-Datei, nicht einen Namensfilter), `.dev.pid` nur als Fallback.
+   Lock-Datei, nicht einen Namensfilter), `.dev-<port>.pid` nur als Fallback.
+   Vor dem Kill wird die Kommandozeile des Ziels geprueft — ein fremder
+   Prozess, der den Port uebernommen hat, wird nicht beendet.
 4. `Get-Content -Wait`, `-Wait`, `Wait-Process` bleiben verboten.
+5. Detach nur ueber `cmd /c start "" /b` (kein Handle-Erbe, H7) — nie
+   `Start-Process` fuer langlebige Kindprozesse.

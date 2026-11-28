@@ -15,6 +15,7 @@ pnpm-debug.log*
 devserver.log
 devserver.err.log
 .dev.pid
+.dev-*.pid
 dev*.log
 
 

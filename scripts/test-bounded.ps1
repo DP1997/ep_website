@@ -60,12 +60,18 @@ if ($pidMatch.Success) {
   $hungPid = [int]$pidMatch.Groups[1].Value
   $pidAlive = [bool](Get-Process -Id $hungPid -ErrorAction SilentlyContinue)
 }
+# Grandchild: der node-Prozess im cmd-Baum muss ebenfalls weg sein.
+$grandChildren = @(Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue |
+  Where-Object { $_.CommandLine -and $_.CommandLine -match 'setInterval' })
 $ok3a = (Assert-True ($r3.ExitCode -eq 124) ("Exit-Code war {0}, erwartet 124" -f $r3.ExitCode))
 $ok3b = (Assert-True ($r3.Seconds -le 6) ("Dauer war {0}s, erwartet <= 6 s" -f $r3.Seconds))
 $ok3c = (Assert-True $timeoutReported 'Ausgabe enthaelt kein TIMEOUT')
-$ok3d = (Assert-True (-not $pidAlive) 'Kind-Prozess lebt nach dem Timeout noch')
-if ($ok3a -and $ok3b -and $ok3c -and $ok3d) {
-  Write-Host ("PASS 3: exit=124 dauer={0}s pid_tot" -f $r3.Seconds)
+# Nicht vakuum: eine PID muss gemeldet worden sein UND weg sein.
+$ok3d = (Assert-True $pidMatch.Success 'Es wurde keine PID gemeldet - Pruefung waere vakuum')
+$ok3e = (Assert-True (-not $pidAlive) 'Kind-Prozess lebt nach dem Timeout noch')
+$ok3f = (Assert-True ($grandChildren.Count -eq 0) ('Kind-Prozess lebt noch: {0} node-Prozess(e)' -f $grandChildren.Count))
+if ($ok3a -and $ok3b -and $ok3c -and $ok3d -and $ok3e -and $ok3f) {
+  Write-Host ("PASS 3: exit=124 dauer={0}s pid_tot kein_grandchild" -f $r3.Seconds)
 }
 else { $failures++ }
 
@@ -105,9 +111,30 @@ if ($ok4a -and $ok4b -and $ok4c) {
 }
 else { $failures++ }
 
+Write-Host '--- Fall 5: Gegenprobe Vordergrund-Dev-Server im Runner (Exit 124) ---'
+# ASTRO_DEV_BACKGROUND=1 erzwingt Astros Vordergrund-Modus - ohne diese
+# Variable legt Astro den Server in Agent-Umgebungen selbst in den
+# Hintergrund und der Aufruf kehrt sofort zurueck (PROBE-FINDINGS.md H1b).
+$env:ASTRO_DEV_BACKGROUND = '1'
+try {
+  $r5 = Invoke-Runner 5 ('npm run dev -- --port {0} --ignore-lock' -f $Port)
+}
+finally {
+  Remove-Item Env:\ASTRO_DEV_BACKGROUND -ErrorAction SilentlyContinue
+}
+$orphans = @(Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue |
+  Where-Object { $_.CommandLine -and $_.CommandLine -match ('--port\s+' + $Port + '(\s|$)') })
+$ok5a = (Assert-True ($r5.ExitCode -eq 124) ("Exit-Code war {0}, erwartet 124" -f $r5.ExitCode))
+$ok5b = (Assert-True ($r5.Seconds -le 10) ("Dauer war {0}s, erwartet <= 10 s" -f $r5.Seconds))
+$ok5c = (Assert-True ($orphans.Count -eq 0) ('Verwaister Dev-Server: {0} Prozess(e)' -f $orphans.Count))
+if ($ok5a -and $ok5b -and $ok5c) {
+  Write-Host ("PASS 5: exit=124 dauer={0}s kein_verwaister_server" -f $r5.Seconds)
+}
+else { $failures++ }
+
 if ($failures -gt 0) {
   Write-Host ("SELBSTTEST FEHLGESCHLAGEN: {0} Fall(e) fehlgeschlagen" -f $failures)
   exit 1
 }
-Write-Host 'SELBSTTEST OK (4/4)'
+Write-Host 'SELBSTTEST OK (5/5)'
 exit 0

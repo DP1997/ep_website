@@ -24,6 +24,7 @@
 
 param(
   [Parameter(Mandatory = $true)]
+  [ValidateRange(1, 2147483)]
   [int]$TimeoutSec,
   [string]$WorkDir = '',
   [string]$LogDir = '',
@@ -61,6 +62,27 @@ if ($line -eq '') {
   exit 1
 }
 
+function Write-Tail([string]$Path, [int]$Lines, [int]$MaxBytes) {
+  # Tail zeilen- UND byte-begrenzt: eine minifizierte Datei in einer Zeile
+  # darf nicht den ganzen Output in die Session ziehen.
+  if (-not (Test-Path -LiteralPath $Path)) { return }
+  try {
+    $fs = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    try {
+      $length = $fs.Length
+      $offset = 0
+      if ($length -gt $MaxBytes) { $offset = $length - $MaxBytes }
+      $null = $fs.Seek($offset, [IO.SeekOrigin]::Begin)
+      $buffer = New-Object byte[] ($length - $offset)
+      $null = $fs.Read($buffer, 0, $buffer.Length)
+      $text = [Text.Encoding]::UTF8.GetString($buffer)
+      ($text -split "`r?`n") | Select-Object -Last $Lines
+    }
+    finally { $fs.Close() }
+  }
+  catch { }
+}
+
 # Start ueber cmd.exe: erhaelt den Exit-Code des Kindes und beherrscht
 # redirection. Die Streams gehen in Dateien, der Parent haelt keine Pipe -
 # das Tool wartet damit nicht auf das Kind.
@@ -85,8 +107,8 @@ if (-not $exited) {
   taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null
   $null = $proc.WaitForExit(5000)
   Write-Output ("TIMEOUT after {0}s - process tree killed (pid {1})" -f $TimeoutSec, $proc.Id)
-  Write-Output '--- stdout (tail)'; Get-Content $outLog -Tail 40 -ErrorAction SilentlyContinue
-  Write-Output '--- stderr (tail)'; Get-Content $errLog -Tail 40 -ErrorAction SilentlyContinue
+  Write-Output '--- stdout (tail)'; Write-Tail $outLog 40 4096
+  Write-Output '--- stderr (tail)'; Write-Tail $errLog 40 4096
   Write-Output ("logs: {0} | {1}" -f $outLog, $errLog)
   exit 124
 }
@@ -99,9 +121,9 @@ $code = $proc.ExitCode
 $duration = -1
 try { $duration = [Math]::Round(($proc.ExitTime - $proc.StartTime).TotalSeconds, 2) } catch { }
 Write-Output ("exit={0} time={1}s" -f $code, $duration)
-Write-Output '--- stdout (tail)'; Get-Content $outLog -Tail 40 -ErrorAction SilentlyContinue
+Write-Output '--- stdout (tail)'; Write-Tail $outLog 40 4096
 if ((Test-Path $errLog) -and (Get-Item $errLog).Length -gt 0) {
-  Write-Output '--- stderr (tail)'; Get-Content $errLog -Tail 20 -ErrorAction SilentlyContinue
+  Write-Output '--- stderr (tail)'; Write-Tail $errLog 20 4096
 }
 Write-Output ("logs: {0} | {1}" -f $outLog, $errLog)
 exit $code
