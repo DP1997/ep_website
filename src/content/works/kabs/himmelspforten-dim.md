@@ -14,7 +14,7 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
-dim_layout: brow
+dim_layout: mosaic4
 variant_of: 'himmelspforten'
 sortOrder: -0.5
 ---
