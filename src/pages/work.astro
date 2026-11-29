@@ -1,8 +1,8 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import { compareWorks } from '../lib/sort';
+import { sortWorksWithVariants } from '../lib/sort';
 
 const allWorks = await getCollection('works');
 const projektstudien = await getCollection('projektstudien');
@@ -112,7 +112,7 @@ const categories = [
 // Build works per category
 function getWorksForCategory(cat: typeof categories[number]) {
   if ('filter' in cat && cat.filter) {
-    return allWorks.filter(cat.filter).sort(compareWorks);
+    return sortWorksWithVariants(allWorks.filter(cat.filter));
   }
   if ('subsections' in cat && cat.subsections) {
     return []; // group categories don't have works directly
@@ -134,7 +134,7 @@ const worksByCategory = Object.fromEntries(
 );
 
 // Flat, date-sorted list of all works for the filtered result view
-const allWorksSorted = [...allWorks].sort(compareWorks);
+const allWorksSorted = sortWorksWithVariants([...allWorks]);
 ---
 
 <BaseLayout>
@@ -215,9 +215,7 @@ const allWorksSorted = [...allWorks].sort(compareWorks);
           <div class="category-section category-section--group" data-category={cat.id}>
             <h2 class="bio-section-title bio-section-title--group">{cat.title}</h2>
             {cat.subsections.map(sub => {
-              const subWorks = allWorks
-                .filter(w => w.data.tags.kontext.includes(sub.tag))
-                .sort(compareWorks);
+              const subWorks = sortWorksWithVariants(allWorks.filter(w => w.data.tags.kontext.includes(sub.tag)));
               const subId = cat.id + '_' + sub.id;
               return (
                 <div class="category-section" data-category={subId} data-category-tag={sub.tag}>
