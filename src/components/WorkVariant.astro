@@ -22,8 +22,8 @@ interface Props {
     stack_copy_swapped?: boolean;
     stack_swap_columns?: boolean;
     band_narrow_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -746,6 +746,25 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         </div>
       )}
     </>
+  ) : dimMode === 'himmelB' ? (
+    <>
+      {heroImg && (
+        <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+      )}
+      <WorkCopy frontmatter={frontmatter} dim={dim} variant="split" style="grid-template-columns: repeat(3, minmax(0, 1fr)); --meta-col: 1 / 2; --body-col: 2 / -1;">
+        <slot />
+      </WorkCopy>
+      {gallery.length >= 3 && (
+        <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(gallery.slice(1, 3))};`}>
+          {gallery.slice(1, 3).map((g) => (
+            <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 45vw, 46vw" widths={[800, 1200, 1600]} />
+          ))}
+        </div>
+      )}
+      {gallery[0] && (
+        <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].index} style={`width: min(100%, calc(100svh * ${arOf(gallery[0].img)})); margin-inline: auto;`} sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+      )}
+    </>
   ) : dimMode === 'brow' ? (
     <>
       {heroImg && (
@@ -764,14 +783,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
-        style={`grid-template-columns: repeat(${Math.max(2, gallery.length)}, minmax(0, 1fr)); --meta-col: 1 / 2; --body-col: 2 / -1;`}
+        style={`grid-template-columns: ${rowTemplate(gallery)}; --meta-col: 1 / 2; --body-col: 2 / -1;`}
       >
         <slot />
       </WorkCopy>
       {gallery.length > 0 && (
         <div
           class="wv-strip"
-          style={`grid-template-columns: repeat(${gallery.length}, minmax(0, 1fr));`}
+          style={`grid-template-columns: ${rowTemplate(gallery)};`}
         >
           {gallery.map((g) => (
             <WorkFigure

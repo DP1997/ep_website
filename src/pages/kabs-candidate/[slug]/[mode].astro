@@ -3,7 +3,7 @@ import WorkLayout from '../../../layouts/WorkLayout.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const modes = ['mosaic4', 'band', 'stack', 'brow', 'duo-side', 'kompakt', 'heroleft', 'portraitgrid', 'threecol', 'duorow', 'underhero', 'reihen', 'duo', 'quell', 'browstack', 'browstack-l'];
+  const modes = ['mosaic4', 'band', 'stack', 'brow', 'duo-side', 'kompakt', 'heroleft', 'portraitgrid', 'threecol', 'duorow', 'underhero', 'reihen', 'duo', 'quell', 'browstack', 'brow2', 'browstack-l'];
   const works = await getCollection('works', ({ id }) => id.startsWith('kabs/'));
   return works.flatMap((work) => modes.map((mode) => ({
     params: { slug: work.id.split('/').pop()!, mode },
