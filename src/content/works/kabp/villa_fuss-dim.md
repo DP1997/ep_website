@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Villa Fuss'
 location: 'Überlingen, Bodensee'
 description: 'Gestaltung mit Glas, Mosaik, Wandmalerei und Putzrelief'
@@ -16,6 +16,8 @@ tags:
   gebaeudetyp: ['Privat']
   material: ['Glas', 'Mosaik']
 dim: true
+dim_layout: stack
+stack_copy_stacked: true
 variant_of: 'villa_fuss'
 sortOrder: 1999.5
 ---
