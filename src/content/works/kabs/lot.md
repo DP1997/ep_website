@@ -8,6 +8,7 @@ client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'lot'
 layout_mode: 'lotA'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

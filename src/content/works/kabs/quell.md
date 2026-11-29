@@ -9,6 +9,7 @@ image_layout: "1-3"
 image_dir: 'quell'
 layout_mode: 'mosaic4'
 copy_align: bottom
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

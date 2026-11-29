@@ -8,6 +8,7 @@ client: 'Evang. Kirche Hessen-Nassau'
 image_layout: "1-3e"
 image_dir: 'himmelspforten'
 lightbox_max: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

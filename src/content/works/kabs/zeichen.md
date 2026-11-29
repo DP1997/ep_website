@@ -7,6 +7,7 @@ date: "2003"
 client: 'Evang. Kirche Bodenseekreis'
 image_layout: "1-2"
 image_dir: 'zeichen'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

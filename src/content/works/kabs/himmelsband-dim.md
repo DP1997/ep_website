@@ -7,6 +7,7 @@ date: "2017"
 client: 'Bischoefliches Bauamt Mainz'
 image_layout: "1-3"
 image_dir: 'himmelsband'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
