@@ -8,6 +8,7 @@ client: 't.b.d.'
 image_layout: "1-2"
 image_dir: 'weite'
 gallery_swap: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

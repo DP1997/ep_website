@@ -1,8 +1,8 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import LinkedImage from '../components/LinkedImage.astro';
-import { compareWorks } from '../lib/sort';
+import { sortWorksWithVariants } from '../lib/sort';
 
 export async function getStaticPaths() {
   const categories = ['kabs', 'kabp', 'fw'];
@@ -26,7 +26,7 @@ const meta = categories[category!];
 const works = await getCollection('works', ({ id }) => id.startsWith(category! + '/'));
 // Sortierung: Jahr absteigend (sortOrder als Primärschlüssel), Werke ohne
 // Datum (z. B. "t.b.d.") ans Ende.
-const sorted = [...works].sort(compareWorks);
+const sorted = sortWorksWithVariants([...works]);
 
 // Import all images from assets eagerly
 const allImages = import.meta.glob<{ default: ImageMetadata }>(

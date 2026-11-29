@@ -20,8 +20,8 @@ interface Props {
     lightbox_max?: boolean;
     dim?: boolean;
     variant_of?: string;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA';
   };
   category?: string;
   slug?: string;
@@ -364,6 +364,8 @@ const stripSizes = '(min-width: 741px) 33vw, 46vw';
     data-work={frontmatter.variant_of ?? ''}
     data-copy-align={frontmatter.copy_align ?? 'top'}
     data-hero-fit={heroImg ? '' : undefined}
+    data-sakral={category === 'kabs' ? '' : undefined}
+    data-copy-stacked={frontmatter.copy_stacked ? '' : undefined}
     style={[
       heroImg ? `--fit-ar: ${fitAR.toFixed(4)}; --hero-ar: ${heroAR.toFixed(4)};` : ''
     ].filter(Boolean).join(' ') || undefined}

@@ -10,6 +10,8 @@ interface HasData {
   data: {
     sortOrder?: number;
     date: string;
+    variant_of?: string;
+    dim?: boolean;
   };
 }
 
@@ -28,4 +30,24 @@ function effectiveYear(w: HasData): number {
 // Absteigend sortieren: hoeheres effektives Jahr steht weiter vorne.
 export function compareWorks(a: HasData, b: HasData): number {
   return effectiveYear(b) - effectiveYear(a);
+}
+// Übersicht: A/B-Varianten desselben Werks bleiben als Paar zusammen.
+// Gruppen werden nach dem Basiswerk (A) einsortiert, innerhalb der Gruppe
+// steht A vor B. Das verändert nur die Reihenfolge, nicht die Werte.
+export function sortWorksWithVariants<T extends HasData & { id: string }>(works: T[]): T[] {
+  const keyOf = (w: T) => w.data.variant_of ?? w.id.split('/').pop() ?? w.id;
+  const groups = new Map<string, T[]>();
+  for (const work of works) {
+    const key = keyOf(work);
+    const group = groups.get(key) ?? [];
+    group.push(work);
+    groups.set(key, group);
+  }
+
+  const groupBase = (group: T[]) => group.find((w) => !w.data.dim) ?? group[0];
+  const ordered = [...groups.values()].sort((a, b) => compareWorks(groupBase(a), groupBase(b)));
+
+  return ordered.flatMap((group) =>
+    [...group].sort((a, b) => Number(a.data.dim ?? false) - Number(b.data.dim ?? false))
+  );
 }

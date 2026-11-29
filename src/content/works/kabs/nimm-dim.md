@@ -14,8 +14,9 @@ tags:
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
-dim_layout: brow2
+dim_layout: stack
 stack_swap_columns: true
+stack_copy_stacked: true
 variant_of: 'nimm'
 sortOrder: 1999.5
 ---

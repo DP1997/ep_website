@@ -1,4 +1,4 @@
-﻿/* Werkseiten-Layout nach Contract.md (Bündigkeit, Dichte, Hero).
+/* Werkseiten-Layout nach Contract.md (Bündigkeit, Dichte, Hero).
    Der Container ist das "Blatt": 1 s = 1 cqw, Gaps = 1,5 s. */
 
 .wc {
@@ -33,6 +33,21 @@
 @media (max-width: 900px) {
   .wc[data-hero-fit] {
     width: min(88vw, calc(100svh * var(--fit-ar, 0.88)));
+  }
+}
+
+/* Sakrale KAB: Hero muss mit Website-Titel und -Untertitel im ersten
+   Viewport liegen, nicht nur fuer sich allein. 16rem (160px) deckt Header,
+   Untertitel und den Abstand zum Blatt ab; dadurch skaliert das ganze
+   Blatt proportional herunter und bleibt buendig. */
+.wc[data-sakral][data-hero-fit] {
+  --hero-chrome: 16rem;
+  width: min(82vw, calc((100svh - var(--hero-chrome)) * var(--fit-ar, 0.82)));
+}
+
+@media (max-width: 900px) {
+  .wc[data-sakral][data-hero-fit] {
+    width: min(88vw, calc((100svh - var(--hero-chrome)) * var(--fit-ar, 0.88)));
   }
 }
 
@@ -77,17 +92,18 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  justify-content: space-between;
 }
 
 /* Labels folgen direkt auf der Beschreibung - der Meta-Block wird nicht
    kuenstlich in die Zeilenhoehe gestreckt (F1). Die Zeilenhöhe entsteht
    stattdessen aus dem Textfeld, das seine Absaetze auf die Zeile verteilt. */
-.wc-copy--wide .wc-meta { justify-content: flex-start; }
+.wc-copy--wide .wc-meta { justify-content: space-between; }
 
 .wc-copy--wide .wc-labels {
   margin-top: 0;
   flex: 1 1 auto;
-  justify-content: flex-start;
+  justify-content: space-between;
 }
 .wc-copy--wide .wc-labels::before { content: ''; }
 .wc-copy--wide .wc-desc { margin-bottom: 0; }
@@ -152,16 +168,16 @@
   grid-column: var(--meta-col, 1);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   min-width: 0;
 }
 
-/* Labels unten buendig - der Abstand waechst zwischen Beschreibung und
-   Labels, nicht zwischen den Labels selbst. */
+/* Labels unten buendig - der Abstand waechst gleichmaessig zwischen
+   Beschreibung und Labels sowie zwischen den Labels selbst. */
 .wc-copy--split .wc-labels {
   margin-top: 0;
   flex: 1 1 auto;
-  justify-content: flex-start;
+  justify-content: space-between;
 }
 .wc-copy--split .wc-labels::before { content: ''; }
 .wc-copy--split .wc-desc { margin-bottom: 0; }
@@ -347,6 +363,62 @@
 
 .wc-body p { margin: 0 0 var(--gap); }
 .wc-body p:last-child { margin-bottom: 0; }
+
+/* Meta-Abstaende normieren: Titel -> Beschreibung -> Label -> Label.
+   Ein Abstand = --gap; in gestapelten Textbaendern ist der Abstand
+   Meta -> Inhalt doppelt so gross. In Split/Wide werden die Labels
+   direkt als Flex-Kinder verteilt, damit auch dort alle Abstaende gleich
+   sind und die Unterkante am Inhaltstext endet. */
+.wc {
+  --meta-space: max(12px, var(--gap));
+}
+
+.wc-title {
+  margin-bottom: var(--meta-space);
+}
+
+.wc-desc {
+  margin-bottom: var(--meta-space);
+}
+
+.wc-labels {
+  gap: var(--meta-space);
+}
+
+.wc-copy--split .wc-title,
+.wc-copy--wide .wc-title,
+.wc-copy--split .wc-desc,
+.wc-copy--wide .wc-desc,
+.wc-copy--stacked .wc-title,
+.wc-copy--stacked .wc-desc {
+  margin-bottom: 0;
+}
+
+.wc-copy--split .wc-labels,
+.wc-copy--wide .wc-labels {
+  display: contents;
+}
+
+.wc-copy--stacked .wc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meta-space);
+}
+
+.wc-copy--stacked .wc-labels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--meta-space);
+}
+
+.wc-copy--stacked {
+  gap: calc(2 * var(--meta-space));
+}
+.wc-copy--split .wc-labels::before,
+.wc-copy--wide .wc-labels::before {
+  content: none;
+}
+
 
 /* --- Figures ------------------------------------------------------------ */
 .wc-fig {
@@ -585,4 +657,55 @@
 .wc-copy--mosaic .wc-labels::before { content: ''; }
 .wc-copy--mosaic .wc-desc { margin-bottom: 0; }
 .wc-copy--mosaic .wc-body { grid-column: 4; grid-row: 2 / span 2; align-self: stretch; justify-content: flex-start; }
+/* Einzelne Werke: Meta und Inhalt untereinander statt nebeneinander. */
+.wc[data-copy-stacked] .wc-copy--split,
+.wc[data-copy-stacked] .wc-copy--wide {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
 
+.wc[data-copy-stacked] .wc-copy--split .wc-meta,
+.wc[data-copy-stacked] .wc-copy--wide .wc-meta,
+.wc[data-copy-stacked] .wc-copy--split .wc-body,
+.wc[data-copy-stacked] .wc-copy--wide .wc-body {
+  grid-column: 1 !important;
+}
+
+/* Ecce B: vierteilige Bildzeile nutzt die verfuegbare Blattbreite. */
+.wc[data-work='ecce_homo'][data-layout='dim'] {
+  width: 82vw;
+}
+
+@media (max-width: 900px) {
+  .wc[data-work='ecce_homo'][data-layout='dim'] {
+    width: 88vw;
+  }
+}
+/* Gestapelte Copy (auch wenn das Ursprungsraster split/wide war):
+   gleiche Meta-Abstaende wie in .wc-copy--stacked, Meta -> Body doppelt. */
+.wc[data-copy-stacked] .wc-copy--split,
+.wc[data-copy-stacked] .wc-copy--wide {
+  row-gap: calc(2 * var(--meta-space));
+}
+
+.wc[data-copy-stacked] .wc-copy--split .wc-meta,
+.wc[data-copy-stacked] .wc-copy--wide .wc-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--meta-space);
+}
+
+.wc[data-copy-stacked] .wc-copy--split .wc-labels,
+.wc[data-copy-stacked] .wc-copy--wide .wc-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--meta-space);
+}
+
+.wc[data-copy-stacked] .wc-copy--split .wc-title,
+.wc[data-copy-stacked] .wc-copy--split .wc-desc,
+.wc[data-copy-stacked] .wc-copy--wide .wc-title,
+.wc[data-copy-stacked] .wc-copy--wide .wc-desc {
+  margin-bottom: 0;
+}
