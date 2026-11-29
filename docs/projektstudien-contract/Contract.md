@@ -539,8 +539,27 @@ Gilt fuer alle KAB-Seiten (`kabp`, `kabs`, Basis und Dim). Verschaerft §18/§19
 1. **A2 ist ein Filter, keine Kennzahl.** Jeder Kandidat wird vor der Dichtemessung gegen A2 geprueft: Flush <= 3 px, Copy-Zeile = Spaltenraster der Bildzeile, Meta/Body an genau einer Spalte (Span nur voller Span), Bild <= 100 svh, kein Overlap/H-Scroll. Ein Kandidat mit A2-Fehler ist ungueltig; `fill` wird fuer ihn nicht verglichen.
 2. **Deskriptor Pflicht.** Jede KAB-Seite deklariert ihr Raster (`layout: { rows, cols, copyRow, metaCol, bodyCol, family }`). Der Pruefer (`scripts/kab-audit.mjs`) misst das gerenderte DOM gegen diese Deklaration.
 3. **A/B sind eigenstaendig.** Dim muss sich in Zeilen- und/oder Spaltenzahl sowie Copy-Position signifikant von der Basis unterscheiden; die gleiche Anordnung mit anderem Modusnamen ist kein B.
-4. **Meta-Gruppe statt Spreizung.** Meta-Felder werden als Gruppe gestreckt (F1: Desc->Label1 und Label-Gaps gleichmaessig, <= 1 px Streuung). Ein einzelner Grossabstand oder `space-between` ueber die gesamte Feldhoehe ist unzulaessig; Labels bleiben oben als Block erkennbar.
+4. **Meta-Abstaende normiert.** Titel->Beschreibung, Beschreibung->Label 1 und alle Label-Gaps haben denselben Wert `--meta-space` (Streuung <= 1 px). Bei nebeneinanderliegenden Feldern wird die Resthoehe ueber diese gleichen Abstaende verteilt, sodass Meta-Unterkante = Body-Unterkante; bei gestapelter Copy ist Meta->Body exakt `2 * --meta-space`.
 5. **Keine Kanten-Hacks.** `align-self`, negative Margins oder Transform duerfen keine Flush-Kante erzeugen. Kanten entstehen aus Raster + Spans.
 6. **Hochformate brauchen Desktop-Raster.** Ein Layout, das nur aus einer schmalen vertikalen Spalte besteht, ist fuer Mobile zulaessig, auf Desktop aber ungueltig (A11: Width first; mindestens zwei Hauptspalten, ausser A12 erzwingt es und es ist deklariert).
 7. **Vollstaendigkeit.** Alle Bilder der Galerie werden gerendert; `groupRows`-Restbilder (`asideImg`) und `duo`-Slices duerfen nicht verschwinden.
 8. **Durchsetzung.** `npm run audit:kab` muss 0 Fehler liefern; `optimization-audit` bleibt Metadatencheck, ersetzt A2 nicht.
+---
+
+## 21. KAB-Amendment v3.8 - Hero und Website-Titel im ersten Viewport (MUSS)
+
+Gilt fuer alle KAB-Seiten (`kabs`, `kabp`, Basis und Dim). Verschaerft §18/§20; bei Konflikt gilt die strengere Regel.
+
+1. **Harter Viewport-Constraint H0.** Bei 100 % Zoom muss das Hero-Bild zusammen mit dem Website-Titel und dem Untertitel vollstaendig im ersten Viewport sichtbar sein, ohne Scrollen. Ziel-Viewports: 1920x953 und 1440x900; zusaetzlich 1366x768 pruefen.
+2. **Fit-Formel.** Fuer KAB gilt `W = min(82vw, (100svh - H_chrome) * fitAR)`; `H_chrome` ist die gemessene Hoehe aus Header (Titel + Untertitel) und Abstand zum Blatt (aktuell 160 px). Das gesamte Blatt skaliert mit `W`; Bilder, Gaps und Spalten bleiben proportional.
+3. **Konsequenz fuer das Raster.** Ein Hochformat-Hero wird hoehenbegrenzt, ein Querformat-Hero breitenbegrenzt. Detailbilder und Text duerfen deshalb nur noch **links oder rechts vom Hero** oder **unter dem Hero** stehen. Keine Bild- oder Textzeile oberhalb des Hero.
+4. **Erlaubte Strukturfamilien (KAB).**
+   - **F1 Hero + Details links + Text unten**
+   - **F2 Hero + Details rechts + Text unten**
+   - **F3 Hero + Text links + Details unten**
+   - **F4 Hero + Text rechts + Details unten**
+   - **F5 Hero + Textband unten + Details darunter** (z. B. Schichtungen A)
+   Meta/Body **nebeneinander** oder **untereinander** ist eine Copy-Variante, keine neue Strukturfamilie. Die Wahl richtet sich nach Laenge von Meta-Beschreibung und Body.
+5. **A/B-Eigenstaendigkeit bleibt.** Dim muss sich in Strukturfamilie, Zeilen-/Spaltenzahl oder Copy-Position signifikant von der Basis unterscheiden. Reine Bildreihenfolge oder nur ein anderer Modusname ist kein B.
+6. **Audit.** `npm run audit:kab` prueft zusaetzlich: `headerBottom + heroHeight <= viewportHeight` (Toleranz 1 px) und keine Inhalte oberhalb des Hero. Ein Kandidat, der H0 verletzt, ist ungueltig, unabhaengig von `fill` oder Hero-Anteil.
+7. **Analysepflicht.** Vor dem Umbau wird jede KAB-Seite einer der Familien F1-F5 zugeordnet; Seiten ausserhalb dieser Familien werden als deklarierte Ausnahme oder als Umbaukandidat gefuehrt.
