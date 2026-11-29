@@ -709,3 +709,8 @@
 .wc[data-copy-stacked] .wc-copy--wide .wc-desc {
   margin-bottom: 0;
 }
+/* Mosaic-B: der Body spannt Zeile 2/3; die Textzeilen werden ueber die
+   volle Hoehe verteilt, damit die Unterkante mit den Bildern schliesst. */
+.wc-copy--mosaic .wc-body {
+  justify-content: space-between;
+}
