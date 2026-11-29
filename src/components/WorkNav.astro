@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { compareWorks } from '../lib/sort';
+import { sortWorksWithVariants } from '../lib/sort';
 
 interface Props {
   category: string;
@@ -26,9 +26,9 @@ function previewImage(work: { data: { image_dir: string } }) {
 }
 
 // Blättern in derselben Reihenfolge wie die Kategorie-Übersicht (Rundlauf).
-const works = (await getCollection('works', ({ id }) => id.startsWith(category + '/')))
-  .slice()
-  .sort(compareWorks);
+const works = sortWorksWithVariants(
+  await getCollection('works', ({ id }) => id.startsWith(category + '/'))
+);
 
 const currentIndex = works.findIndex((work) => work.id.split('/').pop() === slug);
 const prevWork =
