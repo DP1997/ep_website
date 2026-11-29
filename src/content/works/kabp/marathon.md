@@ -7,6 +7,7 @@ date: "2026"
 client: 'Stadt Kandel'
 image_layout: "1-3"
 image_dir: 'marathon'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

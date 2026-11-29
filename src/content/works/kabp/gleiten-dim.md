@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Gleiten'
 location: 'Berufsgenossenschaftliche Unfallklinik, Ludwigshafen-Oggersheim'
 description: 'Künstlerische Gestaltung der Kapellenfenster und des Tabernakels'
@@ -11,6 +11,7 @@ dim_layout: stack
 stack_swap_columns: true
 copy_align: center
 gallery_swap: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

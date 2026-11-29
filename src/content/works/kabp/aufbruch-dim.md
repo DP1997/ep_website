@@ -14,6 +14,7 @@ hero_crop: 0.9
 dim_crops:
   "5": 0.5732
 gallery_reverse: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

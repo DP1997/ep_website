@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Bildungsspirale'
 location: 'Realschule Limburgerhof, Speyer'
 description: 'Email auf Stahl, achtteilige Emailplastik, ca. 20m Durchmesser, Stelenhöhe 140 bis 600cm'
@@ -9,6 +9,7 @@ image_layout: "1-3"
 image_dir: 'bildungsspirale'
 hero_fit: true
 gallery_reverse: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

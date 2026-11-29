@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Christophorus'
 location: 'Christophorus Grundschule, Mülheim-Kärlich'
 description: 'Fassadengestaltung mit Rockpanelplatten, graviert, emailliert, vergoldet, 1400 x 510cm'
@@ -10,6 +10,7 @@ image_dir: 'christophorus'
 hero_fit: true
 gallery_swap: true
 copy_align: center
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

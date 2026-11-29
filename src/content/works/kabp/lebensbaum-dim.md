@@ -8,6 +8,7 @@ client: 'Stadt Ludwigshafen'
 image_layout: "1-4"
 image_dir: 'lebensbaum'
 dim_layout: reihen
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

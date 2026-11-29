@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Impuls'
 location: 'Neurochirurgisches Universitätsklinikum, Mainz'
 description: "Floatglas bemalt, graviert, partiell gesandstrahlt, zu Sicherheitsglas vorgespannt,\nje 275 x 60cm"
@@ -9,6 +9,7 @@ image_layout: "1-2"
 image_dir: 'impuls'
 hero_fit: true
 impuls: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']
