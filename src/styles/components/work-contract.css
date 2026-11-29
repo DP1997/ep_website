@@ -36,17 +36,17 @@
   }
 }
 
-/* Sakrale KAB: Hero muss mit Website-Titel und -Untertitel im ersten
+/* KAB (sakral und profan): Hero muss mit Website-Titel und -Untertitel im ersten
    Viewport liegen, nicht nur fuer sich allein. 16rem (160px) deckt Header,
    Untertitel und den Abstand zum Blatt ab; dadurch skaliert das ganze
    Blatt proportional herunter und bleibt buendig. */
-.wc[data-sakral][data-hero-fit] {
+.wc[data-kab][data-hero-fit] {
   --hero-chrome: 16rem;
   width: min(82vw, calc((100svh - var(--hero-chrome)) * var(--fit-ar, 0.82)));
 }
 
 @media (max-width: 900px) {
-  .wc[data-sakral][data-hero-fit] {
+  .wc[data-kab][data-hero-fit] {
     width: min(88vw, calc((100svh - var(--hero-chrome)) * var(--fit-ar, 0.88)));
   }
 }
