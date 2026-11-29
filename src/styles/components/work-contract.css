@@ -714,3 +714,18 @@
 .wc-copy--mosaic .wc-body {
   justify-content: space-between;
 }
+/* Villa A: Copy-Spalte vom Hero bis zur Detailzeile; grosses Bild endet an
+   der Hero-Unterkante, Body beginnt auf der Detailzeile. */
+.wc-copy--villa {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: var(--gap);
+  align-content: stretch;
+}
+.wc-copy--villa .wc-between {
+  min-height: 0;
+  align-self: stretch;
+}
+.wc-copy--villa .wc-body {
+  min-height: var(--villa-under-h, 0);
+}

@@ -289,6 +289,10 @@ const villaDimFrac = villaDimFractions(villaHeroAR, villaDimSumInv, gapFrac);
 const villaDimHeroHcqw = (villaDimFrac.heroFrac * 100) / villaHeroAR;
 const villaBaseHeroHcqw = (50 * (1 - gapFrac)) / villaHeroAR;
 const villaCopyHeroHcqw = dim ? villaDimHeroHcqw : villaBaseHeroHcqw;
+const villaUnderHcqw = villaUnder.length
+  ? ((100 - gapFrac * 100) / 2 - gapFrac * 100) /
+    villaUnder.reduce((s, g) => s + arOf(g.img), 0)
+  : 0;
 const villaDimRowTemplate = gallery
   .map((g) => `${((1 / arOf(g.img)) / villaDimSumInv).toFixed(5)}fr`)
   .join(' ');
@@ -1233,7 +1237,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           style={
             dim
               ? `grid-column: 2; height: min(${villaCopyHeroHcqw.toFixed(4)}cqw, 100svh); grid-template-rows: ${villaDimRowTemplate};`
-              : `grid-column: 2; height: min(${villaCopyHeroHcqw.toFixed(4)}cqw, 100svh); justify-content: space-between;`
+              : `grid-column: 2; align-self: stretch; height: 100%; --villa-under-h: ${villaUnderHcqw.toFixed(4)}cqw;`
           }
           between={villaBetween?.img ?? null}
           betweenIndex={villaBetween?.index}
