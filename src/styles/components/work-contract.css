@@ -724,7 +724,7 @@
 }
 .wc-copy--villa .wc-between {
   min-height: 0;
-  align-self: stretch;
+  align-self: end;
 }
 .wc-copy--villa .wc-body {
   min-height: var(--villa-under-h, 0);
