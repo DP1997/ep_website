@@ -147,6 +147,25 @@ const hrefFor = (work: (typeof works)[number]) =>
   }
   window.addEventListener('load', scheduleWorkNav);
   window.addEventListener('resize', scheduleWorkNav);
+
+  // Tastatur: Pfeil links/rechts blaettert wie die Pfeilbuttons. Bei offenem
+  // Lightbox oder in Eingabefeldern nicht eingreifen.
+  document.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    const target = event.target;
+    if (target instanceof HTMLElement) {
+      if (target.isContentEditable) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const link = document.querySelector(event.key === 'ArrowLeft' ? '.wc-nav--prev' : '.wc-nav--next');
+    if (link instanceof HTMLAnchorElement) {
+      event.preventDefault();
+      link.click();
+    }
+  });
+
   if (document.fonts?.ready) document.fonts.ready.then(scheduleWorkNav);
 </script>
 
