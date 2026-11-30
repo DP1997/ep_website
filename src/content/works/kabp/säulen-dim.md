@@ -7,7 +7,8 @@ date: "2025"
 client: 'Kreisverwaltung Südliche Weinstraße'
 image_layout: "1-3"
 image_dir: 'säulen'
-dim_layout: mosaic4
+dim_layout: stack
+stack_swap_columns: true
 mosaic_meta_share: 0.40
 optimization:
   status: optimized
