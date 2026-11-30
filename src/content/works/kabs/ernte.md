@@ -7,7 +7,7 @@ date: "1994/95"
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'ernte'
-layout_mode: 'mosaic4'
+layout_mode: 'brow'
 copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']

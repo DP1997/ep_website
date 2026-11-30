@@ -7,7 +7,7 @@ date: "2000"
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'quell'
-layout_mode: 'mosaic4'
+layout_mode: 'brow'
 copy_align: bottom
 copy_stacked: true
 tags:

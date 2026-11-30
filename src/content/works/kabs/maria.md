@@ -7,7 +7,7 @@ date: "2000"
 client: 'Bischoefl. Bauamt Speyer'
 image_layout: "1-3"
 image_dir: 'maria'
-layout_mode: 'mosaic4'
+layout_mode: 'brow'
 gallery_max_height: 480
 copy_stacked: true
 tags:
