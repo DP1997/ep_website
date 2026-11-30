@@ -8,6 +8,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { launch, openPage, evaluate } from './cdp.mjs';
+import { patternForMode } from './layout-patterns.mjs';
 
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -121,6 +122,29 @@ try {
       const maxRest = rest.reduce((m, x) => Math.max(m, x.width * x.height), 0);
       const heroRatio = maxRest ? heroArea / maxRest : null;
       const tooHigh = imgs.filter((x) => x.height > 953.5).length;
+      const header = document.querySelector('.site-head');
+      const headerRect = header ? header.getBoundingClientRect() : null;
+      const h0Header = headerRect ? headerRect.bottom <= window.innerHeight + 1 : false;
+      const h0Hero = hero ? hero.bottom <= window.innerHeight + 1 : false;
+      const h0 = h0Header && h0Hero;
+      const cr = meta && body ? {
+        l: Math.min(meta.r.left, body.r.left),
+        r: Math.max(meta.r.right, body.r.right),
+        t: Math.min(meta.r.top, body.r.top),
+        b: Math.max(meta.r.bottom, body.r.bottom),
+      } : (meta ? meta.r : body ? body.r : null);
+      const tol = 6;
+      const copyBelow = cr ? cr.t >= hero.bottom - tol : false;
+      const copyRight = cr ? cr.l >= hero.right - tol : false;
+      const allRight = rest.length > 0 && rest.every((x) => x.left >= hero.right - tol);
+      const allBelow = rest.length > 0 && rest.every((x) => x.top >= hero.bottom - tol);
+      const family = copyBelow && (rest.length === 0 || rest.every((x) => x.top >= cr.b - tol)) && !allRight
+        ? 'K1'
+        : allRight && copyBelow && !copyRight
+          ? 'K2'
+          : copyRight && (rest.length === 0 || allBelow)
+            ? 'K3'
+            : 'CUSTOM';
       const all = [...imgs, ...boxes.map((b) => b.r)];
       const bb = all.reduce((a, x) => ({
         l: Math.min(a.l, x.left), t: Math.min(a.t, x.top),
@@ -147,6 +171,10 @@ try {
         heroRatio: heroRatio == null ? null : +heroRatio.toFixed(2),
         fill: +fill.toFixed(4),
         flushErrors: [...new Set(bad)],
+        h0,
+        heroBottom: hero ? +hero.bottom.toFixed(0) : null,
+        viewportHeight: window.innerHeight,
+        family,
       };
     })()`);
     const errors = [];
@@ -155,12 +183,12 @@ try {
       if (r.hscroll > 0) errors.push(`H-Scroll ${r.hscroll}px`);
       if (r.overlaps.length) errors.push(`${r.overlaps.length} Bild-Overlaps`);
       if (r.tooHigh) errors.push(`${r.tooHigh} Bild(er) > 100svh`);
-      if (r.heroRatio != null && r.heroRatio < 1.3) errors.push(`Hero-Anteil ${r.heroRatio} < 1,3`);
-      if (r.fill < 0.70) errors.push(`Fill ${r.fill} < 0,70`);
+      if (!r.h0) errors.push(`H0: Hero/Titel nicht im Viewport (${r.heroBottom}/${r.viewportHeight})`);
       if (r.flushErrors.length) errors.push(...r.flushErrors);
       if (want != null && r.images !== want) errors.push(`Bilder ${r.images}/${want}`);
     }
-    rows.push({ slug, mode: fm.mode, dim: fm.dim, ...r, errors });
+    const pattern = fm.mode === 'base' ? (r.family ?? 'CUSTOM') : (patternForMode(fm.mode)?.id ?? 'CUSTOM');
+    rows.push({ slug, mode: fm.mode, pattern, dim: fm.dim, ...r, errors });
   }
 } finally {
   ws.close();
@@ -171,7 +199,7 @@ try {
 for (const x of rows) {
   if (x.error) console.log(`FAIL  ${x.slug.padEnd(22)} ${x.error}`);
   else if (x.errors.length) console.log(`FAIL  ${x.slug.padEnd(22)} ${x.errors.join(' | ')}`);
-  else console.log(`PASS  ${x.slug.padEnd(22)} fill ${x.fill.toFixed(3)} hero ${x.heroRatio ?? '—'}`);
+  else console.log(`PASS  ${x.slug.padEnd(22)} ${String(x.pattern).padEnd(6)} fill ${x.fill.toFixed(3)} hero ${x.heroRatio ?? '—'}`);
 }
 const fail = rows.filter((x) => x.errors.length).length;
 console.log(`\nKAB-Audit ${DIR}: ${rows.length - fail} pass, ${fail} fail`);

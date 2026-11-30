@@ -563,3 +563,16 @@ Gilt fuer alle KAB-Seiten (`kabs`, `kabp`, Basis und Dim). Verschaerft §18/§20
 5. **A/B-Eigenstaendigkeit bleibt.** Dim muss sich in Strukturfamilie, Zeilen-/Spaltenzahl oder Copy-Position signifikant von der Basis unterscheiden. Reine Bildreihenfolge oder nur ein anderer Modusname ist kein B.
 6. **Audit.** `npm run audit:kab` prueft zusaetzlich: `headerBottom + heroHeight <= viewportHeight` (Toleranz 1 px) und keine Inhalte oberhalb des Hero. Ein Kandidat, der H0 verletzt, ist ungueltig, unabhaengig von `fill` oder Hero-Anteil.
 7. **Analysepflicht.** Vor dem Umbau wird jede KAB-Seite einer der Familien F1-F5 zugeordnet; Seiten ausserhalb dieser Familien werden als deklarierte Ausnahme oder als Umbaukandidat gefuehrt.
+---
+
+## 22. Audit-Synchronisierung v3.9 - Musterbibliothek, Viewport, Dichte (MUSS)
+
+Ergaenzt §18/§21; bei Konflikt gilt diese Regel.
+
+1. **H0 ist hart.** `audit:kab` prueft: Website-Titel + Untertitel + Hero liegen bei 100 % Zoom im Ziel-Viewport (`hero.bottom <= innerHeight`, `header.bottom <= innerHeight`). H0 schlaegt die alte Hero-Anteil-Regel.
+2. **A2 bleibt hart.** Flushness, Spalten-/Zeilenkanten, Meta/Body-Buendigkeit und Overlap bleiben Fehler. A2 wird nie fuer Dichte oder Hero gebrochen.
+3. **Dichte ist Diagnose, kein Gate.** `fill` wird weiter gemessen und als Optimierungsziel berichtet, ist aber kein Hard-Fail, solange das Layout einem gueltigen Bibliotheksmuster entspricht.
+4. **Hero-Anteil ist Diagnose.** `hero < 1,3` ist kein Fehler mehr. Ausnahmen sind zulaessig fuer S2/S3/S5 (gleich grosse Bilder, Mosaic, Portraitgrid) und fuer Muster, bei denen H0 den Hero begrenzt.
+5. **Musterfamilie wird mitgefuehrt.** Der Audit ordnet jede Seite einer Familie aus `scripts/layout-patterns.mjs` zu: K1, K2, K3 oder S1-S5. Unbekannte Modi sind `CUSTOM` und muessen als neuer Sonderfall deklariert werden.
+6. **Kandidatengenerierung.** Kanonische Muster K1-K3 werden zuerst getestet; Sonderfaelle folgen nur, wenn ihre Mindest-Bildanzahl erfuellt ist. Kein gueltiger Kandidat => `NEW_SPECIAL_REQUIRED`.
+7. **Ausgabe.** `npm run audit:kab` zeigt pro Seite Muster, Fill, Hero-Ratio und die Fehlerklassen (H0, A2/Flush, Overlap, H-Scroll, >100svh, Bildanzahl).
