@@ -9,7 +9,6 @@ image_layout: "1-2"
 image_dir: 'christophorus'
 hero_fit: true
 dim_layout: band
-band_swap_first_two: true
 optimization:
   status: optimized
   viewport: [1920, 953]
@@ -32,6 +31,7 @@ optimization:
     note: "Meta unter Bild3 (Bandspalte 1), Body ueber Hero+Bild2 (Spalten 2-3); Meta linksbuendig; Copy-Felder oben/unten buendig."
 copy_align: center
 gallery_swap: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

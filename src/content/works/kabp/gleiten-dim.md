@@ -8,7 +8,6 @@ client: 't.b.d.'
 image_layout: "1-2"
 image_dir: 'gleiten'
 dim_layout: stack
-stack_swap_columns: true
 copy_align: center
 gallery_swap: true
 copy_stacked: true

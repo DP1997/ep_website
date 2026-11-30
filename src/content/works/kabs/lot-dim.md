@@ -14,7 +14,7 @@ tags:
   material: ['Glas']
 dim: true
 dim_layout: stack
-stack_swap_columns: true
+stack_copy_stacked: true
 copy_align: bottom
 variant_of: 'lot'
 sortOrder: -0.5

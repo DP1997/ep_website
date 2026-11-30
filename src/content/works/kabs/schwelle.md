@@ -7,7 +7,7 @@ date: "1996"
 client: 'Bischoefl. Bauamt Mainz'
 image_layout: "1-2"
 image_dir: 'schwelle'
-layout_mode: 'heroleft'
+layout_mode: 'browstack'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
