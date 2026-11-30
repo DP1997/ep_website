@@ -5,13 +5,23 @@
  * node scripts/candidate-scan.mjs <slug> [--dim] [--modes a,b,c]
  */
 import { launch, openPage, evaluate } from './cdp.mjs';
+import { readdirSync } from 'node:fs';
+import { selectCandidateModes, patternForMode, NEW_SPECIAL_REQUIRED } from './layout-patterns.mjs';
 
 const slug = process.argv[2];
 const dim = process.argv.includes('--dim');
 const modeArg = process.argv.indexOf('--modes');
+let imageCount = 0;
+try {
+  imageCount = new Set(
+    readdirSync(`src/assets/${slug.replace(/-dim$/, '')}`)
+      .map((f) => f.match(/^(\d+)/)?.[1])
+      .filter(Boolean)
+  ).size;
+} catch {}
 const modes = modeArg > -1
   ? process.argv[modeArg + 1].split(',')
-  : ['mosaic4', 'band', 'stack', 'brow', 'duo-side', 'kompakt', 'heroleft', 'portraitgrid', 'threecol', 'duorow', 'underhero', 'reihen'];
+  : selectCandidateModes({ images: imageCount });
 
 const base = `http://localhost:4321/ep_website/kabs/${encodeURIComponent(slug)}/`;
 const cand = (m) => `http://localhost:4321/ep_website/kabs-candidate/${encodeURIComponent(slug)}/${encodeURIComponent(m)}/`;
@@ -93,7 +103,7 @@ try {
       if (r.fill < 0.70) bad.push(`fill ${r.fill}`);
       if (r.flush.length) bad.push(...r.flush);
     }
-    rows.push({ mode, ...r, bad });
+    rows.push({ mode, pattern: patternForMode(mode)?.id ?? 'CUSTOM', ...r, bad });
   }
 } finally {
   ws.close();
@@ -104,6 +114,7 @@ try {
 const ok = rows.filter((r) => !r.bad.length).sort((a, b) => b.fill - a.fill);
 for (const r of rows) {
   const flag = r.bad.length ? 'FAIL' : 'PASS';
-  console.log(`${flag}  ${String(r.mode).padEnd(12)} fill ${String(r.fill ?? '—').padEnd(7)} imgs ${r.images ?? '—'} hero ${r.hero ?? '—'} ${r.bad.join(' | ')}`);
+  console.log(`${flag}  ${String(r.mode).padEnd(12)} ${String(r.pattern).padEnd(4)} fill ${String(r.fill ?? '—').padEnd(7)} imgs ${r.images ?? '—'} hero ${r.hero ?? '—'} ${r.bad.join(' | ')}`);
 }
 console.log(`\n${slug}${dim ? ' (B)' : ' (A)'}: ${ok.length} gueltig; best ${ok[0]?.mode ?? '—'} ${ok[0]?.fill ?? '—'}`);
+if (!ok.length) console.log(NEW_SPECIAL_REQUIRED);
