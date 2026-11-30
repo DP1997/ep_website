@@ -32,6 +32,8 @@ const works = defineCollection({
     stack_copy_swapped: z.boolean().optional(),
     stack_swap_columns: z.boolean().optional(),
     band_narrow_first: z.boolean().optional(),
+    band_reverse: z.boolean().optional(),
+    band_hero_first: z.boolean().optional(),
     band_swap_first_two: z.boolean().optional(),
     hero_crop: z.number().optional(),
     dim_crops: z.record(z.string(), z.number()).optional(),

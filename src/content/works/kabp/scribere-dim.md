@@ -8,6 +8,7 @@ client: 'Verbandsgemeinde Flammersfeld'
 image_layout: "1-2"
 image_dir: 'scribere'
 dim_layout: band
+band_hero_first: true
 meta_span: 1
 band_narrow_first: true
 gallery_swap: true
@@ -18,6 +19,7 @@ tags:
   kontext: ['Profan']
   gebaeudetyp: ['Schule']
   material: ['Email']
+band_reverse: true
 dim: true
 variant_of: 'scribere'
 sortOrder: 1998.5

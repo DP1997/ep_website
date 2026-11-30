@@ -22,6 +22,8 @@ interface Props {
     stack_copy_swapped?: boolean;
     stack_swap_columns?: boolean;
     band_narrow_first?: boolean;
+    band_reverse?: boolean;
+    band_hero_first?: boolean;
     dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA';
     layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA';
   };
@@ -362,6 +364,12 @@ const dimBandMetaSpan = Math.min(frontmatter.meta_span ?? 0, dimBandRow.length);
 if (frontmatter.band_swap_first_two && dimBandRow.length > 1) {
   [dimBandRow[0], dimBandRow[1]] = [dimBandRow[1], dimBandRow[0]];
 }
+if (frontmatter.band_reverse) dimBandRow.reverse();
+if (frontmatter.band_hero_first) {
+  const h = dimBandRow.findIndex((g) => g.index === 0);
+  if (h > 0) dimBandRow.unshift(...dimBandRow.splice(h, 1));
+}
+
 const dimBandCopyStyle =
   dimBandMetaSpan > 0
     ? `grid-template-columns: ${rowTemplate(dimBandRow)}; --meta-col: 1 / ${dimBandMetaSpan + 1}; --body-col: ${dimBandMetaSpan + 1} / -1;`

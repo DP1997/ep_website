@@ -8,7 +8,6 @@ client: 'Diakonie Landstuhl'
 image_layout: "1-2"
 image_dir: 'arche'
 dim_layout: stack
-stack_swap_columns: true
 copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']

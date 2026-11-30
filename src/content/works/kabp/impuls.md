@@ -10,6 +10,7 @@ image_dir: 'impuls'
 hero_fit: true
 impuls: true
 copy_stacked: true
+layout_mode: 'stack'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']
