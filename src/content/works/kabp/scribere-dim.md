@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Scribere'
 location: 'Grundschule Flammersfeld, Westerwald'
 description: 'Email auf Stahl, 800 x 140cm'
@@ -12,6 +12,7 @@ meta_span: 1
 band_narrow_first: true
 gallery_swap: true
 gallery_reverse: true
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

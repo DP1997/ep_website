@@ -14,7 +14,7 @@ tags:
   material: ['Glas']
 dim: true
 dim_layout: stack
-stack_swap_columns: true
+stack_copy_stacked: true
 variant_of: 'glied'
 sortOrder: 1994.5
 ---

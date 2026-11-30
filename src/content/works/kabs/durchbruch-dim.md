@@ -16,7 +16,7 @@ tags:
   material: ['Glas']
 dim: true
 dim_layout: stack
-stack_swap_columns: true
+stack_copy_stacked: true
 variant_of: 'durchbruch'
 sortOrder: 1991.5
 ---

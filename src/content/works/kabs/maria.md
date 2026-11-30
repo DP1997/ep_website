@@ -9,6 +9,7 @@ image_layout: "1-3"
 image_dir: 'maria'
 layout_mode: 'mosaic4'
 gallery_max_height: 480
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

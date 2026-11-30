@@ -15,7 +15,7 @@ tags:
   material: ['Textil']
 dim: true
 dim_layout: stack
-stack_swap_columns: true
+stack_copy_stacked: true
 variant_of: 'quell'
 sortOrder: 1999.5
 ---

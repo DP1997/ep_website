@@ -8,7 +8,6 @@ client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'atem'
 layout_mode: 'stack'
-stack_swap_columns: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

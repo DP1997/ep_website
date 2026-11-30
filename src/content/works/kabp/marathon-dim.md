@@ -8,7 +8,7 @@ client: 'Stadt Kandel'
 image_layout: "1-3"
 image_dir: 'marathon'
 dim_layout: stack
-stack_swap_columns: true
+stack_copy_stacked: true
 optimization:
   status: optimized
   viewport: [1920, 953]

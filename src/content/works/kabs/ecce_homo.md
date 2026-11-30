@@ -14,7 +14,6 @@ tags:
   gebaeudetyp: ['Kirche']
   material: ['Plexiglas']
 layout_mode: 'stack'
-stack_swap_columns: true
 stack_copy_stacked: true
 optimization:
   status: optimized

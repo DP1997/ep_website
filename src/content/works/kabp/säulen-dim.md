@@ -8,7 +8,7 @@ client: 'Kreisverwaltung Südliche Weinstraße'
 image_layout: "1-3"
 image_dir: 'säulen'
 dim_layout: stack
-stack_swap_columns: true
+stack_copy_stacked: true
 mosaic_meta_share: 0.40
 optimization:
   status: optimized
