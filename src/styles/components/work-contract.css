@@ -740,3 +740,11 @@
 .wc[data-work='glut'][data-layout='dim'] .wc-copy--heroleft .wc-body {
   margin-top: auto;
 }
+/* Impuls B: Hero darf den Viewport mit Header fuellen; die Komposition
+   darunter skaliert groesser und die Copy schliesst mit dem Detailbild. */
+.wc[data-work='impuls'][data-layout='dim'] {
+  width: min(82vw, calc((100svh - 16rem) * var(--hero-ar, 1)));
+}
+.wc[data-work='impuls'][data-layout='dim'] .wc-body {
+  margin-top: auto;
+}
