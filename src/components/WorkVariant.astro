@@ -24,8 +24,8 @@ interface Props {
     band_narrow_first?: boolean;
     band_reverse?: boolean;
     band_hero_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -690,6 +690,20 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
+    </>
+  ) : dimMode === 'impulsB' ? (
+    <>
+      {heroImg && (
+        <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+      )}
+      <div class="wv-impulsB">
+        {gallery[0] && (
+          <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].index} sizes="(min-width: 741px) 45vw, 46vw" widths={[600, 900, 1200]} />
+        )}
+        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+          <slot />
+        </WorkCopy>
+      </div>
     </>
   ) : dimMode === 'quad' ? (
     <>
@@ -1402,6 +1416,13 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
 
   .wv-quad > :global(.wc-fig) {
     width: 100%;
+  }
+
+  .wv-impulsB {
+    display: grid;
+    grid-template-columns: 45% minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: stretch;
   }
 
   /* Dim 'stack': Hero links ueber alle Zeilen, Details rechts gestapelt. */

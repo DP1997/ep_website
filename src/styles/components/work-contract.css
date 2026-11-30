@@ -729,3 +729,14 @@
 .wc-copy--villa .wc-body {
   min-height: var(--villa-under-h, 0);
 }
+/* Glut B: Hero hoehenbegrenzen (H0) und Copy bis zur Detailunterkante fuehren. */
+.wc[data-work='glut'][data-layout='dim'] .wv-heroside {
+  grid-template-columns: 65% minmax(0, 1fr) !important;
+}
+.wc[data-work='glut'][data-layout='dim'] .wc-copy--heroleft {
+  align-self: stretch;
+  height: 100%;
+}
+.wc[data-work='glut'][data-layout='dim'] .wc-copy--heroleft .wc-body {
+  margin-top: auto;
+}
