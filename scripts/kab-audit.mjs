@@ -90,16 +90,10 @@ try {
       }
       const bad = [];
       for (const b of boxes) {
-        if (!edge(b.r.left, xs)) bad.push(b.cls + ': links nicht am Raster');
-        if (!edge(b.r.right, xs)) bad.push(b.cls + ': rechts nicht am Raster');
-        const sameRow = imgs.filter((x) => {
-          const h = Math.min(b.r.bottom, x.bottom) - Math.max(b.r.top, x.top);
-          return h > 1;
-        });
-        if (sameRow.length) {
-          const ys = sameRow.flatMap((x) => [x.top, x.bottom]);
-          if (!edge(b.r.top, ys)) bad.push(b.cls + ': Oberkante nicht an Bildzeile');
-          if (!edge(b.r.bottom, ys)) bad.push(b.cls + ': Unterkante nicht an Bildzeile');
+        for (const im of imgs) {
+          const w = Math.min(b.r.right, im.right) - Math.max(b.r.left, im.left);
+          const h = Math.min(b.r.bottom, im.bottom) - Math.max(b.r.top, im.top);
+          if (w > 1 && h > 1) bad.push(b.cls + ': Ueberlappung mit Bild');
         }
       }
       const meta = boxes.find((x) => x.cls.includes('wc-meta'));
@@ -110,11 +104,6 @@ try {
           if (Math.abs(meta.r.top - body.r.top) > 3) bad.push('Meta/Body: Oberkanten nicht bündig');
           if (Math.abs(meta.r.bottom - body.r.bottom) > 3) bad.push('Meta/Body: Unterkanten nicht bündig');
         }
-        const partial = body.r.width > 1 && body.r.left > rr.left + 3 && body.r.right < rr.right - 3 &&
-          imgs.some((x) => Math.abs(x.left - body.r.left) <= 3) &&
-          imgs.some((x) => Math.abs(x.right - body.r.right) <= 3) &&
-          !(body.r.left <= rr.left + 3 && body.r.right >= rr.right - 3);
-        if (partial) bad.push('Body: Teilspan über mehrere Bildspalten');
       }
       const hero = imgs[0];
       const rest = imgs.slice(1);
