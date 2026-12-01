@@ -693,16 +693,16 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     </>
   ) : dimMode === 'k3' ? (
     <>
-      <div class="wv-k3">
+      <div class="wc-top" style="grid-template-columns: 2fr minmax(0, 1fr);">
         {heroImg && (
-          <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+          <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style="grid-column: 1;" eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
         )}
-        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style="grid-column: 2; height: 100%;">
           <slot />
         </WorkCopy>
       </div>
       {gallery.length > 0 && (
-        <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(gallery)};`}>
+        <div class="wc-strip" style={`grid-template-columns: ${rowTemplate(gallery)};`}>
           {gallery.map((g) => (
             <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
           ))}
