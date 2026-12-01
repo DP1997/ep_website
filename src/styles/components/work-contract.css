@@ -748,11 +748,11 @@
 .wc[data-work='impuls'][data-layout='dim'] .wc-body {
   margin-top: auto;
 }
-/* K3: Hero links, Text rechts, Bildband unten: Blattbreite an H0 koppeln. */
-.wc[data-canonical='K3'][data-hero-fit] {
-  width: min(82vw, calc((100svh - 30rem) * var(--fit-ar, 0.82)));
-}
 /* Ecce B: K2-Hero ist hochformatig; H0 mit Hero-AR begrenzen. */
 .wc[data-work='ecce_homo'][data-canonical='K2'][data-hero-fit] {
   width: min(82vw, calc((100svh - 18rem) * var(--hero-ar, 0.82)));
+}
+/* K3 nutzt die historische Blattbreite; H0 wird separat geprüft. */
+.wc[data-canonical='K3'] {
+  width: 82vw !important;
 }
