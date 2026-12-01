@@ -13,7 +13,7 @@
 | **KAB** | Kunst am Bau |
 | **K1** | Kanonisches Layout 1: Hero oben, Textband, Bildband |
 | **K2** | Kanonisches Layout 2: Hero links, Detailspalte rechts, Textband unten |
-| **K3** | Kanonisches Layout 3: Hero links, Copy rechts, Bildband unten |
+| **K3** | Kanonisches Layout 3: Hero links, Textspalte rechts, Bildband unten |
 | **S** | Sonderlayout; nur die in §5 genannten fünf Fälle |
 | **A1–A14** | Axiome; dauerhafte Grundregeln |
 | **H0** | Harte Viewport-Regel: Hero + Website-Titel + Untertitel im ersten Viewport |
@@ -22,7 +22,7 @@
 | **fill** | Tinte / BBox; `0,70` bedeutet 70 % Füllung |
 | **Ink/Tinte** | Summe der sichtbaren Bildflächen + Glyphenzeilen |
 | **BBox** | kleinste Box um alle sichtbaren Inhalte |
-| **Hero-Ratio** | Hero-Fläche geteilt durch die Fläche des größten anderen Bildes; `≥ 1,3` heißt mindestens 130 % |
+| **Hero-Ratio** | Hero-Fläche geteilt durch die Fläche des größten anderen Bildes; `≥ 1,3` heißt mindestens 130 %; Diagnose, kein Hard-Fail |
 | **svh** | Small Viewport Height; `100svh` ist die sichtbare Viewporthöhe |
 | **vw** | Viewport Width; `82vw` sind 82 % der Viewportbreite |
 | **cqw** | Container Query Width; `1cqw` ist 1 % der Blattbreite |
@@ -75,10 +75,10 @@ Jede Komposition ist ein Rechteck aus Spalten und Zeilen. Jedes Bild und jeder T
 
 1. Bilder derselben Zeile teilen Ober- und Unterkante.
 2. Bilder derselben Spalte teilen linke und rechte Außenkante.
-3. Copy-Band: Die **äußere Copy-Box** schließt mit der Blattbreite oder der zugehörigen Bildzeile ab.
-4. Copy-Spalte (K3): Die Copy-Box schließt rechts mit dem Blatt und oben/unten mit dem Hero ab.
-5. Meta/Body innerhalb einer Copy-Box dürfen eine eigene interne Trennlinie haben; diese interne Kante muss **nicht** auf einer Bildkante liegen.
-6. Keine Überlappung zwischen Copy und Bild.
+3. Textzeile: Die äußere Textbox schließt mit der Blattbreite oder der zugehörigen Bildzeile ab.
+4. Textspalte (K3): Die Textspalte schließt rechts mit dem Blatt und oben/unten mit dem Hero ab.
+5. Meta und Inhalt innerhalb einer Textzeile oder Textspalte dürfen eine eigene interne Trennlinie haben; diese interne Kante muss nicht auf einer Bildkante liegen.
+6. Keine Überlappung zwischen Text und Bild.
 7. Toleranz: 3 px; Ziel: 1 px.
 
 ### A3 — Dichte (Diagnose)
@@ -114,9 +114,9 @@ Bündigkeitsreferenz ist die Element-Box. Glyphen dürfen durch Half-Leading 1�
 
 - Keine Verzerrung.
 - Standard: natürliches Seitenverhältnis.
-- Crop nur deklariert (§7).
+- Crop nur, wenn ein kanonisches Layout ohne Crop nicht erzeugbar ist; dann Crop-Anforderung an den Nutzer zurückmelden (§7).
 - Jedes Bild ≤ 100 svh.
-- Hero ist das flächengrößte Bild; Ausnahmen sind Diagnose (§4).
+- Hero ist das flächengrößte Bild. Ist das mit dem gewählten kanonischen Layout nicht erreichbar, wird das als Ausnahme zur ausdrücklichen Freigabe gemeldet.
 
 ### A8 — Kein Overlap, kein H-Scroll
 
@@ -136,30 +136,31 @@ Unter der tiefsten sichtbaren Kante: `max(24 px, 3 % clientWidth)` Abstand, dann
 ### A11 — Width first
 
 - Zuerst Breite, dann Höhe.
-- Hochformat-Hero: Hero links, Copy rechts, Details als Spalte oder darunter.
-- Kein Full-Width-Hero, wenn dadurch das Blatt unter ca. 60 vw gedrückt wird, obwohl Side-by-Side möglich ist.
+- Die konkrete Anordnung von Hero, Details und Text ergibt sich aus K1/K2/K3, nicht aus einem festen „Hochformat-Hero links“-Satz.
+- Die Blattbreite wird nur so weit reduziert, wie es die Bild-Constraints und das kanonische Layout tatsächlich erzwingen.
 
 ### A12 — Hero-Viewport
 
-- Hero optional.
-- Wenn Hero vorhanden: H0 gilt.
-- Hero darf skaliert werden, aber nicht beschnitten/verzerrt.
+- H0 gilt für jedes Projekt mit Hero.
+- Der Hero wird innerhalb des verfügbaren Viewports so groß wie möglich skaliert; die Hero-Größe ist ein Optimierungsziel, kein Selbstzweck.
+- Die Skalierung ist der Bündigkeit und der Erzeugbarkeit eines kanonischen Layouts untergeordnet.
 - Hero-Ratio ist Diagnose, kein Hard-Fail.
+- Ist Hero ≥ 1,3 × größtes Detailbild mit dem kanonischen Layout nicht erreichbar, wird das zur ausdrücklichen Freigabe gemeldet.
 
-### A13 — Copy-Zeile
+### A13 — Textzeile und Textspalte
 
-- Copy-Band übernimmt die Spalten der zugehörigen Bildzeile oder die Blattbreite.
-- Meta steht links, Body rechts; bei gestapelter Copy: Meta über Body.
-- Meta nie rechts vom Body.
-- Copy-Unterkante = Unterkante der zugehörigen Bildzeile oder des Heros.
-- Volle Spans sind erlaubt; halbe Spans nicht.
+**Textzeile** (K1/K2): Meta und Inhalt dürfen nebeneinander **oder** untereinander stehen; beides ist gültig. Die Textzeile übernimmt die Spalten der zugehörigen Bildzeile oder die Blattbreite.
+
+**Textspalte** (K3): Meta und Inhalt stehen **immer untereinander**. Nebeneinander ist in der Textspalte nicht zulässig.
+
+Für beide gilt: Die Unterkante der Textzeile bzw. Textspalte ist bündig mit der zugehörigen Bildzeile oder dem Hero. Die allgemeinen A2-Regeln gelten; es braucht keine separaten Unterkanten-Regeln.
 
 ### A14 — Meta-Abstände
 
 - Titel → Beschreibung, Beschreibung → Label 1 und alle Label-Gaps haben denselben Wert `--meta-space`.
 - Streuung ≤ 1 px.
-- Bei nebeneinanderliegender Copy: Meta-Unterkante = Body-Unterkante.
-- Bei gestapelter Copy: Meta → Body = `2 × --meta-space`.
+- Bei nebeneinanderliegendem Meta/Inhalt: Meta-Unterkante = Body-Unterkante.
+- Bei untereinanderliegendem Meta/Inhalt: Meta → Body = `2 × --meta-space`.
 - Kein einzelner Großabstand.
 
 ---
@@ -181,7 +182,7 @@ Es gibt genau drei kanonische Layouts. Jede KAB-Seite trägt **genau einen** can
 ```
 
 - Hero oben, volle Blattbreite.
-- Darunter Copy-Band: Meta/Body nebeneinander oder untereinander.
+- Darunter Textzeile: Meta/Inhalt nebeneinander oder untereinander.
 - Darunter **eine** Bildband-Zeile mit allen Detailbildern.
 - K1 ist auch für Seiten ohne Detailbilder gültig (Bildband entfällt).
 
@@ -201,10 +202,10 @@ Es gibt genau drei kanonische Layouts. Jede KAB-Seite trägt **genau einen** can
 
 - Hero links, Details rechts in einer Spalte.
 - Detailspalte füllt die Hero-Höhe.
-- Copy-Band darunter, volle Blattbreite.
+- Textzeile darunter, volle Blattbreite; Meta/Inhalt nebeneinander oder untereinander.
 - K2 braucht mindestens ein Detailbild.
 
-### K3 — Hero links / Copy rechts / Bildband unten
+### K3 — Hero links / Textspalte rechts / Bildband unten
 
 ```
 ┌──────────────┬──────────────┐
@@ -216,15 +217,15 @@ Es gibt genau drei kanonische Layouts. Jede KAB-Seite trägt **genau einen** can
 └─────────────────────────────┘
 ```
 
-- Hero links, Copy rechts.
-- Copy rechts: Meta/Body nebeneinander oder untereinander.
+- Hero links, Textspalte rechts.
+- Textspalte rechts: Meta/Inhalt immer untereinander.
 - Bildband darunter, volle Blattbreite.
 - K3 braucht mindestens ein Detailbild.
 
 ### 3.1 Kanonische Regeln
 
-- **K1/K2/K3 sind die einzigen kanonischen Familien.**
-- Kein `A`, `B`, `C` und kein `dim` im normativen Modell.
+- **K1, K2 und K3 sind die einzigen kanonischen Familien.**
+
 - Die konkrete Seitenzahl/URL ist Implementierungsdetail.
 - Ein Projekt darf mehrere kanonische Seiten haben: K1, K2, K3.
 
@@ -237,7 +238,7 @@ Sonderlayouts sind **nur** diese fünf:
 | ID | Seite | Grund |
 |---|---|---|
 | **S-Durchbruch** | Durchbruch | K1-Reihenfolge, aber zwei Detailzeilen |
-| **S-Aufbruch** | Aufbruch | Copy rechts, Details nicht vollständig darunter |
+| **S-Aufbruch** | Aufbruch | Textspalte rechts, Details nicht vollständig darunter |
 | **S-Impuls** | Impuls | 2×2-Raster |
 | **S-Villa** | Villa Fuss | Villa-Split mit großer Detailkarte zwischen Meta und Body |
 | **S-Lebensbaum** | Lebensbaum | K1-Reihenfolge, aber vier Detailzeilen |
@@ -257,6 +258,12 @@ Regeln:
 
 Website-Titel + Untertitel + Hero müssen bei 100 % Zoom vollständig im ersten Viewport sichtbar sein.
 
+**Ziel:** Der Hero soll die verfügbare Breite bzw. Höhe möglichst weit ausnutzen. Meistens begrenzt die Höhe (Titel + Untertitel + Hero) die Skalierung; dann bleibt rechts oder unten Platz für Details/Text. Die Hero-Größe ist ein Optimierungsziel, kein harter Anschlag:
+
+- 80 % der maximalen Hero-Größe können richtig sein, wenn dadurch ein gültiges K1/K2/K3-Layout entsteht.
+- Hero-Maximierung ist der Bündigkeit und der kanonischen Layout-Erzeugbarkeit untergeordnet.
+- Kein Bild oder Text oberhalb des Hero.
+
 Formel:
 
 ```
@@ -267,14 +274,13 @@ W = min(82vw, (100svh − H_chrome) × fitAR)
 - `fitAR`: Minimum aller Fit-Faktoren der Bildrollen.
 - Ziel-Viewports: 1920 × 953, 1440 × 900, 1366 × 768.
 - Das gesamte Blatt skaliert mit `W`.
-- Keine Bild- oder Textzeile oberhalb des Hero.
 
 ---
 
-## 6. Copy und Meta
+## 6. Textfelder und Meta
 
 - Meta: Titel → Beschreibung → Ort → Jahr → Auftraggeber.
-- Copy-Band oder Copy-Spalte gemäß K1/K2/K3.
+- Textzeile oder Textspalte gemäß K1/K2/K3.
 - Meta/Inhalt nebeneinander oder untereinander.
 - Abstände nach A14.
 - Keine künstliche Wortstreckung.
@@ -286,7 +292,8 @@ W = min(82vw, (100svh − H_chrome) × fitAR)
 
 - Rollen: Hero, Detail, Portrait, Strip, Band.
 - Keine Verzerrung.
-- Crop nur deklariert: Zielformat, Fokuspunkt, Grund.
+- Kein automatischer Crop. Wenn ein kanonisches Layout nur durch einen Crop eines Bildes erzeugbar ist, wird das zurückgemeldet und der Nutzer muss manuell croppen.
+- Die Rückmeldung nennt den gewünschten Crop-Typ: Hochformat, Querformat oder annähernd quadratisch.
 - Upscaling nur deklariert.
 - Jedes Bild ≤ 100 svh.
 - Captions zählen nicht zur Flushness, aber zum Footer-Abstand.
@@ -297,7 +304,7 @@ W = min(82vw, (100svh − H_chrome) × fitAR)
 
 - Ein Projekt kann die Seiten K1, K2 und K3 haben.
 - Sortierung pro Projekt: **K1 → K2 → K3**.
-- Keine A/B/C-Badges im normativen Modell; Badge = canonical-Tag.
+- Badge = canonical-Tag (K1, K2 oder K3).
 - Sonderfälle werden separat geführt.
 - Ein Projekt mit nur einem Bild hat nur K1; K2/K3 sind dort nicht sinnvoll.
 
@@ -347,7 +354,7 @@ slug | canonical | fill | hero-ratio | H0 | A2 | Overlap | H-Scroll | Bilder
 
 - `canonical` ist Pflicht.
 - `S` nur für die fünf Sonderfälle.
-- Kein `dim`-Feld.
+
 
 ---
 
