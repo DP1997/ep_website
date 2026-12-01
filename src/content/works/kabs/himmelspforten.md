@@ -10,6 +10,7 @@ image_dir: 'himmelspforten'
 lightbox_max: true
 canonical: K1
 layout_mode: 'brow'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

@@ -10,6 +10,7 @@ image_dir: 'paragraph'
 copy_align: bottom
 canonical: K1
 layout_mode: 'brow'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']
