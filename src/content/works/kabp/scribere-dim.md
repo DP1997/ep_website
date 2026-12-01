@@ -7,13 +7,15 @@ date: "1999"
 client: 'Verbandsgemeinde Flammersfeld'
 image_layout: "1-2"
 image_dir: 'scribere'
-dim_layout: band
 band_hero_first: true
 meta_span: 1
 band_narrow_first: true
 gallery_swap: true
 gallery_reverse: true
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

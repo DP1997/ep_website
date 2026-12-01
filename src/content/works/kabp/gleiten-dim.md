@@ -7,10 +7,12 @@ date: "t.b.d."
 client: 't.b.d.'
 image_layout: "1-2"
 image_dir: 'gleiten'
-dim_layout: stack
 copy_align: center
 gallery_swap: true
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

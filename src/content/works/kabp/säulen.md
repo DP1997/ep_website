@@ -7,6 +7,8 @@ date: "2025"
 client: 'Kreisverwaltung Südliche Weinstraße'
 image_layout: "1-3"
 image_dir: 'säulen'
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

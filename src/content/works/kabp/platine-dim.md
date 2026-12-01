@@ -9,6 +9,9 @@ image_layout: "1-3"
 image_dir: 'platine'
 gallery_reverse: true
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

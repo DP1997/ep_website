@@ -59,7 +59,7 @@ const hrefFor = (work: (typeof works)[number]) =>
           <Image src={prevImage} alt="" width={400} sizes="280px" loading="lazy" />
         </span>
         <span class="bio-art-card-year">{prevWork.data.date || '–'}</span>
-        <span class="bio-art-card-title">{prevWork.data.title}<span class:list={['bio-art-card-variant', prevWork.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{prevWork.data.dim ? 'B' : 'A'}</span></span>
+        <span class="bio-art-card-title">{prevWork.data.title}<span class:list={['bio-art-card-variant', prevWork.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{prevWork.data.canonical ?? (prevWork.data.dim ? 'K2' : 'K1')}</span></span>
         {prevWork.data.location && (
           <span class="bio-art-card-location">{prevWork.data.location}</span>
         )}
@@ -79,7 +79,7 @@ const hrefFor = (work: (typeof works)[number]) =>
           <Image src={nextImage} alt="" width={400} sizes="280px" loading="lazy" />
         </span>
         <span class="bio-art-card-year">{nextWork.data.date || '–'}</span>
-        <span class="bio-art-card-title">{nextWork.data.title}<span class:list={['bio-art-card-variant', nextWork.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{nextWork.data.dim ? 'B' : 'A'}</span></span>
+        <span class="bio-art-card-title">{nextWork.data.title}<span class:list={['bio-art-card-variant', nextWork.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{nextWork.data.canonical ?? (nextWork.data.dim ? 'K2' : 'K1')}</span></span>
         {nextWork.data.location && (
           <span class="bio-art-card-location">{nextWork.data.location}</span>
         )}

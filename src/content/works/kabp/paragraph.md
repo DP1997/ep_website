@@ -8,6 +8,8 @@ client: 'LBB Landau'
 image_layout: "1-2"
 image_dir: 'paragraph'
 copy_align: bottom
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Bademaxx'
 location: 'Sport- und Kombibad „Bademaxx“, Speyer'
 description: "Wandgestaltungen mit Email und Mosaik in Schwimmhalle und Cafeteria,\n12 x 7m und 350 x 180cm"
@@ -8,6 +8,8 @@ client: 'Stadtwerke Speyer'
 image_layout: "1-5"
 image_dir: 'bademaxx'
 copy_align: bottom
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

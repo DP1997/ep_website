@@ -8,6 +8,8 @@ client: 'Diakonie Landstuhl'
 image_layout: "1-2"
 image_dir: 'arche'
 copy_stacked: true
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

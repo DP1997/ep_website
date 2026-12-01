@@ -7,14 +7,15 @@ date: "t.b.d."
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'lot'
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
-dim_layout: stack
-stack_copy_stacked: true
 copy_align: bottom
 variant_of: 'lot'
 sortOrder: -0.5

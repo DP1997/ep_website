@@ -24,8 +24,8 @@ interface Props {
     band_narrow_first?: boolean;
     band_reverse?: boolean;
     band_hero_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -690,6 +690,24 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
+    </>
+  ) : dimMode === 'k3' ? (
+    <>
+      <div class="wv-k3">
+        {heroImg && (
+          <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+        )}
+        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+          <slot />
+        </WorkCopy>
+      </div>
+      {gallery.length > 0 && (
+        <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(gallery)};`}>
+          {gallery.map((g) => (
+            <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
+          ))}
+        </div>
+      )}
     </>
   ) : dimMode === 'impulsB' ? (
     <>
@@ -1418,6 +1436,12 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     width: 100%;
   }
 
+  .wv-k3 {
+    display: grid;
+    grid-template-columns: 68% minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: stretch;
+  }
   .wv-impulsB {
     display: grid;
     grid-template-columns: 45% minmax(0, 1fr);

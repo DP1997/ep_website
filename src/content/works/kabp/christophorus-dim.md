@@ -8,7 +8,6 @@ client: 'Verbandsgemeinde Weißenthurm'
 image_layout: "1-2"
 image_dir: 'christophorus'
 hero_fit: true
-dim_layout: band
 optimization:
   status: optimized
   viewport: [1920, 953]
@@ -32,6 +31,9 @@ optimization:
 copy_align: center
 gallery_swap: true
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

@@ -8,14 +8,15 @@ client: 'Bischoefl. Bauamt Speyer'
 image_layout: "1-3"
 image_dir: 'maria'
 gallery_max_height: 480
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
-dim_layout: stack
-stack_copy_stacked: true
 variant_of: 'maria'
 sortOrder: 1999.5
 ---

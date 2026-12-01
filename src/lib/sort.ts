@@ -11,6 +11,7 @@ interface HasData {
     sortOrder?: number;
     date: string;
     variant_of?: string;
+    canonical?: string;
     dim?: boolean;
   };
 }
@@ -44,10 +45,11 @@ export function sortWorksWithVariants<T extends HasData & { id: string }>(works:
     groups.set(key, group);
   }
 
-  const groupBase = (group: T[]) => group.find((w) => !w.data.dim) ?? group[0];
+  const rank = (w: T) => w.data.canonical === 'K1' ? 0 : w.data.canonical === 'K2' ? 1 : w.data.canonical === 'K3' ? 2 : w.data.canonical === 'S' ? 3 : w.data.dim ? 1 : 0;
+  const groupBase = (group: T[]) => group.find((w) => w.data.canonical === 'K1') ?? group.find((w) => !w.data.dim) ?? group[0];
   const ordered = [...groups.values()].sort((a, b) => compareWorks(groupBase(a), groupBase(b)));
 
   return ordered.flatMap((group) =>
-    [...group].sort((a, b) => Number(a.data.dim ?? false) - Number(b.data.dim ?? false))
+    [...group].sort((a, b) => rank(a) - rank(b))
   );
 }

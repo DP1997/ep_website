@@ -7,8 +7,9 @@ date: "2008"
 client: 'Staatsbauamt Trier'
 image_layout: "1-3"
 image_dir: 'schichtungen'
-layout_mode: 'brow'
 copy_stacked: true
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

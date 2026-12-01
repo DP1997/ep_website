@@ -7,8 +7,6 @@ date: "2026"
 client: 'Stadt Kandel'
 image_layout: "1-3"
 image_dir: 'marathon'
-dim_layout: stack
-stack_copy_stacked: true
 optimization:
   status: optimized
   viewport: [1920, 953]
@@ -32,6 +30,9 @@ optimization:
     evaluated: 4
     exhausted: false
     stopReason: "Struktureller Vergleich abgeschlossen; drei Alternativen unter minFill 0.70; Feinraster der Spaltenfraktionen offen."
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

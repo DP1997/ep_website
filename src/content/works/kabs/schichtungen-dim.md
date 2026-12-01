@@ -7,14 +7,15 @@ date: "2008"
 client: 'Staatsbauamt Trier'
 image_layout: "1-3"
 image_dir: 'schichtungen'
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
-dim_layout: stack
-stack_copy_stacked: true
 variant_of: 'schichtungen'
 sortOrder: 2007.5
 ---

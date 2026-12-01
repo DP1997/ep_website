@@ -7,8 +7,10 @@ date: "1998"
 client: 'Diakonie Landstuhl'
 image_layout: "1-2"
 image_dir: 'arche'
-dim_layout: stack
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

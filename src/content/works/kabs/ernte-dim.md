@@ -7,14 +7,15 @@ date: "1994/95"
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'ernte'
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Pflegeheim']
   material: ['Glas']
 dim: true
-dim_layout: stack
-stack_copy_stacked: true
 variant_of: 'ernte'
 sortOrder: 1993.5
 ---

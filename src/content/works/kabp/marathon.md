@@ -8,6 +8,8 @@ client: 'Stadt Kandel'
 image_layout: "1-3"
 image_dir: 'marathon'
 copy_stacked: true
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

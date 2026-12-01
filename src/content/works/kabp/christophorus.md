@@ -11,6 +11,8 @@ hero_fit: true
 gallery_swap: true
 copy_align: center
 copy_stacked: true
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

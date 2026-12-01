@@ -7,7 +7,6 @@ date: "2019"
 client: 'Verbandsgemeinde Ruwer'
 image_layout: "1-1"
 image_dir: 'glut'
-dim_layout: heroleft
 optimization:
   status: optimized
   viewport: [1920, 953]
@@ -31,6 +30,9 @@ optimization:
     exhausted: true
     stopReason: "1-Nachbarschaft 67/80 unter 75; band/underhero/stack unter minFill. Alter Full-Width-Vorschlag 0.798 verworfen (Hero/Copy-Unterkante 69 px versetzt)."
     note: "Meta linksbuendig (kein beidseitiger Nachbar); Body-Unterkante = Panorama-Unterkante; Copy-Feld vertikal gestreckt."
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

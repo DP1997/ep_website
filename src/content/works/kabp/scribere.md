@@ -10,6 +10,8 @@ image_dir: 'scribere'
 gallery_swap: true
 gallery_reverse: true
 copy_stacked: true
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

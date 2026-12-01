@@ -7,13 +7,15 @@ date: "2003"
 client: 'Evang. Kirche Bodenseekreis'
 image_layout: "1-2"
 image_dir: 'zeichen'
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Bürgerhaus']
   material: ['Glas']
 dim: true
-dim_layout: band
 variant_of: 'zeichen'
 sortOrder: 2002.5
 ---

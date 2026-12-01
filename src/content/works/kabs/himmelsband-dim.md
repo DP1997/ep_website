@@ -8,13 +8,15 @@ client: 'Bischoefliches Bauamt Mainz'
 image_layout: "1-3"
 image_dir: 'himmelsband'
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
-dim_layout: brow
 variant_of: 'himmelsband'
 sortOrder: 2016.5
 ---

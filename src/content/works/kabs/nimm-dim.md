@@ -8,14 +8,15 @@ client: 't.b.d.'
 image_layout: "1-4"
 image_dir: 'nimm'
 hero_fit: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kapelle']
   material: ['Glas']
 dim: true
-dim_layout: stack
-stack_copy_stacked: true
 variant_of: 'nimm'
 sortOrder: 1999.5
 ---

@@ -7,8 +7,6 @@ date: "2025"
 client: 'Kreisverwaltung Südliche Weinstraße'
 image_layout: "1-3"
 image_dir: 'säulen'
-dim_layout: stack
-stack_copy_stacked: true
 mosaic_meta_share: 0.40
 optimization:
   status: optimized
@@ -29,6 +27,9 @@ optimization:
     evaluated: 3
     exhausted: false
     stopReason: "Struktureller Vergleich abgeschlossen; drei Layouts gerendert; Feinraster der Spaltenfraktionen noch offen."
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

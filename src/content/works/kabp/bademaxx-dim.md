@@ -11,6 +11,9 @@ hero_fit: true
 copy_align: center
 meta_span: 2
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

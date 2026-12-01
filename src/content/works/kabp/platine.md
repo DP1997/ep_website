@@ -9,6 +9,8 @@ image_layout: "1-3"
 image_dir: 'platine'
 copy_align: bottom
 gallery_reverse: true
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Profan']

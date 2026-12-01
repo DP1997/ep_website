@@ -20,8 +20,9 @@ interface Props {
     lightbox_max?: boolean;
     dim?: boolean;
     variant_of?: string;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB';
+    canonical?: 'K1' | 'K2' | 'K3' | 'S';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
   };
   category?: string;
   slug?: string;
@@ -366,6 +367,7 @@ const stripSizes = '(min-width: 741px) 33vw, 46vw';
     data-hero-fit={heroImg ? '' : undefined}
     data-kab={category === 'kabs' || category === 'kabp' ? '' : undefined}
     data-copy-stacked={frontmatter.copy_stacked ? '' : undefined}
+    data-canonical={frontmatter.canonical}
     style={[
       heroImg ? `--fit-ar: ${fitAR.toFixed(4)}; --hero-ar: ${heroAR.toFixed(4)};` : ''
     ].filter(Boolean).join(' ') || undefined}

@@ -9,13 +9,15 @@ image_layout: "1-3e"
 image_dir: 'himmelspforten'
 lightbox_max: true
 copy_stacked: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Glas']
 dim: true
-dim_layout: brow
 variant_of: 'himmelspforten'
 sortOrder: -0.5
 ---

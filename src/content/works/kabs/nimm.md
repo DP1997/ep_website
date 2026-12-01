@@ -7,8 +7,9 @@ date: "2000"
 client: 't.b.d.'
 image_layout: "1-4"
 image_dir: 'nimm'
-layout_mode: 'brow'
 copy_align: bottom
+canonical: K1
+layout_mode: 'brow'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

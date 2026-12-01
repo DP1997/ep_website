@@ -8,13 +8,15 @@ client: 'Ev. Kirchentag'
 image_layout: "1-3"
 image_dir: 'ecce_homo'
 hero_fit: true
+canonical: K2
+dim_layout: stack
+stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
   gebaeudetyp: ['Kirche']
   material: ['Plexiglas']
 dim: true
-dim_layout: quad
 variant_of: 'ecce_homo'
 sortOrder: 1986.5
 ---
