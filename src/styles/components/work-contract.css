@@ -756,3 +756,13 @@
 .wc[data-canonical='K3'] {
   width: 82vw !important;
 }
+/* Marathon K3: Textspalte breiter, Hero links; Detailband darunter. */
+.wc[data-work='marathon'][data-canonical='K3'] .wc-top {
+  grid-template-columns: 40% 60% !important;
+}
+.wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-hero {
+  grid-column: 1 !important;
+}
+.wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-copy {
+  grid-column: 2 !important;
+}

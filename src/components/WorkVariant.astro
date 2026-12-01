@@ -692,23 +692,29 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       </WorkCopy>
     </>
   ) : dimMode === 'k3' ? (
-    <>
-      <div class="wc-top" style="grid-template-columns: 2fr minmax(0, 1fr);">
-        {heroImg && (
-          <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style="grid-column: 1;" eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
-        )}
-        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style="grid-column: 2; height: 100%;">
-          <slot />
-        </WorkCopy>
-      </div>
-      {gallery.length > 0 && (
-        <div class="wc-strip" style={`grid-template-columns: ${rowTemplate(gallery)};`}>
-          {gallery.map((g) => (
-            <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
-          ))}
-        </div>
-      )}
-    </>
+    (() => {
+      const c = Math.max(1, gallery.length);
+      const heroSpan = Math.max(1, Math.ceil(c / 2));
+      const copySpan = Math.max(0, c - heroSpan);
+      const cols = rowTemplate(gallery);
+      return (
+        <>
+          <div class="wc-top" style={`grid-template-columns: ${cols};`}>
+            {heroImg && (
+              <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass={`wc-hero${frontmatter.variant_of === 'säulen' ? ' wc-hero--saeulen' : ''}`} crop={frontmatter.variant_of === 'säulen'} style={`grid-column: 1 / span ${heroSpan};`} eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+            )}
+            <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style={`grid-column: ${heroSpan + 1} / span ${copySpan}; height: 100%;`}>
+              <slot />
+            </WorkCopy>
+          </div>
+          <div class="wc-strip" style={`grid-template-columns: ${cols};`}>
+            {gallery.map((g) => (
+              <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
+            ))}
+          </div>
+        </>
+      );
+    })()
   ) : dimMode === 'impulsB' ? (
     <>
       {heroImg && (
