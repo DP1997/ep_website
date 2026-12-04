@@ -11,9 +11,10 @@ canonical: K3
 variant_of: 'gleiten'
 layout_mode: 'k3'
 copy_align: bottom
+sortOrder: 2027
 tags:
   kategorie: ['Kunst am Bau']
-  kontext: ['Sakral']
+  kontext: ['Profan']
   gebaeudetyp: ['Krankenhaus']
   material: ['Glas']
 ---

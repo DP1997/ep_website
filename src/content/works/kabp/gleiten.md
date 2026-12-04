@@ -11,9 +11,10 @@ gallery_swap: true
 copy_stacked: true
 canonical: K1
 layout_mode: 'brow'
+sortOrder: 2027
 tags:
   kategorie: ['Kunst am Bau']
-  kontext: ['Sakral']
+  kontext: ['Profan']
   gebaeudetyp: ['Krankenhaus']
   material: ['Glas']
 ---

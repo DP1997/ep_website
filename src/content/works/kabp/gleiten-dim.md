@@ -15,7 +15,7 @@ dim_layout: stack
 stack_copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
-  kontext: ['Sakral']
+  kontext: ['Profan']
   gebaeudetyp: ['Krankenhaus']
   material: ['Glas']
 dim: true
