@@ -793,3 +793,16 @@
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-copy {
   grid-column: 2 !important;
 }
+/* Gleiten K3: linke Bildspalte groesser, Textspalte schmaler. */
+.wc[data-work='gleiten'][data-canonical='K3'] .wv-gleiten-top {
+  grid-template-columns: 68% minmax(0, 1fr) !important;
+}
+/* Gleiten K3: Textfeld beginnt direkt nach Meta und fuellt bis zur Unterkante. */
+.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy {
+  height: 100%;
+}
+.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-body {
+  margin-top: 0;
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
