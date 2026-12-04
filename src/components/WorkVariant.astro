@@ -1515,4 +1515,45 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     align-items: stretch;
   }
 </style>
+<script is:inline>
+  // Gleiten K3: Textblock per Zeilenhoehe bis zur Detailbild-Unterkante strecken.
+  const fitGleitenK3 = () => {
+    document.querySelectorAll('.wc[data-work="gleiten"][data-canonical="K3"] .wv-gleiten-top').forEach((top) => {
+      const body = top.querySelector('.wc-body');
+      const left = top.querySelector('.wv-gleiten-left');
+      const p = body?.querySelector('p');
+      const figures = left ? [...left.querySelectorAll('.wc-fig')] : [];
+      const detail = figures[figures.length - 1];
+      if (!body || !p || !detail) return;
 
+      p.style.lineHeight = '';
+      p.style.marginBottom = '0';
+      const naturalLine = parseFloat(getComputedStyle(p).lineHeight);
+      const naturalHeight = p.getBoundingClientRect().height;
+      const lines = Math.max(1, Math.round(naturalHeight / naturalLine));
+      const target = detail.getBoundingClientRect().bottom;
+      let lineHeight = (target - body.getBoundingClientRect().top) / lines;
+      const measure = () => {
+        const range = document.createRange();
+        range.selectNodeContents(p);
+        return range.getBoundingClientRect();
+      };
+
+      for (let i = 0; i < 10; i += 1) {
+        p.style.lineHeight = `${lineHeight}px`;
+        const delta = target - measure().bottom;
+        if (Math.abs(delta) < 0.2) break;
+        lineHeight += delta / Math.max(1, lines - 1);
+      }
+
+      const overflow = p.getBoundingClientRect().bottom - target;
+      p.style.marginBottom = `${-overflow}px`;
+    });
+  };
+
+  const runGleitenK3 = () => requestAnimationFrame(fitGleitenK3);
+  runGleitenK3();
+  window.addEventListener('load', runGleitenK3, { passive: true });
+  window.addEventListener('resize', runGleitenK3, { passive: true });
+  if (document.fonts?.ready) document.fonts.ready.then(runGleitenK3);
+</script>

@@ -810,3 +810,7 @@
 .wc[data-work='gleiten'][data-canonical='K3'] .wc-copy {
   gap: var(--meta-space);
 }
+/* Gleiten K3: negativer Body-Offset gleicht die grosse Zeilenhoehe aus. */
+.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-body {
+  margin-top: -22px;
+}
