@@ -756,16 +756,7 @@
 .wc[data-canonical='K3'] {
   width: 82vw !important;
 }
-/* Marathon K3: Textspalte breiter, Hero links; Detailband darunter. */
-.wc[data-work='marathon'][data-canonical='K3'] .wc-top {
-  grid-template-columns: 40% 60% !important;
-}
-.wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-hero {
-  grid-column: 1 !important;
-}
-.wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-copy {
-  grid-column: 2 !important;
-}
+
 /* Autorisierter zentraler Hero-Crop fuer die vier K3-Seiten. */
 .wc-fig.wc-k3-crop {
   align-self: stretch;
@@ -792,8 +783,3 @@
   width: 100% !important;
 }
 
-/* Marathon K3: die Detailbilder bleiben unter dem Hero, nicht unter der
-   gesamten Textspalte. */
-.wc[data-work='marathon'][data-canonical='K3'] .wc-strip {
-  width: 40%;
-}
