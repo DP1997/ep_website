@@ -695,13 +695,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     (() => {
       const c = Math.max(1, gallery.length);
       const heroSpan = Math.max(1, Math.ceil(c / 2));
+      const cropK3 = ['marathon','glut','christophorus','gleiten'].includes(frontmatter.variant_of ?? '');
       const copySpan = Math.max(0, c - heroSpan);
-      const cols = rowTemplate(gallery);
+      const cols = gallery.length === 1 ? '2fr minmax(0, 1fr)' : rowTemplate(gallery);
       return (
         <>
           <div class="wc-top" style={`grid-template-columns: ${cols};`}>
             {heroImg && (
-              <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass={`wc-hero${frontmatter.variant_of === 'säulen' ? ' wc-hero--saeulen' : ''}`} crop={frontmatter.variant_of === 'säulen'} style={`grid-column: 1 / span ${heroSpan};`} eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+              <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass={`wc-hero${frontmatter.variant_of === 'säulen' ? ' wc-hero--saeulen' : ''}${cropK3 ? ' wc-k3-crop' : ''}`} crop={cropK3 || frontmatter.variant_of === 'säulen'} style={`grid-column: 1 / span ${heroSpan};`} eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
             )}
             <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style={`grid-column: ${heroSpan + 1} / span ${copySpan}; height: 100%;`}>
               <slot />

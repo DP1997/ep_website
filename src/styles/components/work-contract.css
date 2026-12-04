@@ -766,3 +766,20 @@
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-copy {
   grid-column: 2 !important;
 }
+/* Autorisierter zentraler Hero-Crop fuer die vier K3-Seiten. */
+.wc-fig.wc-k3-crop {
+  align-self: stretch;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+.wc-fig.wc-k3-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Glut K3: Copy-Hoehe ueber Blattbreite an H0 koppeln. */
+.wc[data-work='glut'][data-canonical='K3'] {
+  width: 82vw !important;
+}
