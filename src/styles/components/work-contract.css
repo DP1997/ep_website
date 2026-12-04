@@ -806,3 +806,7 @@
   flex: 1 1 auto;
   justify-content: space-between;
 }
+/* Gleiten K3: minimaler Abstand Meta -> Body bei gleicher Unterkante. */
+.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy {
+  gap: var(--meta-space);
+}
