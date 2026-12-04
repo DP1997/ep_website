@@ -24,8 +24,8 @@ interface Props {
     band_narrow_first?: boolean;
     band_reverse?: boolean;
     band_hero_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'kgleiten';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'kgleiten';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -690,6 +690,27 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
+    </>
+  ) : dimMode === 'kgleiten' ? (
+    <>
+      <div class="wv-gleiten-top">
+        <div class="wv-gleiten-left">
+          {heroImg && (
+            <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" eager sizes="(min-width: 741px) 55vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+          )}
+          {gallery[0] && (
+            <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].index} sizes="(min-width: 741px) 55vw, 46vw" widths={[600, 900, 1200]} />
+          )}
+        </div>
+        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style="height: 100%;">
+          <slot />
+        </WorkCopy>
+      </div>
+      {gallery[1] && (
+        <div class="wv-gleiten-wide">
+          <WorkFigure img={gallery[1].img} alt={`${frontmatter.title} — Bild ${gallery[1].index}`} index={gallery[1].index} sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+        </div>
+      )}
     </>
   ) : dimMode === 'k3' ? (
     (() => {
@@ -1447,6 +1468,23 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     width: 100%;
   }
 
+  .wv-gleiten-top {
+    display: grid;
+    grid-template-columns: 55% minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: stretch;
+  }
+
+  .wv-gleiten-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-width: 0;
+  }
+
+  .wv-gleiten-wide {
+    width: 100%;
+  }
   .wv-k3 {
     display: grid;
     grid-template-columns: 68% minmax(0, 1fr);

@@ -9,7 +9,7 @@ image_layout: "1-2"
 image_dir: 'gleiten'
 canonical: K3
 variant_of: 'gleiten'
-layout_mode: 'k3'
+layout_mode: 'kgleiten'
 copy_align: bottom
 sortOrder: 2027
 tags:

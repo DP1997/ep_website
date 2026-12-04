@@ -782,4 +782,14 @@
 .wc[data-work='glut'][data-canonical='K3'] .wc-strip .wc-fig {
   width: 100% !important;
 }
-
+/* Marathon K3: H0 braucht eine breitere Textspalte; Hero wird zentral
+   gecroppt und die Detailzeile bleibt unter dem Hero. */
+.wc[data-work='marathon'][data-canonical='K3'] .wc-top {
+  grid-template-columns: 40% 60% !important;
+}
+.wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-hero {
+  grid-column: 1 !important;
+}
+.wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-copy {
+  grid-column: 2 !important;
+}
