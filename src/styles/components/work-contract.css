@@ -783,3 +783,17 @@
 .wc[data-work='glut'][data-canonical='K3'] {
   width: 82vw !important;
 }
+/* Glut K3: das eine Querformat-Detailbild fuellt die Blattbreite. */
+.wc[data-work='glut'][data-canonical='K3'] .wc-strip {
+  width: 100%;
+  grid-template-columns: 1fr !important;
+}
+.wc[data-work='glut'][data-canonical='K3'] .wc-strip .wc-fig {
+  width: 100% !important;
+}
+
+/* Marathon K3: die Detailbilder bleiben unter dem Hero, nicht unter der
+   gesamten Textspalte. */
+.wc[data-work='marathon'][data-canonical='K3'] .wc-strip {
+  width: 40%;
+}
