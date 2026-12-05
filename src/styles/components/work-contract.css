@@ -789,10 +789,9 @@
 .wc[data-work='glut'][data-canonical='K3'] .wc-strip .wc-fig {
   width: 100% !important;
 }
-/* Marathon K3: H0 braucht eine breitere Textspalte; Hero wird zentral
-   gecroppt und die Detailzeile bleibt unter dem Hero. */
+/* Marathon K3: Hero so gross wie moeglich, Textspalte bleibt H0-konform. */
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top {
-  grid-template-columns: 40% minmax(0, 1fr) !important;
+  grid-template-columns: 64% minmax(0, 1fr) !important;
 }
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-hero {
   grid-column: 1 !important;
@@ -800,21 +799,8 @@
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-copy {
   grid-column: 2 !important;
 }
-/* Gleiten K3: linke Bildspalte groesser, Textspalte schmaler. */
-.wc[data-work='gleiten'][data-canonical='K3'] .wv-gleiten-top {
-  grid-template-columns: 68% minmax(0, 1fr) !important;
+/* Christophorus K3: gleiche H0-Grenze wie Marathon, Hero 64 %. */
+.wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
+  grid-template-columns: 64% minmax(0, 1fr) !important;
 }
-/* Gleiten K3: gemeinsamer Zeilenwert fuer Labels, Meta->Body und Text. */
-.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy {
-  height: 100%;
-  gap: var(--gleiten-line, var(--meta-space));
-}
-.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-labels {
-  gap: var(--gleiten-line, var(--meta-space));
-}
-.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-body {
-  margin-top: 0;
-  flex: 1 1 auto;
-  justify-content: space-between;
-  line-height: var(--gleiten-line, 1.914);
-}
+

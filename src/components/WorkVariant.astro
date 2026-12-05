@@ -24,8 +24,8 @@ interface Props {
     band_narrow_first?: boolean;
     band_reverse?: boolean;
     band_hero_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'kgleiten';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'kgleiten';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -691,32 +691,11 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <slot />
       </WorkCopy>
     </>
-  ) : dimMode === 'kgleiten' ? (
-    <>
-      <div class="wv-gleiten-top">
-        <div class="wv-gleiten-left">
-          {heroImg && (
-            <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" eager sizes="(min-width: 741px) 55vw, 94vw" widths={[800, 1200, 1600, 2000]} />
-          )}
-          {gallery[0] && (
-            <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].index} sizes="(min-width: 741px) 55vw, 46vw" widths={[600, 900, 1200]} />
-          )}
-        </div>
-        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style="height: 100%;">
-          <slot />
-        </WorkCopy>
-      </div>
-      {gallery[1] && (
-        <div class="wv-gleiten-wide">
-          <WorkFigure img={gallery[1].img} alt={`${frontmatter.title} — Bild ${gallery[1].index}`} index={gallery[1].index} sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
-        </div>
-      )}
-    </>
   ) : dimMode === 'k3' ? (
     (() => {
       const c = Math.max(1, gallery.length);
       const heroSpan = Math.max(1, Math.ceil(c / 2));
-      const cropK3 = ['marathon','glut','christophorus','gleiten'].includes(frontmatter.variant_of ?? '');
+      const cropK3 = ['marathon','glut','christophorus'].includes(frontmatter.variant_of ?? '');
       const copySpan = Math.max(0, c - heroSpan);
       const cols = gallery.length === 1 ? '2fr minmax(0, 1fr)' : rowTemplate(gallery);
       return (
@@ -1464,23 +1443,6 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     width: 100%;
   }
 
-  .wv-gleiten-top {
-    display: grid;
-    grid-template-columns: 55% minmax(0, 1fr);
-    column-gap: var(--gap);
-    align-items: stretch;
-  }
-
-  .wv-gleiten-left {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap);
-    min-width: 0;
-  }
-
-  .wv-gleiten-wide {
-    width: 100%;
-  }
   .wv-k3 {
     display: grid;
     grid-template-columns: 68% minmax(0, 1fr);
@@ -1511,47 +1473,4 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     align-items: stretch;
   }
 </style>
-<script is:inline>
-  // Gleiten K3: ein gemeinsamer Zeilenwert fuer Labels, Meta->Body und Text.
-  const fitGleitenK3 = () => {
-    document.querySelectorAll('.wc[data-work="gleiten"][data-canonical="K3"] .wv-gleiten-top').forEach((top) => {
-      const copy = top.querySelector('.wc-copy');
-      const body = top.querySelector('.wc-body');
-      const left = top.querySelector('.wv-gleiten-left');
-      const p = body?.querySelector('p');
-      const figures = left ? [...left.querySelectorAll('.wc-fig')] : [];
-      const detail = figures[figures.length - 1];
-      if (!copy || !body || !p || !detail) return;
 
-      copy.style.removeProperty('--gleiten-line');
-      p.style.lineHeight = '';
-      p.style.marginBottom = '0';
-      const target = detail.getBoundingClientRect().bottom;
-      const measure = () => {
-        const range = document.createRange();
-        range.selectNodeContents(p);
-        return range.getBoundingClientRect();
-      };
-
-      let low = 10;
-      let high = 100;
-      for (let i = 0; i < 24; i += 1) {
-        const mid = (low + high) / 2;
-        copy.style.setProperty('--gleiten-line', `${mid}px`);
-        if (measure().bottom < target) low = mid;
-        else high = mid;
-      }
-
-      const line = (low + high) / 2;
-      copy.style.setProperty('--gleiten-line', `${line}px`);
-      const overflow = p.getBoundingClientRect().bottom - target;
-      p.style.marginBottom = `${-overflow}px`;
-    });
-  };
-
-  const runGleitenK3 = () => requestAnimationFrame(fitGleitenK3);
-  runGleitenK3();
-  window.addEventListener('load', runGleitenK3, { passive: true });
-  window.addEventListener('resize', runGleitenK3, { passive: true });
-  if (document.fonts?.ready) document.fonts.ready.then(runGleitenK3);
-</script>
