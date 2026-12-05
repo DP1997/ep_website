@@ -698,6 +698,19 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       const cropK3 = ['marathon','glut','christophorus'].includes(frontmatter.variant_of ?? '');
       const copySpan = Math.max(0, c - heroSpan);
       const cols = gallery.length === 1 ? '2fr minmax(0, 1fr)' : rowTemplate(gallery);
+      let stripGallery = gallery;
+      let stripCols = cols;
+      if (frontmatter.variant_of === 'christophorus' && gallery.length >= 2) {
+        stripGallery = [gallery[1], gallery[0]];
+        stripCols = '64% minmax(0, 1fr)';
+      }
+      if (frontmatter.variant_of === 'marathon' && gallery.length >= 3) {
+        const a = arOf(gallery[1].img);
+        const b = arOf(gallery[2].img);
+        const sum = a + b || 1;
+        stripGallery = [gallery[1], gallery[2], gallery[0]];
+        stripCols = `calc((64% - var(--gap)) * ${(a / sum).toFixed(6)}) calc((64% - var(--gap)) * ${(b / sum).toFixed(6)}) minmax(0, 1fr)`;
+      }
       return (
         <>
           <div class="wc-top" style={`grid-template-columns: ${cols};`}>
@@ -708,8 +721,8 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <slot />
             </WorkCopy>
           </div>
-          <div class="wc-strip" style={`grid-template-columns: ${cols}; width: 100%;`}>
-            {gallery.map((g) => (
+          <div class="wc-strip" style={`grid-template-columns: ${stripCols}; width: 100%;`}>
+            {stripGallery.map((g) => (
               <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
             ))}
           </div>

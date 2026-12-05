@@ -803,4 +803,24 @@
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
   grid-template-columns: 64% minmax(0, 1fr) !important;
 }
+/* Christophorus/Marathon K3: Detailbilder fuellen ihre Spalten und schliessen
+   auf derselben Zeilenunterkante ab. */
+.wc[data-work='christophorus'][data-canonical='K3'] .wc-strip,
+.wc[data-work='marathon'][data-canonical='K3'] .wc-strip {
+  align-items: stretch;
+}
+.wc[data-work='christophorus'][data-canonical='K3'] .wc-strip .wc-fig,
+.wc[data-work='marathon'][data-canonical='K3'] .wc-strip .wc-fig {
+  height: 100%;
+}
+.wc[data-work='christophorus'][data-canonical='K3'] .wc-strip .wc-btn,
+.wc[data-work='marathon'][data-canonical='K3'] .wc-strip .wc-btn {
+  height: 100%;
+}
+.wc[data-work='christophorus'][data-canonical='K3'] .wc-strip img,
+.wc[data-work='marathon'][data-canonical='K3'] .wc-strip img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
