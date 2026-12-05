@@ -774,7 +774,10 @@
   object-fit: cover;
   object-position: center;
 }
-/* Glut K3: Copy-Hoehe ueber Blattbreite an H0 koppeln. */
+/* Glut K3: kleinere Hero-Spalte, breitere Textspalte; H0 und Buendigkeit. */
+.wc[data-work='glut'][data-canonical='K3'] .wc-top {
+  grid-template-columns: 58% minmax(0, 1fr) !important;
+}
 .wc[data-work='glut'][data-canonical='K3'] {
   width: 82vw !important;
 }
