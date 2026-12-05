@@ -114,7 +114,8 @@ Bündigkeitsreferenz ist die Element-Box. Glyphen dürfen durch Half-Leading 1�
 
 - Keine Verzerrung.
 - Standard: natürliches Seitenverhältnis.
-- Crop nur, wenn ein kanonisches Layout ohne Crop nicht erzeugbar ist; dann Crop-Anforderung an den Nutzer zurückmelden (§7).
+- Ausnahme K3-Bildband: zentrierter Füll-Crop ist zulässig, wenn nur so die Band-Spalten und die gemeinsame Zeilenunterkante bündig werden; der Crop wird im Audit ausgewiesen.
+- Außerhalb dieser Ausnahme gilt: Crop nur, wenn ein kanonisches Layout ohne Crop nicht erzeugbar ist; dann Crop-Anforderung an den Nutzer zurückmelden (§7).
 - Jedes Bild ≤ 100 svh.
 - Hero ist das flächengrößte Bild. Ist das mit dem gewählten kanonischen Layout nicht erreichbar, wird das als Ausnahme zur ausdrücklichen Freigabe gemeldet.
 
@@ -221,6 +222,21 @@ Es gibt genau drei kanonische Layouts. Jede KAB-Seite trägt **genau einen** can
 - Textspalte rechts: Meta/Inhalt immer untereinander.
 - Bildband darunter, volle Blattbreite.
 - K3 braucht mindestens ein Detailbild.
+
+### K3-Bildband — verbindliche Ausgestaltung
+
+- Das Bildband ist **eine Zeile** und erstreckt sich über die **gesamte Blattbreite**.
+- Die Bildspalten des Bands sind an die Top-Zeile gekoppelt:
+  - Bilder unter dem Hero füllen gemeinsam die Hero-Breite.
+  - Bilder unter der Textspalte füllen die Textspaltenbreite.
+  - Die Gruppenkante liegt exakt auf der Hero-Rechtskante bzw. Textspalten-Linkskante; dazwischen gilt `--gap`.
+- Bei gemischten Formaten gilt als Standard:
+  - Querformat unter dem Hero,
+  - Hochformat unter der Textspalte.
+  - Zwei Detailbilder unter dem Hero werden über ihre Seitenverhältnisse auf die Hero-Breite verteilt.
+- Alle Bilder der Bandzeile teilen Ober- und Unterkante (A2). Ein zentrierter Füll-Crop (`object-fit: cover`) ist **nur hierfür** zulässig, wenn die Formate sonst keine gemeinsame Zeilenhöhe ergeben; der Crop wird im Audit als solcher ausgewiesen.
+- Die Hero-Breite ist nicht fest. Sie wird so groß wie möglich gewählt, solange H0 erfüllt bleibt; 64 % ist ein geprüfter Beispielwert, kein Kanon.
+- Hover-Motion ist einheitlich: `transform` und Schatten laufen mit `0.5s ease` bzw. `0.3s ease`; bei Crop-Rahmen transformiert der Rahmen, nicht das intern beschnittene Bild.
 
 ### 3.1 Kanonische Regeln
 
@@ -402,3 +418,4 @@ Text wird als Glyphenbox gemessen; Bilder als Figure-/Img-Boxen.
 - Hero-only: Dornenkrone und Schwelle → nur K1.
 - Audit: `npm run audit:kab` (Sakral), `npm run audit:kab -- --dir kabp` (Profan).
 - Kandidatengenerierung: `scripts/candidate-scan.mjs` + `scripts/layout-patterns.mjs`.
+- Das K3-Muster führt `detailBand` mit: volle Blattbreite, Spaltenbindung an Hero/Text, Querformat unter Hero, Hochformat unter Text, zentrierter Füll-Crop nur für die Bandzeile.
