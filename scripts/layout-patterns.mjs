@@ -13,6 +13,7 @@ export const LAYOUT_PATTERNS = [
     canonical: true,
     minImages: 1,
     preferred: true,
+    heroRows: 2,
     detailBand: {
       fullWidth: true,
       alignedWithTopColumns: true,

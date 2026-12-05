@@ -236,6 +236,7 @@ Es gibt genau drei kanonische Layouts. Jede KAB-Seite trägt **genau einen** can
   - Zwei Detailbilder unter dem Hero werden über ihre Seitenverhältnisse auf die Hero-Breite verteilt.
 - Alle Bilder der Bandzeile teilen Ober- und Unterkante (A2). Ein zentrierter Füll-Crop (`object-fit: cover`) ist **nur hierfür** zulässig, wenn die Formate sonst keine gemeinsame Zeilenhöhe ergeben; der Crop wird im Audit als solcher ausgewiesen.
 - Die Hero-Breite ist nicht fest. Sie wird so groß wie möglich gewählt, solange H0 erfüllt bleibt; 64 % ist ein geprüfter Beispielwert, kein Kanon.
+- Hero der Top-Zeile: Seine Oberkante liegt auf der Meta-Oberkante, seine Unterkante auf der Body-Unterkante. Der Hero spannt damit Meta- und Body-Zeile gemeinsam; ein Hero, der nur bis zur Meta-Unterkante reicht, ist ungültig.
 - Hover-Motion ist einheitlich: `transform` und Schatten laufen mit `0.5s ease` bzw. `0.3s ease`; bei Crop-Rahmen transformiert der Rahmen, nicht das intern beschnittene Bild.
 
 ### 3.1 Kanonische Regeln
