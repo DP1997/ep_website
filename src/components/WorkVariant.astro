@@ -718,10 +718,6 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       const heroSpan = Math.max(1, Math.ceil(c / 2));
       const cropK3 = ['marathon','glut','christophorus','gleiten'].includes(frontmatter.variant_of ?? '');
       const copySpan = Math.max(0, c - heroSpan);
-      const ars = gallery.map((g) => arOf(g.img));
-      const totalAr = ars.reduce((s, a) => s + a, 0) || 1;
-      const heroShare = ars.slice(0, heroSpan).reduce((s, a) => s + a, 0);
-      const stripWidth = c > 1 ? Math.min(100, (heroShare / totalAr) * 100) : 100;
       const cols = gallery.length === 1 ? '2fr minmax(0, 1fr)' : rowTemplate(gallery);
       return (
         <>
@@ -733,7 +729,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <slot />
             </WorkCopy>
           </div>
-          <div class="wc-strip" style={`grid-template-columns: ${cols}; width: calc(${stripWidth}% - ${c > 1 ? '1vw' : '0px'});`}>
+          <div class="wc-strip" style={`grid-template-columns: ${cols}; width: 100%;`}>
             {gallery.map((g) => (
               <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
             ))}
@@ -1516,36 +1512,38 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
   }
 </style>
 <script is:inline>
-  // Gleiten K3: Textblock per Zeilenhoehe bis zur Detailbild-Unterkante strecken.
+  // Gleiten K3: ein gemeinsamer Zeilenwert fuer Labels, Meta->Body und Text.
   const fitGleitenK3 = () => {
     document.querySelectorAll('.wc[data-work="gleiten"][data-canonical="K3"] .wv-gleiten-top').forEach((top) => {
+      const copy = top.querySelector('.wc-copy');
       const body = top.querySelector('.wc-body');
       const left = top.querySelector('.wv-gleiten-left');
       const p = body?.querySelector('p');
       const figures = left ? [...left.querySelectorAll('.wc-fig')] : [];
       const detail = figures[figures.length - 1];
-      if (!body || !p || !detail) return;
+      if (!copy || !body || !p || !detail) return;
 
+      copy.style.removeProperty('--gleiten-line');
       p.style.lineHeight = '';
       p.style.marginBottom = '0';
-      const naturalLine = parseFloat(getComputedStyle(p).lineHeight);
-      const naturalHeight = p.getBoundingClientRect().height;
-      const lines = Math.max(1, Math.round(naturalHeight / naturalLine));
       const target = detail.getBoundingClientRect().bottom;
-      let lineHeight = (target - body.getBoundingClientRect().top) / lines;
       const measure = () => {
         const range = document.createRange();
         range.selectNodeContents(p);
         return range.getBoundingClientRect();
       };
 
-      for (let i = 0; i < 10; i += 1) {
-        p.style.lineHeight = `${lineHeight}px`;
-        const delta = target - measure().bottom;
-        if (Math.abs(delta) < 0.2) break;
-        lineHeight += delta / Math.max(1, lines - 1);
+      let low = 10;
+      let high = 100;
+      for (let i = 0; i < 24; i += 1) {
+        const mid = (low + high) / 2;
+        copy.style.setProperty('--gleiten-line', `${mid}px`);
+        if (measure().bottom < target) low = mid;
+        else high = mid;
       }
 
+      const line = (low + high) / 2;
+      copy.style.setProperty('--gleiten-line', `${line}px`);
       const overflow = p.getBoundingClientRect().bottom - target;
       p.style.marginBottom = `${-overflow}px`;
     });

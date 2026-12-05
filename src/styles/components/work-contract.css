@@ -473,12 +473,15 @@
 
 /* Deklarierte Crops: das Bild liegt in einem beschnittenen Rahmen, der
    Schatten gehört darum auf den Rahmen statt auf das Bild. */
-.wc-fig--crop:hover {
+.wc-fig--crop:hover,
+.wc-fig--crop:focus-within {
+  transform: translateY(-3px) scale(1.025);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
 .wc-fig--crop:hover img,
 .wc-fig--crop .wc-btn:focus-visible img {
+  transform: none;
   box-shadow: none;
 }
 
@@ -508,6 +511,7 @@
 .wc-fig--crop {
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 10px;
 }
 
 .wc-fig--crop img {
@@ -785,7 +789,7 @@
 /* Marathon K3: H0 braucht eine breitere Textspalte; Hero wird zentral
    gecroppt und die Detailzeile bleibt unter dem Hero. */
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top {
-  grid-template-columns: 40% 60% !important;
+  grid-template-columns: 40% minmax(0, 1fr) !important;
 }
 .wc[data-work='marathon'][data-canonical='K3'] .wc-top .wc-hero {
   grid-column: 1 !important;
@@ -797,20 +801,17 @@
 .wc[data-work='gleiten'][data-canonical='K3'] .wv-gleiten-top {
   grid-template-columns: 68% minmax(0, 1fr) !important;
 }
-/* Gleiten K3: Textfeld beginnt direkt nach Meta und fuellt bis zur Unterkante. */
+/* Gleiten K3: gemeinsamer Zeilenwert fuer Labels, Meta->Body und Text. */
 .wc[data-work='gleiten'][data-canonical='K3'] .wc-copy {
   height: 100%;
+  gap: var(--gleiten-line, var(--meta-space));
+}
+.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-labels {
+  gap: var(--gleiten-line, var(--meta-space));
 }
 .wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-body {
   margin-top: 0;
   flex: 1 1 auto;
   justify-content: space-between;
-}
-/* Gleiten K3: minimaler Abstand Meta -> Body bei gleicher Unterkante. */
-.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy {
-  gap: var(--meta-space);
-}
-/* Gleiten K3: negativer Body-Offset gleicht die grosse Zeilenhoehe aus. */
-.wc[data-work='gleiten'][data-canonical='K3'] .wc-copy .wc-body {
-  margin-top: -22px;
+  line-height: var(--gleiten-line, 1.914);
 }
