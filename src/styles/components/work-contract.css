@@ -804,6 +804,23 @@
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
   grid-template-columns: 64% minmax(0, 1fr) !important;
 }
+/* K3-Bildband: Bilder fuellen ihre Spalten und schliessen auf derselben
+   Zeilenunterkante ab. */
+.wc-strip--aligned {
+  align-items: stretch;
+}
+.wc-strip--aligned .wc-fig {
+  height: 100%;
+}
+.wc-strip--aligned .wc-btn {
+  height: 100%;
+}
+.wc-strip--aligned img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* Christophorus/Marathon K3: Detailbilder fuellen ihre Spalten und schliessen
    auf derselben Zeilenunterkante ab. */
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-strip,

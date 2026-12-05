@@ -721,7 +721,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <slot />
             </WorkCopy>
           </div>
-          <div class="wc-strip" style={`grid-template-columns: ${stripCols}; width: 100%;`}>
+          <div class="wc-strip wc-strip--aligned" style={`grid-template-columns: ${stripCols}; width: 100%;`}>
             {stripGallery.map((g) => (
               <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
             ))}
