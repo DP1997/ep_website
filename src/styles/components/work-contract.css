@@ -760,6 +760,7 @@
 /* K3 nutzt die historische Blattbreite; H0 wird separat geprüft. */
 .wc[data-canonical='K3'] {
   width: 82vw !important;
+  max-width: calc(100vw - 2 * (44px + 6vw)) !important;
 }
 
 /* Autorisierter zentraler Hero-Crop fuer die vier K3-Seiten. */
@@ -803,34 +804,6 @@
 /* Christophorus K3: gleiche H0-Grenze wie Marathon, Hero 64 %. */
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
   grid-template-columns: 64% minmax(0, 1fr) !important;
-}
-/* Crop-freie K3-Tuningwerte: natuerlicher Hero, Buendigkeit + H0. */
-.wc[data-work='schichtungen'][data-canonical='K3'] {
-  width: 98vw !important;
-  margin-left: calc((100% - 98vw) / 2) !important;
-  --k3-share: 56%;
-}
-.wc[data-work='maria'][data-canonical='K3'] { width: 94vw !important; --k3-share: 66%; }
-.wc[data-work='glied'][data-canonical='K3'] { width: 88vw !important; --k3-share: 61%; }
-.wc[data-work='ernte'][data-canonical='K3'] { width: 88vw !important; --k3-share: 60%; }
-.wc[data-work='atem'][data-canonical='K3'] { width: 88vw !important; --k3-share: 60%; }
-.wc[data-canonical='K3']:is(
-  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
-  [data-work='ernte'], [data-work='atem']
-) .wc-top {
-  grid-template-columns: var(--k3-share) minmax(0, 1fr) !important;
-}
-.wc[data-canonical='K3']:is(
-  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
-  [data-work='ernte'], [data-work='atem']
-) .wc-top .wc-hero {
-  grid-column: 1 !important;
-}
-.wc[data-canonical='K3']:is(
-  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
-  [data-work='ernte'], [data-work='atem']
-) .wc-top .wc-copy {
-  grid-column: 2 !important;
 }
 /* Genehmigter Crop fuer die drei nicht cropfrei loesbaren Seiten. */
 .wc[data-canonical='K3']:is(
