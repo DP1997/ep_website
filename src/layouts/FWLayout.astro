@@ -275,12 +275,27 @@ const img = getSingleImage(frontmatter.image_dir);
       });
     </script>
 
+    <script is:inline>
+      // Pfeiltasten folgen den vorhandenen Werk-Pfeilen; im Lightbox-Dialog
+      // bleibt die Seitennavigation deaktiviert.
+      document.addEventListener('keydown', (event) => {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        if (document.querySelector('dialog[open]')) return;
+        const target = event.target;
+        if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        const link = document.querySelector(event.key === 'ArrowLeft' ? '.fw-nav--prev' : '.fw-nav--next');
+        if (!(link instanceof HTMLAnchorElement)) return;
+        event.preventDefault();
+        link.click();
+      });
+    </script>
     <!-- Blog-ähnliche Navigation: fest positioniert, bündig mit den äußeren
          Rändern der Seite (links Home / rechts Facebook), auf Bildhöhe
          zentriert. Titel über dem Preview, Pfeil außen neben dem Bild
          (im Layoutfluss, keine Überlappung). -->
     {prevHref && prevImg && (
-      <a href={prevHref} class="fw-nav fw-nav--prev" aria-label={`Vorheriges Werk: ${prevWork!.data.title}`}>
+      <a href={prevHref} class="fw-nav fw-nav--prev" aria-label={`Vorheriges Werk: ${prevWork!.data.title}`} aria-keyshortcuts="ArrowLeft">
         <svg class="fw-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 18 8.5 12 14.5 6"/></svg>
         <span class="fw-nav__preview">
           <span class="bio-art-card fw-nav__card">
@@ -297,7 +312,7 @@ const img = getSingleImage(frontmatter.image_dir);
       </a>
     )}
     {nextHref && nextImg && (
-      <a href={nextHref} class="fw-nav fw-nav--next" aria-label={`Nächstes Werk: ${nextWork!.data.title}`}>
+      <a href={nextHref} class="fw-nav fw-nav--next" aria-keyshortcuts="ArrowRight" aria-label={`Nächstes Werk: ${nextWork!.data.title}`}>
         <span class="fw-nav__preview">
           <span class="bio-art-card fw-nav__card">
             <span class="bio-art-card-image">

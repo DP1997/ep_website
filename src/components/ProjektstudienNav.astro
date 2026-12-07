@@ -52,6 +52,7 @@ const hrefFor = (entry: (typeof entries)[number]) =>
     href={hrefFor(prevEntry)}
     class="ps-nav ps-nav--prev"
     aria-label={`Vorherige Projektstudie: ${prevEntry.data.title}`}
+    aria-keyshortcuts="ArrowLeft"
   >
     <svg class="ps-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 18 8.5 12 14.5 6"/></svg>
     <span class="ps-nav__preview">
@@ -73,6 +74,7 @@ const hrefFor = (entry: (typeof entries)[number]) =>
     href={hrefFor(nextEntry)}
     class="ps-nav ps-nav--next"
     aria-label={`Nächste Projektstudie: ${nextEntry.data.title}`}
+    aria-keyshortcuts="ArrowRight"
   >
     <span class="ps-nav__preview">
       <span class="bio-art-card ps-nav__card">
@@ -154,6 +156,18 @@ const hrefFor = (entry: (typeof entries)[number]) =>
   window.addEventListener('load', scheduleProjektstudienNav);
   window.addEventListener('resize', scheduleProjektstudienNav);
   if (document.fonts?.ready) document.fonts.ready.then(scheduleProjektstudienNav);
+
+  // Pfeiltasten folgen den vorhandenen Seitenpfeilen (Rundlauf).
+  document.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const link = document.querySelector(event.key === 'ArrowLeft' ? '.ps-nav--prev' : '.ps-nav--next');
+    if (!(link instanceof HTMLAnchorElement)) return;
+    event.preventDefault();
+    link.click();
+  });
 </script>
 
 <script is:inline>
