@@ -804,35 +804,6 @@
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
   grid-template-columns: 64% minmax(0, 1fr) !important;
 }
-/* K3-Hero: er spannt Meta- und Body-Zeile; Oberkante = Meta-Oberkante,
-   Unterkante = Body-Unterkante. */
-.wc[data-canonical='K3']:is(
-  [data-work='schichtungen'], [data-work='weite'], [data-work='maria'],
-  [data-work='glied'], [data-work='ernte'], [data-work='atem'],
-  [data-work='himmelspforten'], [data-work='lot']
-) .wc-top .wc-hero {
-  align-self: stretch;
-  height: 100%;
-  aspect-ratio: auto;
-  overflow: hidden;
-}
-.wc[data-canonical='K3']:is(
-  [data-work='schichtungen'], [data-work='weite'], [data-work='maria'],
-  [data-work='glied'], [data-work='ernte'], [data-work='atem'],
-  [data-work='himmelspforten'], [data-work='lot']
-) .wc-top .wc-hero .wc-btn {
-  height: 100%;
-}
-.wc[data-canonical='K3']:is(
-  [data-work='schichtungen'], [data-work='weite'], [data-work='maria'],
-  [data-work='glied'], [data-work='ernte'], [data-work='atem'],
-  [data-work='himmelspforten'], [data-work='lot']
-) .wc-top .wc-hero img {
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
 /* K3-Bildband: Bilder fuellen ihre Spalten und schliessen auf derselben
    Zeilenunterkante ab. */
 .wc-strip--aligned {
