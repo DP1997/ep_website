@@ -807,7 +807,9 @@
 }
 /* Genehmigter Crop fuer die drei nicht cropfrei loesbaren Seiten. */
 .wc[data-canonical='K3']:is(
-  [data-work='weite'], [data-work='lot'], [data-work='himmelspforten']
+  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
+  [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
+  [data-work='himmelspforten']
 ) .wc-top .wc-hero {
   align-self: stretch;
   height: 100%;
@@ -815,12 +817,16 @@
   overflow: hidden;
 }
 .wc[data-canonical='K3']:is(
-  [data-work='weite'], [data-work='lot'], [data-work='himmelspforten']
+  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
+  [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
+  [data-work='himmelspforten']
 ) .wc-top .wc-hero .wc-btn {
   height: 100%;
 }
 .wc[data-canonical='K3']:is(
-  [data-work='weite'], [data-work='lot'], [data-work='himmelspforten']
+  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
+  [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
+  [data-work='himmelspforten']
 ) .wc-top .wc-hero img {
   height: 100%;
   object-fit: cover;
