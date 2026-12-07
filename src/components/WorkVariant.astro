@@ -698,6 +698,11 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       const cropK3 = ['marathon','glut','christophorus'].includes(frontmatter.variant_of ?? '');
       const copySpan = Math.max(0, c - heroSpan);
       const cols = gallery.length === 1 ? '2fr minmax(0, 1fr)' : rowTemplate(gallery);
+      const k3H0Share: Record<string, number> = {
+        schichtungen: 58, maria: 63, glied: 62, ernte: 65,
+        atem: 66, himmelspforten: 40, lot: 61, quell: 54
+      };
+      const tuneShare = k3H0Share[frontmatter.variant_of ?? ''] ?? null;
       let stripGallery = gallery;
       let stripCols = cols;
       if (frontmatter.variant_of === 'christophorus' && gallery.length >= 2) {
@@ -710,6 +715,23 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         const sum = a + b || 1;
         stripGallery = [gallery[1], gallery[2], gallery[0]];
         stripCols = `calc((64% - var(--gap)) * ${(a / sum).toFixed(6)}) calc((64% - var(--gap)) * ${(b / sum).toFixed(6)}) minmax(0, 1fr)`;
+      }
+      if (tuneShare && gallery.length) {
+        const hs = Math.max(1, Math.ceil(gallery.length / 2));
+        const heroGroup = gallery.slice(0, hs);
+        const textGroup = gallery.slice(hs);
+        const heroArs = heroGroup.map((g) => arOf(g.img));
+        const textArs = textGroup.map((g) => arOf(g.img));
+        const heroSum = heroArs.reduce((s, a) => s + a, 0) || 1;
+        const textSum = textArs.reduce((s, a) => s + a, 0) || 1;
+        const textBase = 100 - tuneShare;
+        const heroCols = heroArs.map((a) =>
+          `calc((${tuneShare}% - var(--gap) * ${heroGroup.length - 1}) * ${(a / heroSum).toFixed(6)})`
+        );
+        const textCols = textArs.map((a) =>
+          `calc((${textBase}% - var(--gap) * ${textGroup.length}) * ${(a / textSum).toFixed(6)})`
+        );
+        stripCols = [...heroCols, ...textCols].join(' ');
       }
       return (
         <>

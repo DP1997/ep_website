@@ -805,11 +805,42 @@
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
   grid-template-columns: 64% minmax(0, 1fr) !important;
 }
-/* Genehmigter Crop fuer die drei nicht cropfrei loesbaren Seiten. */
+/* K3-H0: natuerlicher Rahmen, Textspalte so breit wie noetig. */
+.wc[data-work='schichtungen'][data-canonical='K3'] { --k3-share: 58%; }
+
+.wc[data-work='maria'][data-canonical='K3'] { --k3-share: 63%; }
+.wc[data-work='glied'][data-canonical='K3'] { --k3-share: 62%; }
+.wc[data-work='ernte'][data-canonical='K3'] { --k3-share: 65%; }
+.wc[data-work='atem'][data-canonical='K3'] { --k3-share: 66%; }
+.wc[data-work='himmelspforten'][data-canonical='K3'] { --k3-share: 40%; }
+.wc[data-work='lot'][data-canonical='K3'] { --k3-share: 61%; }
+.wc[data-work='quell'][data-canonical='K3'] { --k3-share: 54%; }
+.wc[data-canonical='K3']:is(
+  [data-work='schichtungen'], [data-work='maria'],
+  [data-work='glied'], [data-work='ernte'], [data-work='atem'],
+  [data-work='himmelspforten'], [data-work='lot'], [data-work='quell']
+) .wc-top {
+  grid-template-columns: var(--k3-share) minmax(0, 1fr) !important;
+}
+.wc[data-canonical='K3']:is(
+  [data-work='schichtungen'], [data-work='maria'],
+  [data-work='glied'], [data-work='ernte'], [data-work='atem'],
+  [data-work='himmelspforten'], [data-work='lot'], [data-work='quell']
+) .wc-top .wc-hero {
+  grid-column: 1 !important;
+}
+.wc[data-canonical='K3']:is(
+  [data-work='schichtungen'], [data-work='maria'],
+  [data-work='glied'], [data-work='ernte'], [data-work='atem'],
+  [data-work='himmelspforten'], [data-work='lot'], [data-work='quell']
+) .wc-top .wc-copy {
+  grid-column: 2 !important;
+}
+/* Genehmigter Crop fuer die K3-Seiten mit H0-Konflikt. */
 .wc[data-canonical='K3']:is(
   [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
   [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
-  [data-work='himmelspforten']
+  [data-work='himmelspforten'], [data-work='quell']
 ) .wc-top .wc-hero {
   align-self: stretch;
   height: 100%;
@@ -819,14 +850,14 @@
 .wc[data-canonical='K3']:is(
   [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
   [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
-  [data-work='himmelspforten']
+  [data-work='himmelspforten'], [data-work='quell']
 ) .wc-top .wc-hero .wc-btn {
   height: 100%;
 }
 .wc[data-canonical='K3']:is(
   [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
   [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
-  [data-work='himmelspforten']
+  [data-work='himmelspforten'], [data-work='quell']
 ) .wc-top .wc-hero img {
   height: 100%;
   object-fit: cover;
