@@ -7,20 +7,16 @@ date: "t.b.d."
 client: 't.b.d.'
 image_layout: "1-2"
 image_dir: 'gleiten'
-copy_align: center
 gallery_swap: true
 copy_stacked: true
-canonical: K2
-dim_layout: stack
-stack_copy_stacked: true
+canonical: K1
+layout_mode: 'brow'
+sortOrder: 2027
 tags:
   kategorie: ['Kunst am Bau']
-  kontext: ['Profan']
+  kontext: ['Sakral']
   gebaeudetyp: ['Krankenhaus']
   material: ['Glas']
-dim: true
-variant_of: 'gleiten'
-sortOrder: -0.5
 ---
 
 Ein Lichtband aus Glas legt sich um den Raum wie ausgebreitete Arme. Die Kapelle stößt einem Schiffsbug gleich in die profane Krankenhausarchitektur hinein – und die Glasgestaltung macht diese architektonische Besonderheit sichtbar, unterstreicht sie, gibt ihr Bedeutung.
