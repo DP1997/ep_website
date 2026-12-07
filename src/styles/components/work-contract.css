@@ -839,7 +839,7 @@
 /* Genehmigter Crop fuer die K3-Seiten mit H0-Konflikt. */
 .wc[data-canonical='K3']:is(
   [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
-  [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
+  [data-work='ernte'], [data-work='atem'], [data-work='lot'],
   [data-work='himmelspforten'], [data-work='quell']
 ) .wc-top .wc-hero {
   align-self: stretch;
@@ -849,14 +849,14 @@
 }
 .wc[data-canonical='K3']:is(
   [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
-  [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
+  [data-work='ernte'], [data-work='atem'], [data-work='lot'],
   [data-work='himmelspforten'], [data-work='quell']
 ) .wc-top .wc-hero .wc-btn {
   height: 100%;
 }
 .wc[data-canonical='K3']:is(
   [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
-  [data-work='ernte'], [data-work='atem'], [data-work='weite'], [data-work='lot'],
+  [data-work='ernte'], [data-work='atem'], [data-work='lot'],
   [data-work='himmelspforten'], [data-work='quell']
 ) .wc-top .wc-hero img {
   height: 100%;
