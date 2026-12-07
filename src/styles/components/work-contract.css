@@ -804,6 +804,56 @@
 .wc[data-work='christophorus'][data-canonical='K3'] .wc-top {
   grid-template-columns: 64% minmax(0, 1fr) !important;
 }
+/* Crop-freie K3-Tuningwerte: natuerlicher Hero, Buendigkeit + H0. */
+.wc[data-work='schichtungen'][data-canonical='K3'] {
+  width: 98vw !important;
+  margin-left: calc((100% - 98vw) / 2) !important;
+  --k3-share: 56%;
+}
+.wc[data-work='maria'][data-canonical='K3'] { width: 94vw !important; --k3-share: 66%; }
+.wc[data-work='glied'][data-canonical='K3'] { width: 88vw !important; --k3-share: 61%; }
+.wc[data-work='ernte'][data-canonical='K3'] { width: 88vw !important; --k3-share: 60%; }
+.wc[data-work='atem'][data-canonical='K3'] { width: 88vw !important; --k3-share: 60%; }
+.wc[data-canonical='K3']:is(
+  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
+  [data-work='ernte'], [data-work='atem']
+) .wc-top {
+  grid-template-columns: var(--k3-share) minmax(0, 1fr) !important;
+}
+.wc[data-canonical='K3']:is(
+  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
+  [data-work='ernte'], [data-work='atem']
+) .wc-top .wc-hero {
+  grid-column: 1 !important;
+}
+.wc[data-canonical='K3']:is(
+  [data-work='schichtungen'], [data-work='maria'], [data-work='glied'],
+  [data-work='ernte'], [data-work='atem']
+) .wc-top .wc-copy {
+  grid-column: 2 !important;
+}
+/* Genehmigter Crop fuer die drei nicht cropfrei loesbaren Seiten. */
+.wc[data-canonical='K3']:is(
+  [data-work='weite'], [data-work='lot'], [data-work='himmelspforten']
+) .wc-top .wc-hero {
+  align-self: stretch;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+.wc[data-canonical='K3']:is(
+  [data-work='weite'], [data-work='lot'], [data-work='himmelspforten']
+) .wc-top .wc-hero .wc-btn {
+  height: 100%;
+}
+.wc[data-canonical='K3']:is(
+  [data-work='weite'], [data-work='lot'], [data-work='himmelspforten']
+) .wc-top .wc-hero img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* K3-Bildband: Bilder fuellen ihre Spalten und schliessen auf derselben
    Zeilenunterkante ab. */
 .wc-strip--aligned {
