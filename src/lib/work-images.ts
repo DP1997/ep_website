@@ -40,7 +40,7 @@ export interface WorkImage {
 export function collectWorkImages(
   dir: string,
   excludeImages?: number[]
-): { ordered: WorkImage[]; heroImg: ImageMetadata | null; gallery: WorkImage[] } {
+): { heroImg: ImageMetadata | null; gallery: WorkImage[] } {
   const prefix = `/src/assets/${dir}/`;
   const fileRe = /^(\d+)(?:-(16x|4x))?\.(jpe?g)$/i;
   const byIndex = new Map<number, { img: ImageMetadata; priority: number }>();
@@ -68,5 +68,5 @@ export function collectWorkImages(
     .filter((e) => e !== heroEntry)
     .map(({ index, img }) => ({ img, index }));
 
-  return { ordered, heroImg, gallery };
+  return { heroImg, gallery };
 }

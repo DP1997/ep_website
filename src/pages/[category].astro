@@ -23,7 +23,7 @@ const categories: Record<string, CategoryMeta> = {
 const { category } = Astro.params;
 const meta = categories[category!];
 
-const works = await getCollection('works', ({ id }) => id.startsWith(category! + '/'));
+const works = await getCollection('works', (entry) => entry.id.startsWith(category! + '/') && !entry.data.hidden);
 // Sortierung: Jahr absteigend (sortOrder als Primärschlüssel), Werke ohne
 // Datum (z. B. "t.b.d.") ans Ende.
 const sorted = sortWorksWithVariants([...works]);

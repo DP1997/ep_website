@@ -5,7 +5,8 @@ import { Image } from 'astro:assets';
 import { compareWorks } from '../lib/sort';
 
 // Alle Werke laden, um kuratierte Auswahl dynamisch zu verknüpfen.
-const allWorks = await getCollection('works');
+// hidden-Einträge (Quellen kombinierter Seiten) nicht in Hero/Karten zeigen.
+const allWorks = (await getCollection('works')).filter((w) => !w.data.hidden);
 
 // Alle Bilder eager importieren, um Hero-/Kartenbilder aufzulösen.
 const allImages = import.meta.glob<{ default: ImageMetadata }>(

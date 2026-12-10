@@ -56,7 +56,10 @@ const dir = frontmatter.image_dir;
 // (Position = Index-Reihenfolge aus collectWorkImages). lightboxOffset
 // verschiebt die Indizes eines Abschnitts hinter die vorherigen Abschnitte.
 const heroLb = lightboxOffset;
-const galleryLb = gallery.map((g, i) => ({ ...g, lb: lightboxOffset + i + 1 }));
+// Galerie-Position: Hero belegt Slot 0, wenn vorhanden; sonst beginnt die
+// Galerie direkt beim Offset. Deckungsgleich mit der Offset-Summe in
+// ComposeLayout (heroImg ? 1 : 0 + gallery.length).
+const galleryLb = gallery.map((g, i) => ({ ...g, lb: lightboxOffset + (heroImg ? 1 : 0) + i }));
 
 const C = gallery.length;
 const galleryAR = gallery.map((g) => arOf(g.img));
