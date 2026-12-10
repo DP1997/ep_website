@@ -378,32 +378,62 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     if (document.body.getAttribute('data-filter-init') === '1') return;
     document.body.setAttribute('data-filter-init', '1');
 
-    // Overlay-Modus: Drawer wechselt in Vollhöhen-Panel (100dvh, Body scrollt),
-    // sobald die Viewport-Höhe den Drawer-Inhalt unterschreitet (Zoom > 150 %)
-    // oder die Breite unter 851px sinkt (bestehendes Mobile-Paradigm). Eine
-    // Klasse auf <body> ist die einzige Quelle — CSS und JS (overlay =
-    // Scrim statt Layout-Push) lesen dieselbe Bedingung.
-    //
-    // Schwelle 685px: passt zur aktuellen Drawer-Höhe (669px, inkl. Spielraum).
-    // Steigt die Höhe durch mehr Filtergruppen, hier nachziehen. (matchMedia
-    // kann keine CSS-Variablen auswerten — Wert hart kodiert.)
-    var overlayMedia = window.matchMedia('(max-width: 850px), (max-height: 685px)');
+    // Overlay nur, wenn die Site ohnehin mobil ist (<= 850px) oder der
+    // Drawer-Inhalt nicht in die verfuegbare Hoehe passt (gemessen).
+    var overlayMedia = window.matchMedia('(max-width: 850px)');
+
+    // Vertikale Box: Oberkante = Subtitle-Unterkante + Rahmenabstand,
+    // Unterkante = Viewport - Rahmenabstand. --drawer-h braucht der Anker.
+    function syncDrawerBox() {
+      var gap = Math.round(window.innerWidth * 0.03);
+      var sub = document.querySelector('.site-head-subtitle') || document.querySelector('.site-head');
+      var top = sub
+        ? Math.round(sub.getBoundingClientRect().bottom) + gap
+        : Math.round(window.innerHeight * 0.12);
+      top = Math.max(0, Math.min(top, window.innerHeight - gap));
+      var h = Math.max(0, window.innerHeight - top - gap);
+      document.documentElement.style.setProperty('--drawer-top', top + 'px');
+      document.documentElement.style.setProperty('--drawer-h', h + 'px');
+    }
+
+    function needsOverlay() {
+      if (overlayMedia.matches) return true;
+      var drawer = document.getElementById('filter-drawer');
+      if (!drawer || !drawer.open) return false;
+      var body = drawer.querySelector('.filter-drawer-body');
+      var header = drawer.querySelector('.filter-drawer-header');
+      if (!body) return false;
+      var avail = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--drawer-h'), 10) || 0;
+      // Natuerliche Inhaltshoehe messen, nicht die gestreckte Body-Hoehe:
+      // im Overlay-Modus traegt der Body flex-grow:1 und fuellt die volle
+      // Hoehe (scrollHeight == gestreckte Hoehe) — das wuerde die Fit-Pruefung
+      // dauerhaft auf "passt nicht" festnageln. Deshalb den Overlay-Grow
+      // kurz aushebeln: der Body (und sein per align-items:stretch mitgezogener
+      // Gruppen-Kind) faellt auf die natuerliche Inhaltshoehe zurueck, dann
+      // misst man. Body-Padding kommt oben/unten dazu.
+      var groups = body.querySelector('.filter-drawer-groups');
+      var prevGrow = body.style.flexGrow;
+      body.style.flexGrow = '0';
+      var contentH = groups ? groups.scrollHeight : body.scrollHeight;
+      body.style.flexGrow = prevGrow;
+      var bodyStyle = getComputedStyle(body);
+      var bodyPad = (parseFloat(bodyStyle.paddingTop) || 0) + (parseFloat(bodyStyle.paddingBottom) || 0);
+      var need = contentH + bodyPad + (header ? header.offsetHeight : 0) + 2;
+      return avail > 0 && need > avail;
+    }
+
     function updateFilterOverlay() {
-      document.body.classList.toggle('filter-overlay', overlayMedia.matches);
+      syncDrawerBox();
+      // Breite/Spalten zuerst: die Fit-Pruefung misst die tatsaechliche
+      // Inhaltshoehe (ein- oder zweispaltige Gruppen).
+      syncDrawerWidth();
+      document.body.classList.toggle('filter-overlay', needsOverlay());
     }
     updateFilterOverlay();
-    overlayMedia.addEventListener('change', function() {
-      updateFilterOverlay();
-      // Modus-Wechsel während offen: Zustand neu anwenden (Push <-> Scrim,
-      // --drawer-w neu vermessen) und die Fuge --seam nachziehen, sonst
-      // driftet die Drawer-Kante von der Anker-Kante (Linke Hälfte ragt aus
-      // dem Viewport, erste Chips-Spalte wird abgeschnitten).
-      if (filterDrawer.open) {
-        applyOverlayUi();
-        syncDrawerWidth();
-        document.documentElement.style.setProperty('--seam', getSeamOpen());
-      }
-    });
+    window.addEventListener('resize', updateFilterOverlay);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateFilterOverlay);
+    }
     function applyOverlayUi() {
       var overlay = document.body.classList.contains('filter-overlay');
       var content = document.querySelector('.work-content');
@@ -648,13 +678,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       saveFilterState(true);
       filterAnchor.setAttribute('aria-expanded', 'true');
       filterDrawer.setAttribute('open', '');
-      // Overlay-Modus (kleine Höhe oder < 851px Breite): Scrim statt
-      // Layout-Push. Desktop-Modus: Content weicht für den Drawer Platz.
-      // Bedingung lebt zentral in updateFilterOverlay().
-      applyOverlayUi();
-      // Chips-2er-Grid messen und --drawer-w überschreiben (Anker-Wanderziel,
-      // Drawer-Breite und Content-Margin folgen der tatsächlichen Drawer-Breite).
+      // Erst Breite/Hoehe messen, dann den Modus (Push <-> Scrim) anwenden:
+      // die Fit-Pruefung haengt an der gemessenen Chip-Hoehe.
       syncDrawerWidth();
+      updateFilterOverlay();
+      applyOverlayUi();
       if (instant) {
         // Sofort offen: Fuge direkt setzen, keine Transition.
         document.documentElement.style.setProperty('--seam', getSeamOpen());
@@ -728,17 +756,38 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     // Drawer-Breite an die Chips koppeln: 2 nebeneinander, Breite = 2×
     // breitester Chip + Lücke + Padding, geclampt auf 180–320px.
     function syncDrawerWidth() {
-      if (!chipGrids.length) return;
+      if (!chipGrids || !chipGrids.length) return;
+      // Breite aus der NATUERLICHEN Chip-Breite messen, nicht aus der
+      // gerenderten Box: die Box haengt an --drawer-w (Zirkelschluss).
+      // Ein unsichtbarer Probe-Chip mit derselben Klasse liefert die echte
+      // Textbreite (nowrap, width:auto).
+      var probe = document.createElement('span');
+      probe.className = 'tag-chip';
+      probe.style.cssText = 'position:fixed;left:-9999px;top:0;width:auto;min-width:0;visibility:hidden;pointer-events:none;white-space:nowrap;';
+      document.body.appendChild(probe);
       var widest = 0;
-      chipGrids.forEach(function(grid) {
-        Array.prototype.forEach.call(grid.children, function(chip) {
-          widest = Math.max(widest, chip.getBoundingClientRect().width);
+      try {
+        chipGrids.forEach(function(grid) {
+          Array.prototype.forEach.call(grid.children, function(chip) {
+            probe.innerHTML = chip.innerHTML;
+            widest = Math.max(widest, probe.getBoundingClientRect().width);
+          });
         });
-      });
+      } finally {
+        if (probe.parentNode) probe.parentNode.removeChild(probe);
+      }
       if (widest <= 0) return;
       var style = getComputedStyle(chipGrids[0]);
       var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0.6 * 16;
-      var width = Math.max(180, Math.min(320, widest * 2 + gap + 2 * 24));
+      // 30 % Schrift => 30 % mehr Breite. Ab 1000 px stehen die vier Gruppen
+      // zweispaltig (2x2); innerhalb jeder Gruppe bleibt das Raster gleich.
+      var wide = window.innerWidth >= 1000;
+      var cols = wide ? 2 : 1;
+      var needed = widest * 2 * cols + gap * (2 * cols - 1) + 2 * 31;
+      var width = Math.max(180, Math.min(wide ? 760 : 416, needed));
+      if (filterDrawer) {
+        filterDrawer.classList.toggle('filter-drawer--wide', wide);
+      }
       var w = window.matchMedia('(max-width: 850px)').matches
         ? Math.min(width, window.innerWidth * 0.88)
         : width;
@@ -1186,15 +1235,16 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      rechte Kante flach in den Drawer überlaufen. */
   .filter-anchor {
     position: fixed;
-    top: 50%;
+    top: var(--drawer-top, 12vh);
     left: 0;
+    height: var(--drawer-h, auto);
     z-index: 2001;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.9rem;
-    padding: 4.6rem 0.7rem;
+    gap: 1.17rem;
+    padding: 6rem 0.9rem;
     /* Papier-Textur: exakt derselbe Gradient wie der Drawer (Radial-Schimmer
        + Linear), background-attachment: fixed → an der Fuge zeigen Anker und
        Drawer dieselbe Farbhöhe. Der Anker ist Teil des Papiers, kein separates
@@ -1227,7 +1277,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     /* Anker folgt der Fuge per transform (translateX) — dieselbe
        Animations-Property wie der Drawer (transform), beide GPU-beschleunigt
        und frame-synchron → keine Lücke beim Herausziehen. */
-    transform: translateY(-50%) translateX(var(--seam));
+    transform: translateX(var(--seam));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
     /* Ripple-Container: Wellen an der rechten Außenseite des Tabs. */
     overflow: visible;
@@ -1250,7 +1300,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     /* Gleiche Größe wie der Drawer-Titel "Filter" und die Unterabschnitts-
        Titel (profan/sakral): clamp(1.3rem, 2vw, 1.7rem) → 1.7rem.
        font-weight 400 wie profan/sakral — kein Bold. */
-    font-size: 1.7rem;
+    font-size: 2.21rem;
     font-weight: 400;
     /* 1px wie profan/sakral (0.12em wäre bei 1.7rem 2px — zu weit) */
     letter-spacing: 1px;
@@ -1340,6 +1390,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      Content-Margin lesen dieselbe Variable. */
   :root {
     --drawer-w: 240px;
+   /* Rahmenabstand der Site (gemessen: Footer links/rechts und Subtitle->Hero
+      = 3vw bei 1440). Gilt fuer Drawer-Oberkante und -Unterkante. */
+    --frame-gap: 3vw;
    /* Fuge --seam: Drawer-Rechenkante == Anker-Linkskante (exakt dieselbe
       Position). 0 geschlossen, --drawer-w offen; während des Ziehens folgt
       sie dem Finger. Drawer (transform) und Anker (left) hängen an derselben
@@ -1352,9 +1405,12 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      skante → synchrones Ein-/Ausfahren, nie Lücke. */
   .filter-drawer {
     position: fixed;
-    top: 50%;
+    /* Oberkante auf Hoehe der Hero-Oberkante (JS: Subtitle-Unterkante +
+       Rahmenabstand), Unterkante mit demselben Rahmenabstand zum Viewport.
+       top + bottom + height:auto = der Drawer fuellt den freien Platz. */
+    top: var(--drawer-top, 12vh);
     left: 0;
-    bottom: auto;
+    bottom: var(--frame-gap);
     width: var(--drawer-w);
     max-width: 88vw;
     margin: 0;
@@ -1375,11 +1431,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: flex;
     flex-direction: column;
     /* Höhe bestimmt der Inhalt: Drawer wächst bei Zoom mit, schrumpft
-       nie unterhalb der Chips. Vertikal über translateY(-50%) zentriert
-       (top: 50% oben gesetzt), horizontale Fuge via translateX. */
+       nie unterhalb der Chips. Vertikal über top/bottom eingepasst
+       (Oberkante = --drawer-top, Unterkante = --frame-gap), horizontale
+       Fuge via translateX. */
     height: auto;
+    max-height: none;
     /* Geschlossen: translateX(-100%) → Rechteck-Kante bei 0 (--seam 0). */
-    transform: translateY(-50%) translateX(calc(var(--seam) - 100%));
+    transform: translateX(calc(var(--seam) - 100%));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
   }
 
@@ -1406,6 +1464,12 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     transform: translateX(calc(var(--seam) - 100%));
   }
 
+  /* Overlay: Anker uebernimmt wieder die volle Hoehe. */
+  body.filter-overlay .filter-anchor {
+    top: 0;
+    height: 100dvh;
+  }
+
   /* Overlay-Panel: Body füllt die Resthöhe unter dem Header und scrollt
      innen — alle Chips erreichbar, kein Clip am Viewport. */
   body.filter-overlay .filter-drawer-body {
@@ -1417,7 +1481,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 1.5rem;
+    padding: 1.6rem 1.95rem;
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -1425,7 +1489,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     font-family: var(--font-sans-serif);
     /* Exakt wie der Anker-Schriftzug "Filter": 1.7rem, weight 400,
        1px letter-spacing, lowercase small-caps. */
-    font-size: 1.7rem;
+    font-size: 2.21rem;
     font-weight: 400;
     letter-spacing: 1px;
     text-transform: lowercase;
@@ -1465,7 +1529,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
 
   .filter-drawer-body {
     overflow-y: visible;
-    padding: 1rem 1.5rem 1.5rem;
+    padding: 1.3rem 1.95rem 1.95rem;
     display: flex;
     /* kein Wachstum im Desktop-Modus (Höhe bestimmt der Inhalt);
        Overlay-Modus überschreibt flex-grow via body.filter-overlay */
@@ -1488,6 +1552,20 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   .filter-drawer-body .tag-group:last-child {
     margin-bottom: 0;
   }
+
+  /* Breiter Desktop: die vier Filtergruppen stehen 2x2. Innerhalb jeder
+     Gruppe bleibt alles identisch (Label + 2-Spalten-Chips). */
+  .filter-drawer--wide .filter-drawer-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.6rem;
+    row-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .filter-drawer--wide .filter-drawer-body .tag-group {
+    margin-bottom: 0;
+  }
   /* Vorschlag 4: Statuszeile über dem gefilterten Ergebnis — aktive Filter
      als Petrol-Chips (wie in den Filteroptionen), weißer Text, rotes X zum
      Entfernen. */
@@ -1500,7 +1578,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-border);
     font-family: var(--font-sans-serif);
-    font-size: 1rem;
+    font-size: 1.3rem;
     color: #888;
   }
 
@@ -1527,7 +1605,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     box-shadow: none !important;
     color: var(--color-bg) !important;
     font-family: var(--font-sans-serif);
-    font-size: 0.95rem;
+    font-size: 1.24rem;
     height: auto;
     line-height: 1.4;
     cursor: pointer;
@@ -1548,7 +1626,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      färbt sich das X rot — signalisiert "Klick entfernt den Filter". */
   .filter-statusbar-chip-x {
     color: #fff;
-    font-size: 1.1rem;
+    font-size: 1.43rem;
     line-height: 1;
     font-weight: 600;
   }
@@ -1587,16 +1665,16 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.9rem;
+    gap: 1.17rem;
   }
 
   .tag-group-label {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.6rem;
+    gap: 0.78rem;
     font-family: var(--font-sans-serif);
     font-weight: 400;
-    font-size: 1.3rem;
+    font-size: 1.69rem;
     text-transform: lowercase;
     font-variant: small-caps;
     letter-spacing: 1px;
@@ -1607,7 +1685,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   .tag-group-chips {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
+    gap: 0.78rem;
     width: 100%;
   }
 
@@ -1615,15 +1693,15 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    padding: 0.65rem 1.3rem;
+    gap: 0.52rem;
+    padding: 0.85rem 1.7rem;
     background: transparent !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 999px !important;
     box-shadow: none !important;
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif) !important;
-    font-size: 1.1rem !important;
+    font-size: 1.43rem !important;
     font-weight: 400;
     letter-spacing: 0.02em;
     line-height: 1.4 !important;
@@ -1656,7 +1734,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      in Klammern. */
   .tag-chip-count {
     flex-shrink: 0;
-    font-size: 0.85rem;
+    font-size: 1.11rem;
     opacity: 0.55;
     /* vertikal mittig zur Chip-Textzeile (line-height 1.4 des Chips) */
     line-height: 1;
