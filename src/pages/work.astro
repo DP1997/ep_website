@@ -428,6 +428,14 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       // Inhaltshoehe (ein- oder zweispaltige Gruppen).
       syncDrawerWidth();
       document.body.classList.toggle('filter-overlay', needsOverlay());
+      // Modus-Wechsel waehrend offen: Push <-> Scrim neu anwenden und die
+      // Fuge --seam nachziehen, sonst driftet die Drawer-Kante von der Anker-
+      // Kante (erste Chips-Spalte wird abgeschnitten bzw. es klafft eine
+      // Luecke).
+      if (filterDrawer && filterDrawer.open) {
+        applyOverlayUi();
+        document.documentElement.style.setProperty('--seam', getSeamOpen());
+      }
     }
     updateFilterOverlay();
     window.addEventListener('resize', updateFilterOverlay);
