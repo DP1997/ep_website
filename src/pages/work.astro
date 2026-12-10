@@ -382,13 +382,14 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     // Drawer-Inhalt nicht in die verfuegbare Hoehe passt (gemessen).
     var overlayMedia = window.matchMedia('(max-width: 850px)');
 
-    // Vertikale Box: Oberkante = Subtitle-Unterkante + Rahmenabstand,
-    // Unterkante = Viewport - Rahmenabstand. --drawer-h braucht der Anker.
+    // Vertikale Box: Oberkante buendig mit der Sektionsueberschrift
+    // "Kunst am Bau" (deren Trennlinie setzt sich in der "Filteroptionen"-
+    // Linie fort), Unterkante = Viewport - Rahmenabstand.
     function syncDrawerBox() {
       var gap = Math.round(window.innerWidth * 0.03);
-      var sub = document.querySelector('.site-head-subtitle') || document.querySelector('.site-head');
-      var top = sub
-        ? Math.round(sub.getBoundingClientRect().bottom) + gap
+      var title = document.querySelector('.bio-section-title');
+      var top = title
+        ? Math.round(title.getBoundingClientRect().top)
         : Math.round(window.innerHeight * 0.12);
       top = Math.max(0, Math.min(top, window.innerHeight - gap));
       var h = Math.max(0, window.innerHeight - top - gap);
@@ -397,29 +398,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     }
 
     function needsOverlay() {
-      if (overlayMedia.matches) return true;
-      var drawer = document.getElementById('filter-drawer');
-      if (!drawer || !drawer.open) return false;
-      var body = drawer.querySelector('.filter-drawer-body');
-      var header = drawer.querySelector('.filter-drawer-header');
-      if (!body) return false;
-      var avail = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--drawer-h'), 10) || 0;
-      // Natuerliche Inhaltshoehe messen, nicht die gestreckte Body-Hoehe:
-      // im Overlay-Modus traegt der Body flex-grow:1 und fuellt die volle
-      // Hoehe (scrollHeight == gestreckte Hoehe) — das wuerde die Fit-Pruefung
-      // dauerhaft auf "passt nicht" festnageln. Deshalb den Overlay-Grow
-      // kurz aushebeln: der Body (und sein per align-items:stretch mitgezogener
-      // Gruppen-Kind) faellt auf die natuerliche Inhaltshoehe zurueck, dann
-      // misst man. Body-Padding kommt oben/unten dazu.
-      var groups = body.querySelector('.filter-drawer-groups');
-      var prevGrow = body.style.flexGrow;
-      body.style.flexGrow = '0';
-      var contentH = groups ? groups.scrollHeight : body.scrollHeight;
-      body.style.flexGrow = prevGrow;
-      var bodyStyle = getComputedStyle(body);
-      var bodyPad = (parseFloat(bodyStyle.paddingTop) || 0) + (parseFloat(bodyStyle.paddingBottom) || 0);
-      var need = contentH + bodyPad + (header ? header.offsetHeight : 0) + 2;
-      return avail > 0 && need > avail;
+      // Overlay (Vollhoehen-Panel + Scrim) nur auf Mobile-Breite. Auf dem
+      // Desktop bleibt der Drawer im Layout-Push: die Box fuellt den Viewport,
+      // der Body scrollt innen, wenn der Inhalt (voll ausgeschriebene Chips,
+      // eine Spalte) hoeher ist als die verfuegbare Hoehe.
+      return overlayMedia.matches;
     }
 
     function updateFilterOverlay() {
@@ -768,9 +751,19 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       // Breite aus der NATUERLICHEN Chip-Breite messen, nicht aus der
       // gerenderten Box: die Box haengt an --drawer-w (Zirkelschluss).
       // Ein unsichtbarer Probe-Chip mit derselben Klasse liefert die echte
-      // Textbreite (nowrap, width:auto).
+      // Textbreite (nowrap, width:auto). Er muss das data-astro-cid-Attribut
+      // der echten Chips tragen, sonst greift das gescopte CSS nicht und der
+      // Probe-Chip misst mit falscher Schrift/Padding.
       var probe = document.createElement('span');
       probe.className = 'tag-chip';
+      var firstChip = chipGrids[0].children[0];
+      if (firstChip) {
+        Array.prototype.forEach.call(firstChip.attributes, function(attr) {
+          if (attr.name.indexOf('data-astro-cid') === 0) {
+            probe.setAttribute(attr.name, attr.value);
+          }
+        });
+      }
       probe.style.cssText = 'position:fixed;left:-9999px;top:0;width:auto;min-width:0;visibility:hidden;pointer-events:none;white-space:nowrap;';
       document.body.appendChild(probe);
       var widest = 0;
@@ -787,15 +780,18 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       if (widest <= 0) return;
       var style = getComputedStyle(chipGrids[0]);
       var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0.6 * 16;
-      // 30 % Schrift => 30 % mehr Breite. Ab 1000 px stehen die vier Gruppen
-      // zweispaltig (2x2); innerhalb jeder Gruppe bleibt das Raster gleich.
-      var wide = window.innerWidth >= 1000;
-      var cols = wide ? 2 : 1;
-      var needed = widest * 2 * cols + gap * (2 * cols - 1) + 2 * 31;
-      var width = Math.max(180, Math.min(wide ? 760 : 416, needed));
-      if (filterDrawer) {
-        filterDrawer.classList.toggle('filter-drawer--wide', wide);
+      // Eine Spalte aus Gruppen (Kategorie -> Kontext -> Gebaeudetyp -> Material
+      // untereinander), je Gruppe 2 Chips nebeneinander. Breite = 2x breitester
+      // voll ausgeschriebener Chip + Luecke + Body-Padding.
+      var body = document.getElementById('filter-drawer')
+        ? document.getElementById('filter-drawer').querySelector('.filter-drawer-body')
+        : null;
+      var bodyPad = 0;
+      if (body) {
+        var bs = getComputedStyle(body);
+        bodyPad = (parseFloat(bs.paddingLeft) || 0) + (parseFloat(bs.paddingRight) || 0);
       }
+      var width = Math.max(180, widest * 2 + gap + bodyPad);
       var w = window.matchMedia('(max-width: 850px)').matches
         ? Math.min(width, window.innerWidth * 0.88)
         : width;
@@ -1243,16 +1239,15 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      rechte Kante flach in den Drawer überlaufen. */
   .filter-anchor {
     position: fixed;
-    top: var(--drawer-top, 12vh);
+    top: 50%;
     left: 0;
-    height: var(--drawer-h, auto);
     z-index: 2001;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.17rem;
-    padding: 6rem 0.9rem;
+    gap: 0.9rem;
+    padding: 4.6rem 0.7rem;
     /* Papier-Textur: exakt derselbe Gradient wie der Drawer (Radial-Schimmer
        + Linear), background-attachment: fixed → an der Fuge zeigen Anker und
        Drawer dieselbe Farbhöhe. Der Anker ist Teil des Papiers, kein separates
@@ -1285,7 +1280,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     /* Anker folgt der Fuge per transform (translateX) — dieselbe
        Animations-Property wie der Drawer (transform), beide GPU-beschleunigt
        und frame-synchron → keine Lücke beim Herausziehen. */
-    transform: translateX(var(--seam));
+    transform: translateY(-50%) translateX(var(--seam));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
     /* Ripple-Container: Wellen an der rechten Außenseite des Tabs. */
     overflow: visible;
@@ -1472,47 +1467,36 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     transform: translateX(calc(var(--seam) - 100%));
   }
 
-  /* Overlay: Anker uebernimmt wieder die volle Hoehe. */
-  body.filter-overlay .filter-anchor {
-    top: 0;
-    height: 100dvh;
-  }
-
-  /* Overlay-Panel: Body füllt die Resthöhe unter dem Header und scrollt
-     innen — alle Chips erreichbar, kein Clip am Viewport. */
-  body.filter-overlay .filter-drawer-body {
-    overflow-y: auto;
-    flex-grow: 1;
-  }
-
   .filter-drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.6rem 1.95rem;
-    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    /* Kein Padding: der Titel traegt sein eigenes padding und die Border
+       laeuft ueber die volle Drawer-Breite bis zur Fuge -- damit schliesst
+       die Trennlinie buendig an der Drawer-Rechenkante ab. */
+    padding: 0;
   }
 
   .filter-drawer-title {
+    display: block;
     font-family: var(--font-sans-serif);
-    /* Exakt wie der Anker-Schriftzug "Filter": 1.7rem, weight 400,
-       1px letter-spacing, lowercase small-caps. */
-    font-size: 2.21rem;
+    /* Exakt wie die Sektionsueberschrift "Kunst am Bau" (.bio-section-title):
+       clamp-Groesse, weight 400, 1px letter-spacing, lowercase small-caps,
+       line-height 24px + padding-bottom 0.5rem + Border -> die Trennlinie
+       liegt auf derselben Hoehe wie die Sektionslinie. */
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-weight: 400;
     letter-spacing: 1px;
     text-transform: lowercase;
     font-variant: small-caps;
     color: var(--color-primary);
-    line-height: 1.2;
-    /* Langes Filter-Tag-Set darf im engen Drawer nie horizontal abgeschnitten
-       werden — erst das Panel-Layout gibt vollen Platz. */
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 24px;
+    padding: 0 3rem 0.5rem 1.95rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .filter-drawer-close {
+    position: absolute;
+    top: 0;
+    right: 1.95rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1536,12 +1520,12 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   }
 
   .filter-drawer-body {
-    overflow-y: visible;
+    overflow-y: auto;
     padding: 1.3rem 1.95rem 1.95rem;
-    display: flex;
-    /* kein Wachstum im Desktop-Modus (Höhe bestimmt der Inhalt);
-       Overlay-Modus überschreibt flex-grow via body.filter-overlay */
-    flex: 0 1 auto;
+    /* Fuellt die Resthoehe unter dem Header; scrollt innen, wenn der Inhalt
+       (voll ausgeschriebene Chips, eine Spalte) hoeher ist als der Viewport. */
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   .filter-drawer-groups {
@@ -1561,19 +1545,6 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     margin-bottom: 0;
   }
 
-  /* Breiter Desktop: die vier Filtergruppen stehen 2x2. Innerhalb jeder
-     Gruppe bleibt alles identisch (Label + 2-Spalten-Chips). */
-  .filter-drawer--wide .filter-drawer-groups {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.6rem;
-    row-gap: 1.25rem;
-    align-items: start;
-  }
-
-  .filter-drawer--wide .filter-drawer-body .tag-group {
-    margin-bottom: 0;
-  }
   /* Vorschlag 4: Statuszeile über dem gefilterten Ergebnis — aktive Filter
      als Petrol-Chips (wie in den Filteroptionen), weißer Text, rotes X zum
      Entfernen. */
@@ -1673,16 +1644,16 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.17rem;
+    gap: 0.9rem;
   }
 
   .tag-group-label {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.78rem;
+    gap: 0.6rem;
     font-family: var(--font-sans-serif);
     font-weight: 400;
-    font-size: 1.69rem;
+    font-size: 1.9rem;
     text-transform: lowercase;
     font-variant: small-caps;
     letter-spacing: 1px;
@@ -1693,7 +1664,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   .tag-group-chips {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.78rem;
+    gap: 0.6rem;
     width: 100%;
   }
 
@@ -1701,34 +1672,30 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.52rem;
-    padding: 0.85rem 1.7rem;
+    gap: 0.4rem;
+    padding: 0.65rem 1.3rem;
     background: transparent !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 999px !important;
     box-shadow: none !important;
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif) !important;
-    font-size: 1.43rem !important;
+    /* Groesse wie die Unterabschnitts-Titel "profan/sakral"
+       (.bio-section-subtitle) -> gut lesbar bei 100 % Zoom. */
+    font-size: clamp(1.3rem, 2vw, 1.7rem) !important;
     font-weight: 400;
     letter-spacing: 0.02em;
     line-height: 1.4 !important;
     height: auto !important;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    /* Lange Labels bleiben einzeilig, Ellipsis kürzt (voller Text per
-       title/aria-label). */
-    min-width: 0;
+    /* Voller Text, kein Abschneiden/Abkuerzen: das Keyword muss komplett
+       lesbar sein. */
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
-  /* Text + Count horizontal zentriert; Ellipsis greift nur am Text. */
   .tag-chip-text {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .tag-chip:hover {
