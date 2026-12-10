@@ -1,5 +1,5 @@
 ---
-title: 'Glied'
+title: 'Brückenglied'
 location: 'Versöhnungskirche, Frankenthal'
 description: 'Bausteine und Brückenglieder, 25 Fenster aus Strukturglas, Echtantikglas und Floatglas, bemalt und graviert, je 70 x 100cm'
 short: 'Fenstergestaltung'

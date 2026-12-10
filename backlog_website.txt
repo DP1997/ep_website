@@ -18,20 +18,20 @@ DEV-11 | Status: offen
 DEV-1  | Status: offen
 DEV-5  | Status: offen
 
-WARTET (auf Künstlerin-Input):
+WARTET (auf Künstlerin-Text):
 A1.6   | Status: wartet
 A1.7   | Status: wartet
-A2.9   | Status: wartet
 B2.8   | Status: wartet
 B2.12  | Status: wartet
 B3.2   | Status: wartet
 A1.8   | Status: wartet
-B2.3/B2.4 | Status: wartet
+B2.3   | Status: wartet
+B2.4   | Status: wartet
 B2.10  | Status: wartet
 
-Überlappungen: A2.9 = A1.7 (Impuls/Uniklinik Mainz); B3.2a = A2.12 (Paramente);
-B2.12a = B2.12 (Durchbruch, technischer Teil — erledigt, offen bleibt nur der
-Text).
+Überlappungen: B3.2a = A2.12 (Paramente); B2.12a = B2.12 (Durchbruch,
+technischer Teil — erledigt, offen bleibt nur der Text). A2.9 ist in A1.7
+aufgegangen (Impuls/Uniklinik Mainz).
 
 Quellen:
 - TEIL A/B: Handschriftliche Notizen (Künstlerin), hochgeladen 24./25.08.2026
@@ -119,8 +119,12 @@ OFFEN — OHNE INPUT (technisch erledigbar)
   (ANMERKUNG: lot/2–4.jpg vorhanden; Paramenten-Abschnitt fehlt. Text-Teil
   separat unter WARTET. Koordiniert mit A2.12.)
 
-- A2.11) Ernte + Dornenkrone: Zusammenführen (gemeinsame Arbeit, zeitlich
-  versetzt) — aktuell zwei getrennte Werk-Dateien.
+- A2.11) Ernte + Dornenkrone: zu einer Werkseite zusammenlegen (gleicher Ort:
+  Martin-Niemöller-Haus, Rüsselsheim; Ernte 1994/95, Dornenkrone 2000).
+  Vorschlag: eine Seite mit zwei Abschnitten, chronologisch Ernte zuerst,
+  darunter Dornenkrone — je eigener Titel/Meta und eigenes Bildraster;
+  Basis- und dim-Variante analog. Alternative (Bilder in einen Ordner mit
+  fortlaufenden Indizes) spart Code, verliert aber die zwei Werktexte.
 
 - A2.12) Paramente: Extra Feld ergänzen (thematisch zu B3.2a).
 
@@ -149,36 +153,31 @@ OFFEN — OHNE INPUT (technisch erledigbar)
 OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
 =================================================
 
-- A1.6) Glut: Eigener Text gewünscht.
+- A1.6) Glut: Neuformulierung des Textes nötig.
 
-- A1.7) Impuls: Eigener Text gewünscht. (client weiterhin t.b.d.; nur 2 Bilder.)
+- A1.7) Impuls: Neuformulierung des Textes nötig. (client weiterhin t.b.d.;
+  nur 2 Bilder.)
 
-- A2.9) Uniklinik Mainz: Eigenen Text verfassen + weitere Bilder ergänzen.
-  (ANMERKUNG: Werk ist "Impuls" [Neurochirurgisches Universitätsklinikum
-  Mainz] — identisch mit A1.7.)
+- B2.8) Quell: Neuformulierung des Textes nötig. (client weiterhin t.b.d.)
 
-- B2.8) Quell: Neuer Text erforderlich. (client weiterhin t.b.d.)
+- B2.12) Durchbruch: Neuformulierung des Textes nötig. (Fensterabfolge B2.12a
+  erledigt.)
 
-- B2.12) Durchbruch: Anderer Text. (Fensterabfolge B2.12a erledigt.)
+- B3.2) Lot: Neuformulierung des Textes nötig. (Technischer Teil
+  Paramenten-Abschnitt separat unter B3.2a.)
 
-- B3.2) Lot: Anderer Text. (Technischer Teil Paramenten-Abschnitt separat
-  unter B3.2a.)
+- A1.8) Atem: Neuformulierung von Titel und Beschreibung nötig. (client t.b.d.)
 
-- A1.8) Atem: Titel + Beschreibung abändern. (client t.b.d.)
+- B2.3) Weihe: Neuformulierung des Textes nötig.
 
-- B2.3/B2.4) Weihe + Zeichen: Anderer Text nötig (je Werk).
-  (ANMERKUNG: Zeichen hat bereits einen längeren Text — prüfen, ob es schon
-  der gewünschte Künstlerin-Text ist.)
+- B2.4) Zeichen: Neuformulierung des Textes nötig.
 
-- B2.10) Brückenglied: Text modifizieren (nur anpassen, nicht neu).
-  (ANMERKUNG: Auftraggeber "Evangelische Versöhnungskirchengemeinde
-  Frankenthal" bereits ergänzt; nur Text-Status prüfen.)
+- B2.10) Brückenglied: Neuformulierung des Textes nötig.
 
 =================================================
 HINWEISE
 =================================================
 
-- A2.9 = A1.7 (beide "Impuls"/Uniklinik Mainz) — zusammen erledigen.
 - B3.2a = A2.12 (Paramente) — zusammen erledigen.
 - B2.12a = B2.12 (Durchbruch) — technischer Teil erledigt; offen nur noch Text.
 - B3.2a = B3.2 (Lot) — technischer Teil unabhängig vom Text machbar.
