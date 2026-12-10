@@ -7,6 +7,7 @@ date: "2000"
 client: 'Evang. Kirche Hessen-Nassau'
 image_layout: "1-3"
 image_dir: 'dornenkrone'
+hidden: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

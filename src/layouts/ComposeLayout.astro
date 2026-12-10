@@ -1,0 +1,105 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import WorkBody from '../components/WorkBody.astro';
+import WorkNav from '../components/WorkNav.astro';
+import WorkLightbox from '../components/WorkLightbox.astro';
+import WorkMetaScript from '../components/WorkMetaScript.astro';
+import { getCollection, render } from 'astro:content';
+import { collectWorkImages } from '../lib/work-images';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    location?: string;
+    description?: string;
+    date: string;
+    client?: string;
+    image_layout: string;
+    image_dir: string;
+    exclude_images?: number[];
+    lightbox_max?: boolean;
+    dim?: boolean;
+    variant_of?: string;
+    canonical?: 'K1' | 'K2' | 'K3' | 'S';
+    compose?: string[];
+  };
+  category: string;
+  slug: string;
+}
+
+const { frontmatter, category, slug } = Astro.props;
+const composeSlugs = frontmatter.compose ?? [];
+
+// Quell-Einträge finden (id endet auf /<slug>) und je Abschnitt rendern.
+const allWorks = await getCollection('works');
+
+type Section = {
+  entry: (typeof allWorks)[number];
+  Content: any;
+  heroImg: ImageMetadata | null;
+  gallery: { img: ImageMetadata; index: number }[];
+  offset: number;
+};
+
+const sections = await Promise.all(composeSlugs.map(async (cs) => {
+  const entry = allWorks.find((w) => w.id.endsWith(`/${cs}`));
+  if (!entry) return null;
+  const { Content } = await render(entry);
+  const { heroImg, gallery } = collectWorkImages(entry.data.image_dir, entry.data.exclude_images);
+  return { entry, Content, heroImg, gallery, offset: 0 } as Section;
+}));
+
+const validSections = sections.filter((s): s is Section => s !== null);
+
+// lightboxOffset je Abschnitt: kumulative Bildanzahl der vorherigen Abschnitte.
+let acc = 0;
+const orderedSections = validSections.map((s) => {
+  const offset = acc;
+  acc += (s.heroImg ? 1 : 0) + s.gallery.length;
+  return { ...s, offset };
+});
+
+// Lightbox: Union aller Abschnitte (Hero + Galerie je Abschnitt, in Reihenfolge).
+const lightboxData = validSections.flatMap((s) => [
+  ...(s.heroImg ? [{ src: s.heroImg.src, alt: s.entry.data.title }] : []),
+  ...s.gallery.map((g) => ({
+    src: g.img.src,
+    alt: `${s.entry.data.title} — Bild ${g.index}`
+  }))
+]);
+---
+
+<BaseLayout>
+  {orderedSections.map((s, i) => {
+    const Content = s.Content;
+    const srcSlug = s.entry.id.split('/').pop();
+    const srcCategory = s.entry.id.split('/')[0];
+    return (
+      <section class="wc-compose__section">
+        <WorkBody
+          frontmatter={s.entry.data}
+          heroImg={s.heroImg}
+          gallery={s.gallery}
+          category={srcCategory}
+          slug={srcSlug}
+          heading={i === 0 ? 'h1' : 'h2'}
+          lightboxOffset={s.offset}
+        >
+          <Content />
+        </WorkBody>
+      </section>
+    );
+  })}
+  {category && slug && <WorkNav category={category} slug={slug} />}
+  <WorkLightbox lightboxData={lightboxData} lightboxMax={frontmatter.lightbox_max !== false} />
+  <WorkMetaScript />
+</BaseLayout>
+
+<style>
+  .wc-compose__section + .wc-compose__section {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+  }
+</style>

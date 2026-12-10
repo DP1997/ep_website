@@ -1,35 +1,37 @@
 ---
 import WorkLayout from '../../layouts/WorkLayout.astro';
+import ComposeLayout from '../../layouts/ComposeLayout.astro';
 import FWLayout from '../../layouts/FWLayout.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
-  return works.map((work) => {
-    const category = work.id.split('/')[0];
-    const slug = work.id.split('/').pop();
-    return {
-      params: { category, slug },
-      props: { work },
-    };
-  });
+  return works
+    .filter((work) => !work.data.hidden)
+    .map((work) => {
+      const category = work.id.split('/')[0];
+      const slug = work.id.split('/').pop();
+      return {
+        params: { category, slug },
+        props: { work },
+      };
+    });
 }
 
 const { work } = Astro.props;
 const { Content } = await render(work);
+const category = work.id.split('/')[0];
+const slug = work.id.split('/').pop();
 ---
 
 {work.id.startsWith('fw/') ? (
   <FWLayout frontmatter={work.data}>
     <Content />
   </FWLayout>
+) : work.data.compose?.length ? (
+  <ComposeLayout frontmatter={work.data} category={category} slug={slug} />
 ) : (
-  <WorkLayout
-    frontmatter={work.data}
-    category={work.id.split('/')[0]}
-    slug={work.id.split('/').pop()}
-  >
+  <WorkLayout frontmatter={work.data} category={category} slug={slug}>
     <Content />
   </WorkLayout>
 )}
-

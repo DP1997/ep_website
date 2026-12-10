@@ -1,0 +1,165 @@
+---
+interface Props {
+  lightboxData: { src: string; alt: string }[];
+  lightboxMax: boolean;
+}
+
+const { lightboxData, lightboxMax } = Astro.props;
+---
+
+<!-- Lightbox: Gesamtansicht des angeklickten Bildes (voll, unbeschnitten). -->
+<dialog class:list={[{ 'work-lightbox': true, 'work-lightbox--max': lightboxMax }]} id="work-lightbox" aria-label="Bild in voller Größe">
+  <div class="work-lightbox__stage">
+    <img id="work-lightbox-img" alt="" />
+  </div>
+  <button type="button" class="work-lightbox__close" id="work-lightbox-close" aria-label="Schließen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+  <button type="button" class="work-lightbox__nav work-lightbox__nav--prev" id="work-lightbox-prev" aria-label="Vorheriges Bild">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button type="button" class="work-lightbox__nav work-lightbox__nav--next" id="work-lightbox-next" aria-label="Nächstes Bild">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</dialog>
+
+<script define:vars={{ lightboxData }}>
+  const lightboxImages = lightboxData;
+  const lightbox = document.getElementById('work-lightbox');
+  const lightboxImg = document.getElementById('work-lightbox-img');
+  const lightboxClose = document.getElementById('work-lightbox-close');
+  const lightboxPrev = document.getElementById('work-lightbox-prev');
+  const lightboxNext = document.getElementById('work-lightbox-next');
+  let lightboxIndex = 0;
+
+  function showLightbox(index) {
+    if (!lightbox || !lightboxImages.length) return;
+    if (!lightbox.open) lightbox.showModal();
+    lightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
+    const item = lightboxImages[lightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+    lightboxPrev.hidden = lightboxImages.length < 2;
+    lightboxNext.hidden = lightboxImages.length < 2;
+  }
+
+  function closeLightbox() {
+    if (lightbox && lightbox.open) lightbox.close();
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element)) return;
+    const btn = e.target.closest('[data-lightbox]');
+    if (btn) showLightbox(parseInt(btn.dataset.lightbox, 10));
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => showLightbox(lightboxIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => showLightbox(lightboxIndex + 1));
+
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || !lightbox.open) return;
+    if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+    if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+  });
+</script>
+
+<style>
+  .work-lightbox {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .work-lightbox:not([open]) { display: none; }
+  .work-lightbox::backdrop { background: rgba(0, 0, 0, 0.88); }
+  .work-lightbox__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: calc(100vw - 171px);
+    max-height: 92vh;
+    line-height: 0;
+  }
+  .work-lightbox__stage img {
+    display: block;
+    max-width: calc(100vw - 171px);
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  }
+  .work-lightbox__close {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .work-lightbox__close:hover { background: rgba(255, 255, 255, 0.25); }
+  .work-lightbox__close svg { width: 20px; height: 20px; }
+  .work-lightbox__nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .work-lightbox__nav:hover { background: rgba(255, 255, 255, 0.25); }
+  .work-lightbox__nav--prev { left: 1.5rem; }
+  .work-lightbox__nav--next { right: 1.5rem; }
+  .work-lightbox__nav svg { width: 22px; height: 22px; }
+  .work-lightbox__nav[hidden] { display: none; }
+  .work-lightbox--max .work-lightbox__stage,
+  .work-lightbox--max .work-lightbox__stage img {
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+  @media (max-width: 740px) {
+    .work-lightbox__close { top: 1rem; right: 1rem; }
+    .work-lightbox__nav--prev { left: 0.75rem; }
+    .work-lightbox__nav--next { right: 0.75rem; }
+    .work-lightbox__stage,
+    .work-lightbox__stage img { max-width: calc(100vw - 143px); }
+  }
+</style>

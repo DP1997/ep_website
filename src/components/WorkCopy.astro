@@ -24,17 +24,19 @@ interface Props {
   between?: ImageMetadata | null;
   betweenIndex?: number;
   copyClass?: string;
+  heading?: 'h1' | 'h2';
 }
 
-const { frontmatter, dim, variant = 'stacked', style, aside = null, asideCol, asideIndex = -1, between = null, betweenIndex = -1, copyClass } = Astro.props;
+const { frontmatter, dim, variant = 'stacked', style, aside = null, asideCol, asideIndex = -1, between = null, betweenIndex = -1, copyClass, heading = 'h1' } = Astro.props;
 const badge = frontmatter.canonical ?? (dim ? 'K2' : 'K1');
+const HeadingTag = heading;
 ---
 
 <div class:list={['wc-copy', `wc-copy--${variant}`, copyClass]} style={style}>
   <div class="wc-meta">
-    <h1 class="wc-title">
+    <HeadingTag class="wc-title">
       {frontmatter.title}{' '}<span class:list={['wc-variant-badge', dim ? 'wc-variant-badge--b' : 'wc-variant-badge--a']}>{badge}</span>
-    </h1>
+    </HeadingTag>
     {frontmatter.description && <p class="wc-desc">{frontmatter.description}</p>}
     <div class="wc-labels">
       {frontmatter.location && (

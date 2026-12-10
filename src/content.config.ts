@@ -46,6 +46,8 @@ const works = defineCollection({
     dim: z.boolean().optional(),
     variant_of: z.string().optional(),
     canonical: z.enum(['K1', 'K2', 'K3', 'S']).optional(),
+    compose: z.array(z.string()).optional(),
+    hidden: z.boolean().optional(),
     optimization: z.object({
       status: z.literal('optimized'),
       viewport: z.array(z.number()).min(2),

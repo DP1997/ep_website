@@ -10,6 +10,7 @@ image_dir: 'ernte'
 canonical: K2
 dim_layout: stack
 stack_copy_stacked: true
+hidden: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

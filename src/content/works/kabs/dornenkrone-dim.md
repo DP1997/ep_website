@@ -17,6 +17,7 @@ dim_layout: browstack
 copy_align: bottom
 variant_of: 'dornenkrone'
 sortOrder: 1999.5
+hidden: true
 ---
 
 Das Triptychon trägt die Umrisse eines Gewandes. Grundstoff ist beigefarbenes Leinen, auf das verschiedene Applikationen unterschiedlicher Textilien sowie einige aufwendige Stickereien gearbeitet wurden. Hergestellt in der Paramentenwerkstatt des Elisabethenstiftes in Darmstadt. Insgesamt zwei Jahre hatte der Entstehungsprozess von der Auftragserteilung bis zur Einweihung gedauert. Allein die praktische Umsetzung des Entwurfes nahm an die 700 Arbeitsstunden in der Werkstatt in Anspruch.

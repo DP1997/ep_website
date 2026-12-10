@@ -28,11 +28,13 @@ interface Props {
     layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
   };
   heroImg: ImageMetadata | null;
-  gallery: { img: ImageMetadata; index: number }[];
+  gallery: { img: ImageMetadata; index: number; lb: number }[];
   dim: boolean;
+  heading?: 'h1' | 'h2';
+  heroLb?: number;
 }
 
-const { frontmatter, heroImg, gallery, dim } = Astro.props;
+const { frontmatter, heroImg, gallery, dim, heading = 'h1', heroLb = 0 } = Astro.props;
 
 // ---------------------------------------------------------------------------
 // Aufbau (Contract A1/A2, Â§8 Strip-Solver):
@@ -314,7 +316,7 @@ const impulsPortrait = impulsLayout ? gallery[0] : null;
 const impulsPortraitAR = impulsPortrait ? arOf(impulsPortrait.img) : 1;
 const impulsBand = [
   ...(impulsPortrait ? [impulsPortrait] : []),
-  ...(heroImg ? [{ img: heroImg, index: 0 }] : [])
+  ...(heroImg ? [{ img: heroImg, index: 0, lb: heroLb }] : [])
 ];
 const impulsDimTemplate = '32% minmax(0, 1fr)';
 const impulsDimHeroHcqw = 32 / impulsPortraitAR;
@@ -354,7 +356,7 @@ const stackCopyStyle = frontmatter.stack_copy_swapped
     : frontmatter.stack_copy_style;
 const dimBandRow =
   dimMode === 'band' && heroImg
-    ? [{ img: heroImg, index: 0 }, ...gallery].sort((a, b) =>
+    ? [{ img: heroImg, index: 0, lb: heroLb }, ...gallery].sort((a, b) =>
         frontmatter.band_narrow_first
           ? arOf(a.img) - arOf(b.img)
           : arOf(b.img) - arOf(a.img)
@@ -425,7 +427,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             style="grid-column: 1;"
             eager
@@ -433,7 +435,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             widths={[800, 1200, 1600, 2000]}
           />
         )}
-        <WorkCopy
+        <WorkCopy heading={heading}
           frontmatter={frontmatter}
           dim={dim}
           variant="stacked"
@@ -445,7 +447,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             figureClass={heroSidePortraitAspect[i] ? 'wc-fit-crop' : undefined}
             crop={Boolean(heroSidePortraitAspect[i])}
             style={`grid-column: ${i + 3}; ${heroSidePortraitAspect[i] ? `aspect-ratio: ${heroSidePortraitAspect[i].toFixed(4)};` : ''}`}
@@ -460,7 +462,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               sizes="(min-width: 741px) 27vw, 46vw"
               widths={[600, 900, 1200]}
             />
@@ -477,7 +479,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           style="grid-column: 1 / -1; grid-row: 1;"
           eager
@@ -489,14 +491,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={mosPortrait.img}
           alt={`${frontmatter.title} â€” Bild ${mosPortrait.index}`}
-          index={mosPortrait.index}
+          index={mosPortrait.lb}
           style="grid-column: 1; grid-row: 2 / span 2;"
           eager
           sizes="(min-width: 741px) 20vw, 46vw"
           widths={[400, 800, 1200]}
         />
       )}
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="stacked"
@@ -508,7 +510,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={g.img}
           alt={`${frontmatter.title} â€” Bild ${g.index}`}
-          index={g.index}
+          index={g.lb}
           style={`grid-column: 3; grid-row: ${i + 2};`}
           sizes="(min-width: 741px) 25vw, 46vw"
           widths={[600, 900, 1200]}
@@ -525,7 +527,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={threePortrait.img}
             alt={`${frontmatter.title} â€” Bild ${threePortrait.index}`}
-            index={threePortrait.index}
+            index={threePortrait.lb}
             style="grid-column: 1;"
             eager
             sizes="(min-width: 741px) 20vw, 46vw"
@@ -537,7 +539,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               sizes="(min-width: 741px) 25vw, 46vw"
               widths={[600, 900, 1200]}
             />
@@ -547,7 +549,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             style="grid-column: 3;"
             eager
@@ -556,7 +558,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           />
         )}
       </div>
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
@@ -575,7 +577,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             eager
             sizes="(min-width: 741px) 45vw, 92vw"
@@ -587,14 +589,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               sizes="(min-width: 741px) 22vw, 46vw"
               widths={[400, 800, 1200]}
             />
           ))}
         </div>
       </div>
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="stacked"
@@ -610,7 +612,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             eager
             sizes="(min-width: 741px) 67vw, 92vw"
@@ -621,13 +623,13 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             sizes="(min-width: 741px) 67vw, 92vw"
             widths={[800, 1200, 1600]}
           />
         ))}
       </div>
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="stacked"
@@ -644,7 +646,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             figureClass={g.index === 0 ? 'wc-hero' : undefined}
             eager={g.index === 0}
             sizes="(min-width: 741px) 33vw, 46vw"
@@ -652,7 +654,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           />
         ))}
       </div>
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
@@ -668,7 +670,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
             eager
@@ -680,14 +682,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             style={`width: min(97%, calc(100svh * ${duoDetailAR} * 0.97)); align-self: flex-end;`}
             sizes="(min-width: 741px) 90vw, 92vw"
             widths={[800, 1200, 1600, 2000]}
           />
         ))}
       </div>
-      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+      <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
     </>
@@ -737,15 +739,15 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <>
           <div class="wc-top" style={`grid-template-columns: ${cols};`}>
             {heroImg && (
-              <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass={`wc-hero${frontmatter.variant_of === 'säulen' ? ' wc-hero--saeulen' : ''}${cropK3 ? ' wc-k3-crop' : ''}`} crop={cropK3 || frontmatter.variant_of === 'säulen'} style={`grid-column: 1 / span ${heroSpan};`} eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+              <WorkFigure img={heroImg} alt={frontmatter.title} index={heroLb} figureClass={`wc-hero${frontmatter.variant_of === 'säulen' ? ' wc-hero--saeulen' : ''}${cropK3 ? ' wc-k3-crop' : ''}`} crop={cropK3 || frontmatter.variant_of === 'säulen'} style={`grid-column: 1 / span ${heroSpan};`} eager sizes="(min-width: 741px) 62vw, 94vw" widths={[800, 1200, 1600, 2000]} />
             )}
-            <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked" style={`grid-column: ${heroSpan + 1} / span ${copySpan}; height: 100%;`}>
+            <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked" style={`grid-column: ${heroSpan + 1} / span ${copySpan}; height: 100%;`}>
               <slot />
             </WorkCopy>
           </div>
           <div class="wc-strip wc-strip--aligned" style={`grid-template-columns: ${stripCols}; width: 100%;`}>
             {stripGallery.map((g) => (
-              <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
+              <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.lb} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
             ))}
           </div>
         </>
@@ -754,13 +756,13 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
   ) : dimMode === 'impulsB' ? (
     <>
       {heroImg && (
-        <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+        <WorkFigure img={heroImg} alt={frontmatter.title} index={heroLb} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
       )}
       <div class="wv-impulsB">
         {gallery[0] && (
-          <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].index} sizes="(min-width: 741px) 45vw, 46vw" widths={[600, 900, 1200]} />
+          <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].lb} sizes="(min-width: 741px) 45vw, 46vw" widths={[600, 900, 1200]} />
         )}
-        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+        <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked">
           <slot />
         </WorkCopy>
       </div>
@@ -772,13 +774,13 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         style={`grid-template-columns: ${rowTemplate(heroImg ? [{ img: heroImg, index: 0 }, ...gallery.slice(0, 3)] : gallery.slice(0, 3))};`}
       >
         {heroImg && (
-          <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" eager sizes="(min-width: 741px) 23vw, 46vw" widths={[600, 900, 1200, 1600]} />
+          <WorkFigure img={heroImg} alt={frontmatter.title} index={heroLb} figureClass="wc-hero" eager sizes="(min-width: 741px) 23vw, 46vw" widths={[600, 900, 1200, 1600]} />
         )}
         {gallery.slice(0, 3).map((g) => (
-          <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 23vw, 46vw" widths={[600, 900, 1200]} />
+          <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.lb} sizes="(min-width: 741px) 23vw, 46vw" widths={[600, 900, 1200]} />
         ))}
       </div>
-      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+      <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
     </>
@@ -788,7 +790,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
           eager
@@ -796,7 +798,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           widths={[800, 1200, 1600, 2000]}
         />
       )}
-      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+      <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
       {[gallery.slice(0, Math.ceil(gallery.length / 2)), gallery.slice(Math.ceil(gallery.length / 2))].map((row) =>
@@ -806,7 +808,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <WorkFigure
                 img={g.img}
                 alt={`${frontmatter.title} — Bild ${g.index}`}
-                index={g.index}
+                index={g.lb}
                 sizes="(min-width: 741px) 30vw, 46vw"
                 widths={[600, 900, 1200]}
               />
@@ -821,7 +823,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
           eager
@@ -829,7 +831,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           widths={[800, 1200, 1600, 2000]}
         />
       )}
-      <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+      <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked">
         <slot />
       </WorkCopy>
       {gallery.length > 0 && (
@@ -841,7 +843,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               sizes="(min-width: 741px) 24vw, 46vw"
               widths={[600, 900, 1200]}
             />
@@ -852,32 +854,32 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
   ) : dimMode === 'himmelB' ? (
     <>
       {heroImg && (
-        <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+        <WorkFigure img={heroImg} alt={frontmatter.title} index={heroLb} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
       )}
-      <WorkCopy frontmatter={frontmatter} dim={dim} variant="split" style="grid-template-columns: repeat(4, minmax(0, 1fr)); --meta-col: 1 / 2; --body-col: 2 / -1;">
+      <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="split" style="grid-template-columns: repeat(4, minmax(0, 1fr)); --meta-col: 1 / 2; --body-col: 2 / -1;">
         <slot />
       </WorkCopy>
       {gallery.length >= 3 && (
         <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(gallery.slice(1, 3))};`}>
           {gallery.slice(1, 3).map((g) => (
-            <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 45vw, 46vw" widths={[800, 1200, 1600]} />
+            <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.lb} sizes="(min-width: 741px) 45vw, 46vw" widths={[800, 1200, 1600]} />
           ))}
         </div>
       )}
       {gallery[0] && (
-        <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].index} style={`width: min(100%, calc(100svh * ${arOf(gallery[0].img)})); margin-inline: auto;`} sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+        <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].lb} style={`width: min(100%, calc(100svh * ${arOf(gallery[0].img)})); margin-inline: auto;`} sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
       )}
     </>
   ) : dimMode === 'lotA' ? (
     <>
       {heroImg && (
-        <WorkFigure img={heroImg} alt={frontmatter.title} index={0} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
+        <WorkFigure img={heroImg} alt={frontmatter.title} index={heroLb} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
       )}
       {(() => {
         const lotGallery = gallery.length >= 3 ? [gallery[1], gallery[2], gallery[0]] : gallery;
         return (
           <>
-            <WorkCopy
+            <WorkCopy heading={heading}
               frontmatter={frontmatter}
               dim={dim}
               variant="split"
@@ -887,7 +889,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             </WorkCopy>
             <div class="wv-strip" style={`grid-template-columns: ${rowTemplate(lotGallery)};`}>
               {lotGallery.map((g) => (
-                <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.index} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
+                <WorkFigure img={g.img} alt={`${frontmatter.title} — Bild ${g.index}`} index={g.lb} sizes="(min-width: 741px) 30vw, 46vw" widths={[600, 900, 1200]} />
               ))}
             </div>
           </>
@@ -900,7 +902,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
           eager
@@ -908,7 +910,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           widths={[800, 1200, 1600, 2000]}
         />
       )}
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
@@ -925,7 +927,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               sizes="(min-width: 741px) 30vw, 46vw"
               widths={[600, 900, 1200]}
             />
@@ -939,7 +941,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           style={`width: min(100%, calc(100svh * ${duoHeroAR}));`}
           eager
@@ -950,14 +952,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
       <div
         style="display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); align-items: start;"
       >
-        <WorkCopy frontmatter={frontmatter} dim={dim} variant="stacked">
+        <WorkCopy heading={heading} frontmatter={frontmatter} dim={dim} variant="stacked">
           <slot />
         </WorkCopy>
         {gallery[0] && (
           <WorkFigure
             img={gallery[0].img}
             alt={`${frontmatter.title} â€” Bild ${gallery[0].index}`}
-            index={gallery[0].index}
+            index={gallery[0].lb}
             style="width: 100%;"
             sizes="(min-width: 741px) 45vw, 92vw"
             widths={[800, 1200, 1600]}
@@ -975,7 +977,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             sizes="(min-width: 741px) 38vw, 46vw"
             widths={[600, 900, 1200]}
           />
@@ -986,7 +988,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             style="width: 100%;"
             eager
@@ -995,7 +997,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           />
         </div>
       )}
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
@@ -1010,7 +1012,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           style="width: 100%;"
           eager
@@ -1018,7 +1020,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           widths={[800, 1200, 1600, 2000]}
         />
       )}
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="wide"
@@ -1031,7 +1033,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             sizes="(min-width: 741px) 45vw, 92vw"
             widths={[800, 1200, 1600, 2000]}
           />
@@ -1048,7 +1050,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={heroImg}
             alt={frontmatter.title}
-            index={0}
+            index={heroLb}
             figureClass="wc-hero"
             style="grid-column: 1;"
             eager
@@ -1056,7 +1058,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             widths={[800, 1200, 1600, 2000]}
           />
         )}
-        <WorkCopy
+        <WorkCopy heading={heading}
           frontmatter={frontmatter}
           dim={dim}
           variant="stacked"
@@ -1071,7 +1073,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               sizes={perRow === 2 ? '(min-width: 741px) 41vw, 46vw' : '(min-width: 741px) 27vw, 46vw'}
               widths={perRow === 2 ? [600, 900, 1200] : [400, 800, 1200]}
             />
@@ -1083,7 +1085,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={asideImg.img}
             alt={`${frontmatter.title} â€” Bild ${asideImg.index}`}
-            index={asideImg.index}
+            index={asideImg.lb}
             sizes="(min-width: 741px) 82vw, 92vw"
             widths={[800, 1200, 1600]}
           />
@@ -1096,14 +1098,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           eager
           sizes="(min-width: 741px) 67vw, 92vw"
           widths={[800, 1200, 1600]}
         />
       )}
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
@@ -1116,7 +1118,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             sizes="(min-width: 741px) 33vw, 46vw"
             widths={[600, 900, 1200]}
           />
@@ -1133,7 +1135,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={heroImg}
               alt={frontmatter.title}
-              index={0}
+              index={heroLb}
               figureClass="wc-hero"
               crop={Boolean(frontmatter.hero_crop)}
               style={`grid-column: ${frontmatter.stack_swap_columns ? 2 : 1}; grid-row: 1 / span ${gallery.length}; ${frontmatter.hero_crop ? `aspect-ratio: ${frontmatter.hero_crop};` : ''}`}
@@ -1146,14 +1148,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               crop={Boolean(frontmatter.dim_crops?.[String(g.index)])}
               style={`grid-column: ${frontmatter.stack_swap_columns ? 1 : 2}; grid-row: ${i + 1}; ${frontmatter.dim_crops?.[String(g.index)] ? `aspect-ratio: ${frontmatter.dim_crops[String(g.index)]};` : ''}`}
               sizes="(min-width: 741px) 25vw, 46vw"
             />
           ))}
       </div>
-        <WorkCopy
+        <WorkCopy heading={heading}
           frontmatter={frontmatter}
           dim={dim}
           variant={stackCopyVariant}
@@ -1169,21 +1171,21 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           eager
           sizes="(min-width: 741px) 82vw, 92vw"
           widths={[800, 1200, 1600, 2000]}
         />
       )}
-        <WorkCopy
+        <WorkCopy heading={heading}
           frontmatter={frontmatter}
           dim={dim}
           variant="split"
           style={layoutStyle}
           aside={copyImg?.img ?? asideImg?.img ?? null}
           asideCol={copyImg ? '2 / 3' : undefined}
-          asideIndex={copyImg?.index}
+          asideIndex={copyImg?.lb}
         >
           <slot />
         </WorkCopy>
@@ -1192,7 +1194,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           <WorkFigure
             img={g.img}
             alt={`${frontmatter.title} â€” Bild ${g.index}`}
-            index={g.index}
+            index={g.lb}
             sizes="(min-width: 741px) 82vw, 92vw"
             widths={[800, 1200, 1600, 2000]}
           />
@@ -1207,7 +1209,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={impulsPortrait.img}
               alt={`${frontmatter.title} â€” Bild ${impulsPortrait.index}`}
-              index={impulsPortrait.index}
+              index={impulsPortrait.lb}
               figureClass="wc-hero"
               style="grid-column: 1; grid-row: 1;"
               eager
@@ -1215,7 +1217,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               widths={[800, 1200, 1600]}
             />
           )}
-          <WorkCopy
+          <WorkCopy heading={heading}
             frontmatter={frontmatter}
             dim={dim}
             variant="stacked"
@@ -1228,7 +1230,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={heroImg}
               alt={frontmatter.title}
-              index={0}
+              index={heroLb}
               style="grid-column: 1 / -1; grid-row: 2;"
               sizes="(min-width: 741px) 92vw, 92vw"
               widths={[1200, 1600, 2000]}
@@ -1245,7 +1247,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <WorkFigure
                 img={g.img}
                 alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} â€” Bild ${g.index}`}
-                index={g.index}
+                index={g.lb}
                 figureClass={g.index === 0 ? 'wc-hero' : undefined}
                 eager={g.index === 0}
                 sizes={g.index === 0 ? '(min-width: 741px) 68vw, 92vw' : '(min-width: 741px) 32vw, 46vw'}
@@ -1253,7 +1255,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               />
             ))}
           </div>
-          <WorkCopy
+          <WorkCopy heading={heading}
             frontmatter={frontmatter}
             dim={dim}
             variant="split"
@@ -1273,7 +1275,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <WorkFigure
                 img={heroImg}
                 alt={frontmatter.title}
-                index={0}
+                index={heroLb}
                 figureClass="wc-hero"
                 style="grid-column: 1; grid-row: 1;"
                 eager
@@ -1288,7 +1290,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <WorkFigure
                 img={heroImg}
                 alt={frontmatter.title}
-                index={0}
+                index={heroLb}
                 figureClass="wc-hero"
                 eager
                 sizes="(min-width: 741px) 45vw, 92vw"
@@ -1303,7 +1305,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
                 <WorkFigure
                   img={g.img}
                   alt={`${frontmatter.title} â€” Bild ${g.index}`}
-                  index={g.index}
+                  index={g.lb}
                   sizes="(min-width: 741px) 20vw, 46vw"
                   widths={[400, 800, 1200]}
                 />
@@ -1311,7 +1313,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             </div>
           </div>
         )}
-        <WorkCopy
+        <WorkCopy heading={heading}
           frontmatter={frontmatter}
           dim={dim}
           variant="stacked"
@@ -1322,7 +1324,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               : `grid-column: 2; align-self: stretch; height: 100%; --villa-under-h: ${villaUnderHcqw.toFixed(4)}cqw;`
           }
           between={villaBetween?.img ?? null}
-          betweenIndex={villaBetween?.index}
+          betweenIndex={villaBetween?.lb}
         >
           <slot />
         </WorkCopy>
@@ -1337,7 +1339,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
                 <WorkFigure
                   img={g.img}
                   alt={`${frontmatter.title} â€” Bild ${g.index}`}
-                  index={g.index}
+                  index={g.lb}
                   sizes="(min-width: 741px) 25vw, 46vw"
                   widths={[400, 800, 1200]}
                 />
@@ -1352,7 +1354,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         <WorkFigure
           img={heroImg}
           alt={frontmatter.title}
-          index={0}
+          index={heroLb}
           figureClass="wc-hero"
           eager
           sizes="(min-width: 741px) 82vw, 92vw"
@@ -1360,14 +1362,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         />
       )}
 
-      <WorkCopy
+      <WorkCopy heading={heading}
         frontmatter={frontmatter}
         dim={dim}
         variant="split"
         style={layoutStyle}
         aside={copyImg?.img ?? asideImg?.img ?? null}
         asideCol={copyImg ? '2 / 3' : undefined}
-        asideIndex={copyImg?.index}
+        asideIndex={copyImg?.lb}
       >
         <slot />
       </WorkCopy>
@@ -1378,7 +1380,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             <WorkFigure
               img={g.img}
               alt={`${frontmatter.title} â€” Bild ${g.index}`}
-              index={g.index}
+              index={g.lb}
               style={stripCols[i] ? `grid-column: ${stripCols[i]};` : undefined}
               sizes={perRow === 2 ? '(min-width: 741px) 41vw, 46vw' : '(min-width: 741px) 27vw, 46vw'}
               widths={perRow === 2 ? [600, 900, 1200] : [400, 800, 1200]}
@@ -1392,7 +1394,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
               <WorkFigure
                 img={g.img}
                 alt={`${frontmatter.title} â€” Bild ${g.index}`}
-                index={g.index}
+                index={g.lb}
                 sizes={perRow === 2 ? '(min-width: 741px) 41vw, 46vw' : '(min-width: 741px) 27vw, 46vw'}
                 widths={perRow === 2 ? [600, 900, 1200] : [400, 800, 1200]}
               />

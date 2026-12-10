@@ -10,6 +10,7 @@ image_dir: 'ernte'
 copy_stacked: true
 canonical: K1
 layout_mode: 'brow'
+hidden: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

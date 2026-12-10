@@ -26,8 +26,9 @@ function previewImage(work: { data: { image_dir: string } }) {
 }
 
 // Blättern in derselben Reihenfolge wie die Kategorie-Übersicht (Rundlauf).
+// hidden-Einträge (z. B. Quellen einer kombinierten Seite) nicht anbieten.
 const works = sortWorksWithVariants(
-  await getCollection('works', ({ id }) => id.startsWith(category + '/'))
+  await getCollection('works', (entry) => entry.id.startsWith(category + '/') && !entry.data.hidden)
 );
 
 const currentIndex = works.findIndex((work) => work.id.split('/').pop() === slug);
