@@ -378,37 +378,17 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     if (document.body.getAttribute('data-filter-init') === '1') return;
     document.body.setAttribute('data-filter-init', '1');
 
-    // Overlay nur, wenn die Site ohnehin mobil ist (<= 850px) oder der
-    // Drawer-Inhalt nicht in die verfuegbare Hoehe passt (gemessen).
+    // Overlay (Vollhoehen-Panel + Scrim) nur auf Mobile-Breite. Der Drawer
+    // selbst ist inhaltshoch und vertikal zentriert (kein Viewport-Pinning).
     var overlayMedia = window.matchMedia('(max-width: 850px)');
 
-    // Vertikale Box: Oberkante buendig mit der Sektionsueberschrift
-    // "Kunst am Bau" (deren Trennlinie setzt sich in der "Filteroptionen"-
-    // Linie fort), Unterkante = Viewport - Rahmenabstand.
-    function syncDrawerBox() {
-      var gap = Math.round(window.innerWidth * 0.03);
-      var title = document.querySelector('.bio-section-title');
-      var top = title
-        ? Math.round(title.getBoundingClientRect().top)
-        : Math.round(window.innerHeight * 0.12);
-      top = Math.max(0, Math.min(top, window.innerHeight - gap));
-      var h = Math.max(0, window.innerHeight - top - gap);
-      document.documentElement.style.setProperty('--drawer-top', top + 'px');
-      document.documentElement.style.setProperty('--drawer-h', h + 'px');
-    }
-
     function needsOverlay() {
-      // Overlay (Vollhoehen-Panel + Scrim) nur auf Mobile-Breite. Auf dem
-      // Desktop bleibt der Drawer im Layout-Push: die Box fuellt den Viewport,
-      // der Body scrollt innen, wenn der Inhalt (voll ausgeschriebene Chips,
-      // eine Spalte) hoeher ist als die verfuegbare Hoehe.
       return overlayMedia.matches;
     }
 
     function updateFilterOverlay() {
-      syncDrawerBox();
-      // Breite/Spalten zuerst: die Fit-Pruefung misst die tatsaechliche
-      // Inhaltshoehe (ein- oder zweispaltige Gruppen).
+      // Breite aus dem voll ausgeschriebenen Chip-Inhalt messen, dann Modus
+      // (Push <-> Scrim) setzen.
       syncDrawerWidth();
       document.body.classList.toggle('filter-overlay', needsOverlay());
       // Modus-Wechsel waehrend offen: Push <-> Scrim neu anwenden und die
@@ -1388,14 +1368,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: none;
   }
 
-  /* Drawer-Breite: Default 240px, wird von JS aus den Chips gemessen und
-     überschrieben (clamp 180–320px). Anker-Link-Kante, Anker-Wanderziel und
+  /* Drawer-Breite: Default 240px, wird von JS aus den voll ausgeschriebenen
+     Chips gemessen und ueberschrieben. Anker-Link-Kante, Anker-Wanderziel und
      Content-Margin lesen dieselbe Variable. */
   :root {
     --drawer-w: 240px;
-   /* Rahmenabstand der Site (gemessen: Footer links/rechts und Subtitle->Hero
-      = 3vw bei 1440). Gilt fuer Drawer-Oberkante und -Unterkante. */
-    --frame-gap: 3vw;
    /* Fuge --seam: Drawer-Rechenkante == Anker-Linkskante (exakt dieselbe
       Position). 0 geschlossen, --drawer-w offen; während des Ziehens folgt
       sie dem Finger. Drawer (transform) und Anker (left) hängen an derselben
@@ -1408,12 +1385,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      skante → synchrones Ein-/Ausfahren, nie Lücke. */
   .filter-drawer {
     position: fixed;
-    /* Oberkante auf Hoehe der Hero-Oberkante (JS: Subtitle-Unterkante +
-       Rahmenabstand), Unterkante mit demselben Rahmenabstand zum Viewport.
-       top + bottom + height:auto = der Drawer fuellt den freien Platz. */
-    top: var(--drawer-top, 12vh);
+    /* Kein Viewport-Pinning: Der Drawer ist inhaltshoch und vertikal
+       zentriert. Er waechst mit dem Inhalt (und damit mit dem Zoom) nach
+       oben und unten frei — nie intern scrollbar, nie am Rahmen der Site
+       festgekettet. */
+    top: 50%;
     left: 0;
-    bottom: var(--frame-gap);
+    bottom: auto;
     width: var(--drawer-w);
     max-width: 88vw;
     margin: 0;
@@ -1433,14 +1411,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     z-index: 2000;
     display: flex;
     flex-direction: column;
-    /* Höhe bestimmt der Inhalt: Drawer wächst bei Zoom mit, schrumpft
-       nie unterhalb der Chips. Vertikal über top/bottom eingepasst
-       (Oberkante = --drawer-top, Unterkante = --frame-gap), horizontale
-       Fuge via translateX. */
+    /* Hoehe bestimmt der Inhalt: Drawer waechst bei Zoom mit, schrumpft
+       nie unterhalb der Chips. Vertikal zentriert (top 50% + translateY),
+       horizontale Fuge via translateX. */
     height: auto;
     max-height: none;
     /* Geschlossen: translateX(-100%) → Rechteck-Kante bei 0 (--seam 0). */
-    transform: translateX(calc(var(--seam) - 100%));
+    transform: translateY(-50%) translateX(calc(var(--seam) - 100%));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
   }
 
@@ -1465,6 +1442,14 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     border-radius: 0;
     box-shadow: 8px 0 32px rgba(0, 0, 0, 0.28);
     transform: translateX(calc(var(--seam) - 100%));
+  }
+
+  /* Overlay (Mobile): nur hier scrollt der Body intern, weil der Drawer die
+     volle Hoehe einnimmt und der Inhalt sonst nicht erreichbar waere. */
+  body.filter-overlay .filter-drawer-body {
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 0;
   }
 
   .filter-drawer-header {
@@ -1520,12 +1505,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   }
 
   .filter-drawer-body {
-    overflow-y: auto;
+    /* Kein internes Scrollen: der Drawer ist inhaltshoch und waechst mit dem
+       Inhalt. Nur im Overlay-Modus (Mobile) scrollt der Body intern. */
+    overflow-y: visible;
     padding: 1.3rem 1.95rem 1.95rem;
-    /* Fuellt die Resthoehe unter dem Header; scrollt innen, wenn der Inhalt
-       (voll ausgeschriebene Chips, eine Spalte) hoeher ist als der Viewport. */
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 0 1 auto;
   }
 
   .filter-drawer-groups {
