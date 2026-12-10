@@ -14,9 +14,6 @@ const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
         <li class={`nav-home ${is('')}`.trim()}>
             <a href={BASE_URL} aria-current={seg === '' ? 'page' : undefined}>HOME</a>
         </li>
-        <li class={`nav-home ${is('news')}`.trim()}>
-            <a href={`${BASE_URL}news`} aria-current={seg === 'news' ? 'page' : undefined}>AKTUELL</a>
-        </li>
         <li class={`nav-home ${is('work', 'projektstudien', 'katalog', 'glas', 'malerei')}`.trim()}>
             <a href={`${BASE_URL}work`} aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
         </li>
