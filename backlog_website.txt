@@ -8,7 +8,7 @@ Format: ID | Status: offen | in_progress | fertig | wartet
 
 OFFEN (ohne Input erledigbar):
 B3.2a  | Status: offen
-A2.11  | Status: offen
+A2.11  | Status: in_progress
 A2.12  | Status: offen
 B1.3   | Status: offen
 A3.8   | Status: offen
