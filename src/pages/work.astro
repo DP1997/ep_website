@@ -1230,9 +1230,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 60px;
+    width: 36px;
     min-height: 150px;
-    padding: 3rem 0.55rem;
+    padding: 3rem 0.4rem;
     /* Papier-Textur: exakt derselbe Gradient wie der Drawer (Radial-Schimmer
        + Linear), background-attachment: fixed → an der Fuge zeigen Anker und
        Drawer dieselbe Farbhöhe. Der Anker ist Teil des Papiers, kein separates
@@ -1241,18 +1241,19 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
       linear-gradient(180deg, #FBF9F4, #F5F2EB);
     background-attachment: fixed;
-    border: 1px solid #E0E0E0;
-    border-right: 1px solid #E0E0E0;
+    border: 1px solid #d9d4c6;
+    border-right: 1px solid #d9d4c6;
     /* Linke Kante liegt an der Drawer-Rechenkante an — keine eigene Border,
        sonst entsteht an der Fuge ein doppelter grauer Strich. */
     border-left: 0;
     /* 1px Überlappung: der Anker schiebt sich über die Drawer-Border, damit
        an der Fuge keine Linie sichtbar bleibt. */
     margin-left: -1px;
-    border-radius: 0 0.55rem 0.55rem 0;
-    /* Karteikarten-Schatten nach rechts/unten aufs Seitenpapier; negativer
-       Spread haelt den Schatten von der Fuge (links) fern. */
-    box-shadow: 3px 4px 12px -1px rgba(50, 40, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border-radius: 0 0.7rem 0.7rem 0;
+    /* Unten-rechts angeschnittene Ecke (wie im Preview). */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    /* Klare Kante statt weichem Schatten; nur ein feiner Lichtreflex oben. */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     /* Basis dunkel (wie profan/sakral); der Schriftzug selbst ist petrol. */
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif);
@@ -1261,7 +1262,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
        Animations-Property wie der Drawer (transform), beide GPU-beschleunigt
        und frame-synchron → keine Lücke beim Herausziehen. */
     transform: translateY(-50%) translateX(var(--seam));
-    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.3s ease;
+    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.3s ease;
     /* Ripple-Container: Wellen an der rechten Außenseite des Tabs. */
     overflow: visible;
     /* Doppeltipp-Zoom vermeiden; pan-y erlaubt vertikales Scrollen, blockt
@@ -1274,11 +1275,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   .filter-anchor::before {
     content: "";
     position: absolute;
-    top: 1.35rem;
+    top: 1.2rem;
     left: 50%;
     transform: translateX(-50%);
-    width: 13px;
-    height: 13px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: radial-gradient(circle at 38% 34%, #f0eada, #c8c0ad);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -1300,12 +1301,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   }
 
   .filter-anchor:hover {
-    box-shadow: 6px 6px 18px -1px rgba(50, 40, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border-color: #bfb9a7;
   }
 
   .filter-anchor:focus-visible {
+    /* clip-path schneidet einen aussen liegenden Ring ab -> nach innen legen. */
     outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
+    outline-offset: -3px;
   }
 
   .filter-anchor-label {
