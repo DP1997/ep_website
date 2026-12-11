@@ -1194,6 +1194,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
     });
   }
+  // Direkter Aufruf wie bei setupWorkPage: deckt den ersten Besuch ab, bei
+  // dem das Skript erst waehrend der View-Transition geladen wird (der
+  // astro:page-load-Listener kommt sonst zu spaet und das Hash-Ziel wird
+  // nicht aufgeklappt/angescrollt). hashchange deckt Hash-only-Wechsel ab.
+  applyHashTarget();
   window.addEventListener('hashchange', applyHashTarget);
   document.addEventListener('astro:page-load', applyHashTarget);
 
