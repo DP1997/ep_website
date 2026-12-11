@@ -397,3 +397,11 @@ footer.site-foot a {
         transform: translateY(-4vw);
     }
 }
+
+/* Anker-Ziele (Navigation-Hover-Panels): Ziel-Sektion landet unter dem
+   fixierten Header (77px) + 1.5rem Luft. */
+.category-section,
+.bio-section,
+.legal-section {
+    scroll-margin-top: 96px;
+}

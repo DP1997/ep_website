@@ -7,6 +7,32 @@ const path = Astro.url.pathname;
 const rel = (path.startsWith(BASE_URL) ? path.slice(BASE_URL.length) : path).replace(/^\//, '');
 const seg = rel.split('/')[0];
 const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
+
+// Hover-Panel-Inhalte je Hauptpunkt. Der Hash zeigt auf eine Sektions-ID der
+// jeweiligen Zielseite (work/bio/impressum).
+const menus: Record<string, { label: string; hash: string }[]> = {
+  work: [
+    { label: 'Kunst am Bau – profan', hash: 'profan' },
+    { label: 'Kunst am Bau – sakral', hash: 'sakral' },
+    { label: 'Freie Glasarbeiten', hash: 'glas' },
+    { label: 'Freie Malerei', hash: 'malerei' },
+    { label: 'Projektstudien', hash: 'projektstudien' }
+  ],
+  bio: [
+    { label: 'Vita', hash: 'vita' },
+    { label: 'Preise, Stipendien, Ankäufe', hash: 'preise' },
+    { label: 'Mitglied u.a.', hash: 'mitglied' },
+    { label: 'Kunst am Bau – Referenzen', hash: 'referenzen' },
+    { label: 'Ausstellungen u.a.', hash: 'ausstellungen' }
+  ],
+  impressum: [
+    { label: 'Angaben gem. § 5 DDG', hash: 'angaben' },
+    { label: 'Kontakt', hash: 'kontakt' },
+    { label: 'Haftung für Inhalte', hash: 'haftung-inhalte' },
+    { label: 'Haftung für Links', hash: 'haftung-links' },
+    { label: 'Urheberrecht', hash: 'urheberrecht' }
+  ]
+};
 ---
 
 <div id="main-menu" class="nav-links">
@@ -14,14 +40,229 @@ const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
         <li class={`nav-home ${is('')}`.trim()}>
             <a href={BASE_URL} aria-current={seg === '' ? 'page' : undefined}>HOME</a>
         </li>
-        <li class={`nav-home ${is('work', 'projektstudien', 'katalog', 'glas', 'malerei')}`.trim()}>
-            <a href={`${BASE_URL}work`} aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
+        <li class={`nav-home nav-has-menu ${is('work', 'projektstudien', 'katalog', 'glas', 'malerei')}`.trim()}>
+            <a href={`${BASE_URL}work`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-work"
+               aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
+            <ul class="nav-submenu" id="nav-menu-work">
+                {menus.work.map((m) => (
+                    <li><a href={`${BASE_URL}work#${m.hash}`}>{m.label}</a></li>
+                ))}
+            </ul>
         </li>
-                <li class={`nav-home ${is('bio')}`.trim()}>
-            <a href={`${BASE_URL}bio`} aria-current={seg === 'bio' ? 'page' : undefined}>BIOGRAPHIE</a>
+        <li class={`nav-home nav-has-menu ${is('bio')}`.trim()}>
+            <a href={`${BASE_URL}bio`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-bio"
+               aria-current={seg === 'bio' ? 'page' : undefined}>BIOGRAPHIE</a>
+            <ul class="nav-submenu" id="nav-menu-bio">
+                {menus.bio.map((m) => (
+                    <li><a href={`${BASE_URL}bio#${m.hash}`}>{m.label}</a></li>
+                ))}
+            </ul>
         </li>
-        <li class={`nav-home ${is('impressum')}`.trim()}>
-            <a href={`${BASE_URL}impressum`} aria-current={seg === 'impressum' ? 'page' : undefined}>KONTAKT</a>
+        <li class={`nav-home nav-has-menu ${is('impressum')}`.trim()}>
+            <a href={`${BASE_URL}impressum`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-impressum"
+               aria-current={seg === 'impressum' ? 'page' : undefined}>KONTAKT</a>
+            <ul class="nav-submenu" id="nav-menu-impressum">
+                {menus.impressum.map((m) => (
+                    <li><a href={`${BASE_URL}impressum#${m.hash}`}>{m.label}</a></li>
+                ))}
+            </ul>
         </li>
     </ul>
 </div>
+
+<script is:inline>
+(function () {
+    var items = document.querySelectorAll('.nav-has-menu');
+    if (!items.length) return;
+    // Hover-faehige Geraete (Desktop) oeffnen per CSS (:hover/:focus-within).
+    // Touch (hover: none) braucht den Tap-Toggle ueber data-open.
+    var canHover = window.matchMedia('(hover: hover)').matches;
+
+    function setOpen(item, open) {
+        if (open) item.setAttribute('data-open', '');
+        else item.removeAttribute('data-open');
+        var trig = item.querySelector('.nav-trigger');
+        if (trig) trig.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    Array.prototype.forEach.call(items, function (item) {
+        var trigger = item.querySelector('.nav-trigger');
+        var leaveTimer = null;
+
+        function open() {
+            if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+            setOpen(item, true);
+        }
+        function scheduleClose() {
+            // 120 ms Verzoegerung: deckt den Weg Maus -> Panel (innerhalb des
+            // <li>) ab, bevor das Panel schliesst.
+            if (leaveTimer) clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(function () {
+                leaveTimer = null;
+                setOpen(item, false);
+            }, 120);
+        }
+
+        // Hover + Tastatur-Fokus nur auf hover-faehigen Geraeten (Desktop):
+        // data-open spiegelt den Zustand fuer aria-expanded und Escape. Auf
+        // Touch wuerden pointerenter/focusin beim Tap vor dem click feuern
+        // und den "erster Tap oeffnet"-Toggle zerstoeren — deshalb nur hier.
+        if (canHover) {
+            item.addEventListener('pointerenter', open);
+            item.addEventListener('pointerleave', scheduleClose);
+            item.addEventListener('focusin', open);
+            item.addEventListener('focusout', function (e) {
+                if (!item.contains(e.relatedTarget)) scheduleClose();
+            });
+        }
+
+        // Escape schliesst und fokussiert den Trigger.
+        item.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && item.hasAttribute('data-open')) {
+                setOpen(item, false);
+                if (trigger) trigger.focus();
+            }
+        });
+
+        if (trigger) {
+            // ArrowDown/ArrowUp oeffnet und fokussiert den ersten Sub-Link
+            // (Tastatur-Navigation ohne Hover).
+            trigger.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setOpen(item, true);
+                    var links = item.querySelectorAll('.nav-submenu a');
+                    if (links.length) links[0].focus();
+                }
+            });
+
+            // Touch: erster Tap oeffnet das Panel (kein Seitenwechsel),
+            // zweiter Tap folgt dem Link.
+            trigger.addEventListener('click', function (e) {
+                if (canHover) return;
+                if (!item.hasAttribute('data-open')) {
+                    e.preventDefault();
+                    setOpen(item, true);
+                } else {
+                    setOpen(item, false);
+                }
+            });
+        }
+
+        // Klick auf einen Sub-Link schliesst das Panel (Navigation folgt).
+        item.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('.nav-submenu a')) {
+                setOpen(item, false);
+            }
+        });
+    });
+
+    // Klick ausserhalb schliesst offene Panels.
+    document.addEventListener('click', function (e) {
+        Array.prototype.forEach.call(items, function (item) {
+            if (item.hasAttribute('data-open') && !item.contains(e.target)) {
+                setOpen(item, false);
+            }
+        });
+    });
+})();
+</script>
+
+<style>
+    /* Hover-Panel: linksbuendig unter dem Trigger. position:relative am <li>
+       ist der Bezugspunkt. z-index 120 liegt ueber .site-head-center (Logo),
+       aber innerhalb des Stacking-Kontexts von .site-head-left. */
+    .nav-has-menu {
+        position: relative;
+    }
+
+    .nav-submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 120;
+        min-width: 240px;
+        margin: 0;
+        padding: 0.5rem 0;
+        list-style: none;
+        background: #FBF9F4;
+        border: 1px solid #E0E0E0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s;
+    }
+
+    .nav-submenu li {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Spezifischer als .site-head-left a, damit die grossen Header-Styles
+       (1.8rem, opacity 0.6) den Panel-Link nicht uebersteuern. */
+    .nav-has-menu .nav-submenu a {
+        display: block;
+        padding: 0.6rem 1rem;
+        white-space: nowrap;
+        font-family: var(--font-sans-serif);
+        font-size: 1.15rem;
+        letter-spacing: 0;
+        text-transform: none;
+        font-variant: normal;
+        font-weight: 400;
+        opacity: 0.8;
+        color: var(--color-base);
+    }
+
+    .nav-has-menu .nav-submenu a:hover,
+    .nav-has-menu .nav-submenu a:focus-visible {
+        opacity: 1;
+    }
+
+    /* Hover/focus oeffnet (nur auf hover-faehigen Geraeten). data-open deckt
+       den Touch-Tap ab und gilt auf allen Geraeten. */
+    @media (hover: hover) {
+        .nav-has-menu:hover .nav-submenu,
+        .nav-has-menu:focus-within .nav-submenu,
+        .nav-has-menu[data-open] .nav-submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition: opacity .14s ease, transform .14s ease;
+        }
+    }
+
+    .nav-has-menu[data-open] .nav-submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    /* Mobil: keine Panels — Sublisten eingerueckt im Burger-Menue sichtbar. */
+    @media (max-width: 740px) {
+        .nav-submenu {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+            border: 0;
+            padding: 0 0 0.4rem 1rem;
+            background: transparent;
+        }
+        .nav-has-menu .nav-submenu a {
+            padding: 0.35rem 1rem;
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav-submenu {
+            transition: none;
+        }
+    }
+</style>
