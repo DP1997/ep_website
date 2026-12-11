@@ -1411,11 +1411,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     z-index: 2000;
     display: flex;
     flex-direction: column;
-    /* Hoehe bestimmt der Inhalt: Drawer waechst bei Zoom mit, schrumpft
-       nie unterhalb der Chips. Vertikal zentriert (top 50% + translateY),
-       horizontale Fuge via translateX. */
+    /* Hoehe bestimmt der Inhalt, solange er in den Viewport passt -> Drawer
+       waechst bei Zoom mit. Uebersteigt der Inhalt den Viewport, clampt
+       max-height auf die Viewport-Hoehe: der Drawer snappt an Ober-/Unterkante
+       des vertikalen Viewports und fuellt ihn (statt oben+unten abgeschnitten).
+       Vertikal zentriert, horizontale Fuge via translateX. */
     height: auto;
-    max-height: none;
+    max-height: calc(100dvh - 1.6rem);
     /* Geschlossen: translateX(-100%) → Rechteck-Kante bei 0 (--seam 0). */
     transform: translateY(-50%) translateX(calc(var(--seam) - 100%));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -1438,6 +1440,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     bottom: 0;
     height: 100dvh; /* dvh statt vh: folgt dem sichtbaren Bereich inkl.
                         Browser-Chrome */
+    max-height: none; /* der Snap-max-height gilt nur im Desktop-Modus */
     max-width: 88vw;
     border-radius: 0;
     box-shadow: 8px 0 32px rgba(0, 0, 0, 0.28);
@@ -1454,10 +1457,10 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
 
   .filter-drawer-header {
     position: relative;
-    /* Kein Padding: der Titel traegt sein eigenes padding und die Border
-       laeuft ueber die volle Drawer-Breite bis zur Fuge -- damit schliesst
-       die Trennlinie buendig an der Drawer-Rechenkante ab. */
-    padding: 0;
+    /* Oberer Abstand ueber dem Titel, damit "Filteroptionen" nicht an der
+       Drawer-Oberkante klebt. Horizontal kein Padding, damit die Trennlinie
+       des Titels ueber die volle Drawer-Breite bis zur Fuge laeuft. */
+    padding: 1.6rem 0 0;
   }
 
   .filter-drawer-title {
@@ -1465,8 +1468,8 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     font-family: var(--font-sans-serif);
     /* Exakt wie die Sektionsueberschrift "Kunst am Bau" (.bio-section-title):
        clamp-Groesse, weight 400, 1px letter-spacing, lowercase small-caps,
-       line-height 24px + padding-bottom 0.5rem + Border -> die Trennlinie
-       liegt auf derselben Hoehe wie die Sektionslinie. */
+       line-height 24px + padding-bottom + Border -> die Trennlinie liegt auf
+       derselben Hoehe wie die Sektionslinie. */
     font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-weight: 400;
     letter-spacing: 1px;
@@ -1474,19 +1477,23 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     font-variant: small-caps;
     color: var(--color-primary);
     line-height: 24px;
-    padding: 0 3rem 0.5rem 1.95rem;
+    /* links eingerueckt wie die Chips, rechts Platz fuer den X-Button,
+       unten Abstand bis zur Trennlinie. */
+    padding: 0 2.8rem 0.6rem 1.95rem;
     border-bottom: 1px solid var(--color-border);
   }
 
   .filter-drawer-close {
     position: absolute;
-    top: 0;
+    /* Senkrecht auf Hoehe des Titels, aber klein genug, dass der runde Button
+       ueber der Trennlinie endet (kein Ueberlappen). */
+    top: 1.6rem;
     right: 1.95rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     background: transparent !important;
     border: 1px solid var(--color-border) !important;
@@ -1505,11 +1512,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   }
 
   .filter-drawer-body {
-    /* Kein internes Scrollen: der Drawer ist inhaltshoch und waechst mit dem
-       Inhalt. Nur im Overlay-Modus (Mobile) scrollt der Body intern. */
-    overflow-y: visible;
+    /* Solange der Inhalt passt, ist nichts zu scrollen. Clampt max-height den
+       Drawer auf die Viewport-Hoehe (hoher Zoom), nimmt der Body den Rest auf
+       und scrollt innen. */
+    overflow-y: auto;
     padding: 1.3rem 1.95rem 1.95rem;
-    flex: 0 1 auto;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   .filter-drawer-groups {
