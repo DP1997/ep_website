@@ -1250,8 +1250,8 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
        an der Fuge keine Linie sichtbar bleibt. */
     margin-left: -1px;
     border-radius: 0 0.7rem 0.7rem 0;
-    /* Unten-rechts angeschnittene Ecke (wie im Preview). */
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    /* Unten-rechts angeschnittene Ecke — spitzer/dominater als im ersten Wurf. */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
     /* Klare Kante statt weichem Schatten; nur ein feiner Lichtreflex oben. */
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     /* Basis dunkel (wie profan/sakral); der Schriftzug selbst ist petrol. */
@@ -1295,7 +1295,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     bottom: 0;
     height: 6px;
     background: linear-gradient(180deg, #58abab, #3f8a8a);
-    border-radius: 0 0 0.55rem 0.55rem;
+    /* Links eckig (buendig an der Fuge/Drawer-Aussenkante); rechts formt die
+       angeschnittene Ecke des Ankers den Abschluss. */
+    border-radius: 0;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     pointer-events: none;
   }
