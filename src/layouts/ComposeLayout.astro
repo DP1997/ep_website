@@ -93,20 +93,23 @@ const lightboxData = baseSections.flatMap((s) => [
       // Jahr immer als Gesamt-Range der Kombiseite (Ernte 1994/95 + Dornenkrone 2000).
       const sectionFrontmatter = { ...s.entry.data, date: frontmatter.date };
       return (
-        <section class="wc-compose__section">
-          <WorkBody
-            frontmatter={sectionFrontmatter}
-            heroImg={s.heroImg}
-            gallery={s.gallery}
-            category={s.srcCategory}
-            slug={s.srcSlug}
-            heading={i === 0 ? 'h1' : 'h2'}
-            lightboxOffset={s.offset}
-            fitAROverride={commonFitAR}
-          >
-            <Content />
-          </WorkBody>
-        </section>
+        <>
+          {i > 0 && <div class="wc-compose__sep" aria-hidden="true"></div>}
+          <section class="wc-compose__section">
+            <WorkBody
+              frontmatter={sectionFrontmatter}
+              heroImg={s.heroImg}
+              gallery={s.gallery}
+              category={s.srcCategory}
+              slug={s.srcSlug}
+              heading={i === 0 ? 'h1' : 'h2'}
+              lightboxOffset={s.offset}
+              fitAROverride={commonFitAR}
+            >
+              <Content />
+            </WorkBody>
+          </section>
+        </>
       );
     })}
   </div>
@@ -116,10 +119,13 @@ const lightboxData = baseSections.flatMap((s) => [
 </BaseLayout>
 
 <style>
-  .wc-compose__section + .wc-compose__section {
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--color-border);
-    padding-top: 1.5rem;
+  /* Trennlinie: Breite setzt JS auf die Pfeil-Innenkanten (Fallback: Blattbreite).
+     Abstand oben kommt vom Blatt-Padding-bottom (var(--margin)), unten von
+     margin-bottom (var(--margin)) → gleiche Abstände zum Inhalt beider Abschnitte. */
+  .wc-compose__sep {
+    height: 1px;
+    background: var(--color-border);
+    margin: 0 auto var(--margin);
   }
   /* K3-Kombi: alle Abschnitte auf die historische 82vw-Blattbreite (gleich breit). */
   .wc-compose--k3 :global(.wc) {
@@ -127,3 +133,39 @@ const lightboxData = baseSections.flatMap((s) => [
     max-width: calc(100vw - 2 * (44px + 6vw)) !important;
   }
 </style>
+
+<script>
+  // Trennlinie an den Innenkanten der Blätter-Pfeile ausrichten (bündig, nicht
+  // in den Pfeil hinein). Ohne Pfeile: Blattbreite. Gleiche Formel wie WorkNav.
+  function alignComposeSeps() {
+    const compose = document.querySelector('.wc-compose');
+    if (!compose) return;
+    const sheet = compose.querySelector('.wc');
+    if (!sheet) return;
+    const size = 44;
+    const half = size / 2;
+    const air = 8;
+    const W = window.innerWidth;
+    const rect = sheet.getBoundingClientRect();
+    const crect = compose.getBoundingClientRect();
+    const shown = W > 900 && rect.left >= size + air && W - rect.right >= size + air;
+    const left = shown ? (rect.left + size) / 2 : rect.left;
+    const right = shown ? (rect.right + W) / 2 - half : rect.right;
+    const ml = Math.max(0, Math.round(left - crect.left));
+    const mr = Math.max(0, Math.round(crect.right - right));
+    compose.querySelectorAll('.wc-compose__sep').forEach((sep) => {
+      sep.style.marginLeft = ml + 'px';
+      sep.style.marginRight = mr + 'px';
+    });
+  }
+  const scheduleSeps = () => requestAnimationFrame(alignComposeSeps);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleSeps, { once: true });
+  else scheduleSeps();
+  window.addEventListener('load', scheduleSeps);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleSeps);
+  let sepFrame = 0;
+  addEventListener('resize', () => {
+    cancelAnimationFrame(sepFrame);
+    sepFrame = requestAnimationFrame(alignComposeSeps);
+  }, { passive: true });
+</script>
