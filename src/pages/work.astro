@@ -1218,10 +1218,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
 </script>
 
 <style>
-  /* Anker: Linke Kante klebt an der Fuge --seam. rechte Kante ragt um die
-     Ankerbreite über die Drawer-Rechenkante hinaus. padding schlank
-     horizontal (1.2rem), hoch vertikal (3.2rem); radius 0 1.6rem lässt die
-     rechte Kante flach in den Drawer überlaufen. */
+  /* Anker als Karteikarten-Tab: Karte mit gestanztem Griffloch oben,
+     vertikalem "Filter"-Schriftzug und schmaler Petrol-Kante unten. Linke
+     Kante klebt an der Fuge --seam; der Tab ragt nach rechts heraus. */
   .filter-anchor {
     position: fixed;
     top: 50%;
@@ -1231,8 +1230,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.9rem;
-    padding: 4.6rem 0.7rem;
+    width: 60px;
+    min-height: 150px;
+    padding: 3rem 0.55rem;
     /* Papier-Textur: exakt derselbe Gradient wie der Drawer (Radial-Schimmer
        + Linear), background-attachment: fixed → an der Fuge zeigen Anker und
        Drawer dieselbe Farbhöhe. Der Anker ist Teil des Papiers, kein separates
@@ -1249,30 +1249,63 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     /* 1px Überlappung: der Anker schiebt sich über die Drawer-Border, damit
        an der Fuge keine Linie sichtbar bleibt. */
     margin-left: -1px;
-    border-radius: 0 2.4rem 2.4rem 0;
-    /* Kein eigener Schatten: der Drawer-Schatten fällt nach rechts und wird
-       im Anker-Bereich vom Anker überdeckt → ein Stück Papier mit Schatten
-       nur an der rechten Kante, kein "angeklebtes" separates Element. */
-    box-shadow: none;
-    /* Basis dunkel (wie profan/sakral); petrol nur bei aktivem Filter
-       (siehe .filter-anchor--active). */
+    border-radius: 0 0.55rem 0.55rem 0;
+    /* Karteikarten-Schatten nach rechts/unten aufs Seitenpapier; negativer
+       Spread haelt den Schatten von der Fuge (links) fern. */
+    box-shadow: 3px 4px 12px -1px rgba(50, 40, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    /* Basis dunkel (wie profan/sakral); der Schriftzug selbst ist petrol. */
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif);
     cursor: pointer;
-    /* Geschrieben statt verdreht: vertikal von unten nach oben. */
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
     /* Anker folgt der Fuge per transform (translateX) — dieselbe
        Animations-Property wie der Drawer (transform), beide GPU-beschleunigt
        und frame-synchron → keine Lücke beim Herausziehen. */
     transform: translateY(-50%) translateX(var(--seam));
-    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.3s ease;
     /* Ripple-Container: Wellen an der rechten Außenseite des Tabs. */
     overflow: visible;
     /* Doppeltipp-Zoom vermeiden; pan-y erlaubt vertikales Scrollen, blockt
        aber pan-x, damit der horizontale Touch-Drag am Anker nicht als
        pointercancel endet. */
     touch-action: pan-y;
+  }
+
+  /* Gestanztes Griffloch oben (Karteikarten-Metapher). */
+  .filter-anchor::before {
+    content: "";
+    position: absolute;
+    top: 1.35rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #f0eada, #c8c0ad);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+  }
+
+  /* Schmale Petrol-Kante unten. */
+  .filter-anchor::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 1px;
+    bottom: 0;
+    height: 6px;
+    background: linear-gradient(180deg, #58abab, #3f8a8a);
+    border-radius: 0 0 0.55rem 0.55rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+  }
+
+  .filter-anchor:hover {
+    box-shadow: 6px 6px 18px -1px rgba(50, 40, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .filter-anchor:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
   }
 
   .filter-anchor-label {
@@ -1285,13 +1318,12 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-    /* Gleiche Größe wie der Drawer-Titel "Filter" und die Unterabschnitts-
-       Titel (profan/sakral): clamp(1.3rem, 2vw, 1.7rem) → 1.7rem.
-       font-weight 400 wie profan/sakral — kein Bold. */
-    font-size: 2.21rem;
+    /* Karteikarten-Beschriftung: klein und ruhig, damit der Tab wie ein
+       Registerkärtchen wirkt (nicht wie ein Titel). weight 400 wie die
+       Unterabschnitte. */
+    font-size: 1.6rem;
     font-weight: 400;
-    /* 1px wie profan/sakral (0.12em wäre bei 1.7rem 2px — zu weit) */
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: lowercase;
     font-variant: small-caps;
     line-height: 1.2;
