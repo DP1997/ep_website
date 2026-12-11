@@ -115,7 +115,7 @@ const menus: Record<string, { label: string; hash: string }[]> = {
             item.addEventListener('pointerleave', scheduleClose);
             item.addEventListener('focusin', open);
             item.addEventListener('focusout', function (e) {
-                if (!item.contains(e.relatedTarget)) scheduleClose();
+                if (e.relatedTarget && !item.contains(e.relatedTarget)) scheduleClose();
             });
         }
 
@@ -242,8 +242,11 @@ const menus: Record<string, { label: string; hash: string }[]> = {
         transform: none;
     }
 
-    /* Mobil: keine Panels — Sublisten eingerueckt im Burger-Menue sichtbar. */
-    @media (max-width: 740px) {
+    /* Mobil: keine Panels — Sublisten eingerueckt im Burger-Menue sichtbar.
+       Bricht exakt dort um, wo das Fullscreen-Menue aktiv wird (1150px in
+       layout.css), sonst bleiben Panels im 741–1150px-Fenster als schwebende
+       absolute Elemente haengen (Tablet-Hochformat). */
+    @media (max-width: 1150px) {
         .nav-submenu {
             position: static;
             opacity: 1;

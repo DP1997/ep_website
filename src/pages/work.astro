@@ -1194,7 +1194,6 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
     });
   }
-  window.addEventListener('load', applyHashTarget);
   window.addEventListener('hashchange', applyHashTarget);
   document.addEventListener('astro:page-load', applyHashTarget);
 
