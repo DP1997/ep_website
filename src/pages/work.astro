@@ -145,6 +145,23 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         <span class="filter-anchor-ripple" aria-hidden="true">
           <span class="filter-anchor-ripple-wave"></span>
         </span>
+        <svg class="filter-anchor-card" viewBox="0 0 36 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="faPaper" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FBF9F4"/>
+              <stop offset="1" stop-color="#F5F2EB"/>
+            </linearGradient>
+            <linearGradient id="faPetrol" x1="0" y1="143.5" x2="0" y2="149.5" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#58abab"/>
+              <stop offset="1" stop-color="#3f8a8a"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L29,0 Q36,0 36,7 L36,132 L18,150 L0,150 Z" fill="url(#faPaper)"/>
+          <path d="M0,143.5 L24,143.5 L18,149.5 L0,149.5 Z" fill="url(#faPetrol)"/>
+          <path class="fa-border" d="M0.5,0.5 L29,0.5 Q35.5,0.5 35.5,7 L35.5,132" fill="none" stroke="#bfb9a7" stroke-width="1"/>
+        </svg>
+
+        <span class="filter-anchor-hole" aria-hidden="true"></span>
         <span class="filter-anchor-label">
           <span class="filter-anchor-label-text">Filter</span>
         </span>
@@ -378,32 +395,33 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     if (document.body.getAttribute('data-filter-init') === '1') return;
     document.body.setAttribute('data-filter-init', '1');
 
-    // Overlay-Modus: Drawer wechselt in Vollhöhen-Panel (100dvh, Body scrollt),
-    // sobald die Viewport-Höhe den Drawer-Inhalt unterschreitet (Zoom > 150 %)
-    // oder die Breite unter 851px sinkt (bestehendes Mobile-Paradigm). Eine
-    // Klasse auf <body> ist die einzige Quelle — CSS und JS (overlay =
-    // Scrim statt Layout-Push) lesen dieselbe Bedingung.
-    //
-    // Schwelle 685px: passt zur aktuellen Drawer-Höhe (669px, inkl. Spielraum).
-    // Steigt die Höhe durch mehr Filtergruppen, hier nachziehen. (matchMedia
-    // kann keine CSS-Variablen auswerten — Wert hart kodiert.)
-    var overlayMedia = window.matchMedia('(max-width: 850px), (max-height: 685px)');
-    function updateFilterOverlay() {
-      document.body.classList.toggle('filter-overlay', overlayMedia.matches);
+    // Overlay (Vollhoehen-Panel + Scrim) nur auf Mobile-Breite. Der Drawer
+    // selbst ist inhaltshoch und vertikal zentriert (kein Viewport-Pinning).
+    var overlayMedia = window.matchMedia('(max-width: 850px)');
+
+    function needsOverlay() {
+      return overlayMedia.matches;
     }
-    updateFilterOverlay();
-    overlayMedia.addEventListener('change', function() {
-      updateFilterOverlay();
-      // Modus-Wechsel während offen: Zustand neu anwenden (Push <-> Scrim,
-      // --drawer-w neu vermessen) und die Fuge --seam nachziehen, sonst
-      // driftet die Drawer-Kante von der Anker-Kante (Linke Hälfte ragt aus
-      // dem Viewport, erste Chips-Spalte wird abgeschnitten).
-      if (filterDrawer.open) {
+
+    function updateFilterOverlay() {
+      // Breite aus dem voll ausgeschriebenen Chip-Inhalt messen, dann Modus
+      // (Push <-> Scrim) setzen.
+      syncDrawerWidth();
+      document.body.classList.toggle('filter-overlay', needsOverlay());
+      // Modus-Wechsel waehrend offen: Push <-> Scrim neu anwenden und die
+      // Fuge --seam nachziehen, sonst driftet die Drawer-Kante von der Anker-
+      // Kante (erste Chips-Spalte wird abgeschnitten bzw. es klafft eine
+      // Luecke).
+      if (filterDrawer && filterDrawer.open) {
         applyOverlayUi();
-        syncDrawerWidth();
         document.documentElement.style.setProperty('--seam', getSeamOpen());
       }
-    });
+    }
+    updateFilterOverlay();
+    window.addEventListener('resize', updateFilterOverlay);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateFilterOverlay);
+    }
     function applyOverlayUi() {
       var overlay = document.body.classList.contains('filter-overlay');
       var content = document.querySelector('.work-content');
@@ -648,13 +666,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       saveFilterState(true);
       filterAnchor.setAttribute('aria-expanded', 'true');
       filterDrawer.setAttribute('open', '');
-      // Overlay-Modus (kleine Höhe oder < 851px Breite): Scrim statt
-      // Layout-Push. Desktop-Modus: Content weicht für den Drawer Platz.
-      // Bedingung lebt zentral in updateFilterOverlay().
-      applyOverlayUi();
-      // Chips-2er-Grid messen und --drawer-w überschreiben (Anker-Wanderziel,
-      // Drawer-Breite und Content-Margin folgen der tatsächlichen Drawer-Breite).
+      // Erst Breite/Hoehe messen, dann den Modus (Push <-> Scrim) anwenden:
+      // die Fit-Pruefung haengt an der gemessenen Chip-Hoehe.
       syncDrawerWidth();
+      updateFilterOverlay();
+      applyOverlayUi();
       if (instant) {
         // Sofort offen: Fuge direkt setzen, keine Transition.
         document.documentElement.style.setProperty('--seam', getSeamOpen());
@@ -728,17 +744,51 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     // Drawer-Breite an die Chips koppeln: 2 nebeneinander, Breite = 2×
     // breitester Chip + Lücke + Padding, geclampt auf 180–320px.
     function syncDrawerWidth() {
-      if (!chipGrids.length) return;
-      var widest = 0;
-      chipGrids.forEach(function(grid) {
-        Array.prototype.forEach.call(grid.children, function(chip) {
-          widest = Math.max(widest, chip.getBoundingClientRect().width);
+      if (!chipGrids || !chipGrids.length) return;
+      // Breite aus der NATUERLICHEN Chip-Breite messen, nicht aus der
+      // gerenderten Box: die Box haengt an --drawer-w (Zirkelschluss).
+      // Ein unsichtbarer Probe-Chip mit derselben Klasse liefert die echte
+      // Textbreite (nowrap, width:auto). Er muss das data-astro-cid-Attribut
+      // der echten Chips tragen, sonst greift das gescopte CSS nicht und der
+      // Probe-Chip misst mit falscher Schrift/Padding.
+      var probe = document.createElement('span');
+      probe.className = 'tag-chip';
+      var firstChip = chipGrids[0].children[0];
+      if (firstChip) {
+        Array.prototype.forEach.call(firstChip.attributes, function(attr) {
+          if (attr.name.indexOf('data-astro-cid') === 0) {
+            probe.setAttribute(attr.name, attr.value);
+          }
         });
-      });
+      }
+      probe.style.cssText = 'position:fixed;left:-9999px;top:0;width:auto;min-width:0;visibility:hidden;pointer-events:none;white-space:nowrap;';
+      document.body.appendChild(probe);
+      var widest = 0;
+      try {
+        chipGrids.forEach(function(grid) {
+          Array.prototype.forEach.call(grid.children, function(chip) {
+            probe.innerHTML = chip.innerHTML;
+            widest = Math.max(widest, probe.getBoundingClientRect().width);
+          });
+        });
+      } finally {
+        if (probe.parentNode) probe.parentNode.removeChild(probe);
+      }
       if (widest <= 0) return;
       var style = getComputedStyle(chipGrids[0]);
       var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0.6 * 16;
-      var width = Math.max(180, Math.min(320, widest * 2 + gap + 2 * 24));
+      // Eine Spalte aus Gruppen (Kategorie -> Kontext -> Gebaeudetyp -> Material
+      // untereinander), je Gruppe 2 Chips nebeneinander. Breite = 2x breitester
+      // voll ausgeschriebener Chip + Luecke + Body-Padding.
+      var body = document.getElementById('filter-drawer')
+        ? document.getElementById('filter-drawer').querySelector('.filter-drawer-body')
+        : null;
+      var bodyPad = 0;
+      if (body) {
+        var bs = getComputedStyle(body);
+        bodyPad = (parseFloat(bs.paddingLeft) || 0) + (parseFloat(bs.paddingRight) || 0);
+      }
+      var width = Math.max(180, widest * 2 + gap + bodyPad);
       var w = window.matchMedia('(max-width: 850px)').matches
         ? Math.min(width, window.innerWidth * 0.88)
         : width;
@@ -870,6 +920,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       return true;
     }
     filterDrawer.addEventListener('pointerdown', function(e) {
+      // Voll offen: ein Klick in den Body (ausserhalb der Tags) darf NICHT als
+      // Drag/Tap gewertet werden, sonst schliesst der pointerup-Tap den Drawer.
+      // Schliessen nur ueber Anker oder X. Im Hover-Peek (nicht offen) bleibt
+      // der Drag auf dem hervorgelupften Streifen erhalten.
+      if (drawerIsOpen) return;
       tryStartDrag(e);
     });
     // Erweiterter Griffbereich: Während des Hover-Previews rutscht der Anker
@@ -1205,10 +1260,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
 </script>
 
 <style>
-  /* Anker: Linke Kante klebt an der Fuge --seam. rechte Kante ragt um die
-     Ankerbreite über die Drawer-Rechenkante hinaus. padding schlank
-     horizontal (1.2rem), hoch vertikal (3.2rem); radius 0 1.6rem lässt die
-     rechte Kante flach in den Drawer überlaufen. */
+  /* Anker als Karteikarten-Tab: Karte mit gestanztem Griffloch oben,
+     vertikalem "Filter"-Schriftzug und schmaler Petrol-Kante unten. Linke
+     Kante klebt an der Fuge --seam; der Tab ragt nach rechts heraus. */
   .filter-anchor {
     position: fixed;
     top: 50%;
@@ -1218,48 +1272,67 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.9rem;
-    padding: 4.6rem 0.7rem;
-    /* Papier-Textur: exakt derselbe Gradient wie der Drawer (Radial-Schimmer
-       + Linear), background-attachment: fixed → an der Fuge zeigen Anker und
-       Drawer dieselbe Farbhöhe. Der Anker ist Teil des Papiers, kein separates
-       Stück. */
-    background:
-      radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
-      linear-gradient(180deg, #FBF9F4, #F5F2EB);
-    background-attachment: fixed;
-    border: 1px solid #E0E0E0;
-    border-right: 1px solid #E0E0E0;
-    /* Linke Kante liegt an der Drawer-Rechenkante an — keine eigene Border,
-       sonst entsteht an der Fuge ein doppelter grauer Strich. */
-    border-left: 0;
-    /* 1px Überlappung: der Anker schiebt sich über die Drawer-Border, damit
-       an der Fuge keine Linie sichtbar bleibt. */
+    width: 36px;
+    min-height: 150px;
+    padding: 3rem 0.4rem;
+    /* Der Button selbst ist transparent und NICHT beschnitten. Die sichtbare
+       Karte liegt in der SVG (.filter-anchor-card). !important, um die
+       globalen button-Styles (buttons.css: background-color + inset petrol
+       Ring 0 0 0 2px) auszuhebeln — sonst blutet der Ring im Cut-Bereich
+       als petrolfarbener Saum durch. */
+    background: none !important;
+    box-shadow: none !important;
+    border: 0;
+    /* 1px Ueberlappung an der Fuge (kein doppelter Strich). */
     margin-left: -1px;
-    border-radius: 0 2.4rem 2.4rem 0;
-    /* Kein eigener Schatten: der Drawer-Schatten fällt nach rechts und wird
-       im Anker-Bereich vom Anker überdeckt → ein Stück Papier mit Schatten
-       nur an der rechten Kante, kein "angeklebtes" separates Element. */
-    box-shadow: none;
-    /* Basis dunkel (wie profan/sakral); petrol nur bei aktivem Filter
-       (siehe .filter-anchor--active). */
+    /* Basis dunkel (wie profan/sakral); der Schriftzug selbst ist petrol. */
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif);
     cursor: pointer;
-    /* Geschrieben statt verdreht: vertikal von unten nach oben. */
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    /* Anker folgt der Fuge per transform (translateX) — dieselbe
-       Animations-Property wie der Drawer (transform), beide GPU-beschleunigt
-       und frame-synchron → keine Lücke beim Herausziehen. */
+    /* Anker folgt der Fuge per transform (translateX) — synchron mit dem Drawer. */
     transform: translateY(-50%) translateX(var(--seam));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
-    /* Ripple-Container: Wellen an der rechten Außenseite des Tabs. */
+    /* Ripple darf ueber die rechte Kante hinaus sichtbar sein. */
     overflow: visible;
     /* Doppeltipp-Zoom vermeiden; pan-y erlaubt vertikales Scrollen, blockt
        aber pan-x, damit der horizontale Touch-Drag am Anker nicht als
        pointercancel endet. */
     touch-action: pan-y;
+  }
+
+  /* Die sichtbare Karte ist eine Inline-SVG: runde Ecke oben rechts,
+     Anschnitt unten rechts, Petrol-Band unten. SVG rendert mit
+     Graustufen-Kantenglaettung -> kein petrolfarbener Farbsaum an den
+     schraegen/runden Kanten (wie ihn CSS clip-path / border-radius erzeugt).
+     Der Button bleibt unbeschitten, damit der Ripple ueber die Kante ragt. */
+  .filter-anchor-card {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  /* Gestanztes Griffloch oben (Karteikarten-Metapher). */
+  .filter-anchor-hole {
+    position: absolute;
+    top: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #f0eada, #c8c0ad);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .filter-anchor:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
   .filter-anchor-label {
@@ -1272,13 +1345,12 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-    /* Gleiche Größe wie der Drawer-Titel "Filter" und die Unterabschnitts-
-       Titel (profan/sakral): clamp(1.3rem, 2vw, 1.7rem) → 1.7rem.
-       font-weight 400 wie profan/sakral — kein Bold. */
-    font-size: 1.7rem;
+    /* Karteikarten-Beschriftung: klein und ruhig, damit der Tab wie ein
+       Registerkärtchen wirkt (nicht wie ein Titel). weight 400 wie die
+       Unterabschnitte. */
+    font-size: 1.6rem;
     font-weight: 400;
-    /* 1px wie profan/sakral (0.12em wäre bei 1.7rem 2px — zu weit) */
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: lowercase;
     font-variant: small-caps;
     line-height: 1.2;
@@ -1360,8 +1432,8 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     display: none;
   }
 
-  /* Drawer-Breite: Default 240px, wird von JS aus den Chips gemessen und
-     überschrieben (clamp 180–320px). Anker-Link-Kante, Anker-Wanderziel und
+  /* Drawer-Breite: Default 240px, wird von JS aus den voll ausgeschriebenen
+     Chips gemessen und ueberschrieben. Anker-Link-Kante, Anker-Wanderziel und
      Content-Margin lesen dieselbe Variable. */
   :root {
     --drawer-w: 240px;
@@ -1377,6 +1449,10 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      skante → synchrones Ein-/Ausfahren, nie Lücke. */
   .filter-drawer {
     position: fixed;
+    /* Kein Viewport-Pinning: Der Drawer ist inhaltshoch und vertikal
+       zentriert. Er waechst mit dem Inhalt (und damit mit dem Zoom) nach
+       oben und unten frei — nie intern scrollbar, nie am Rahmen der Site
+       festgekettet. */
     top: 50%;
     left: 0;
     bottom: auto;
@@ -1399,10 +1475,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     z-index: 2000;
     display: flex;
     flex-direction: column;
-    /* Höhe bestimmt der Inhalt: Drawer wächst bei Zoom mit, schrumpft
-       nie unterhalb der Chips. Vertikal über translateY(-50%) zentriert
-       (top: 50% oben gesetzt), horizontale Fuge via translateX. */
+    /* Hoehe bestimmt der Inhalt, solange er in den Viewport passt -> Drawer
+       waechst bei Zoom mit. Uebersteigt der Inhalt den Viewport, clampt
+       max-height auf die volle Viewport-Hoehe: der Drawer snappt buendig an
+       Ober-/Unterkante des vertikalen Viewports und fuellt ihn (statt oben/
+       unten abgeschnitten). Vertikal zentriert, horizontale Fuge via translateX. */
     height: auto;
+    max-height: 100dvh;
     /* Geschlossen: translateX(-100%) → Rechteck-Kante bei 0 (--seam 0). */
     transform: translateY(-50%) translateX(calc(var(--seam) - 100%));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -1425,52 +1504,61 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     bottom: 0;
     height: 100dvh; /* dvh statt vh: folgt dem sichtbaren Bereich inkl.
                         Browser-Chrome */
+    max-height: none; /* der Snap-max-height gilt nur im Desktop-Modus */
     max-width: 88vw;
     border-radius: 0;
     box-shadow: 8px 0 32px rgba(0, 0, 0, 0.28);
     transform: translateX(calc(var(--seam) - 100%));
   }
 
-  /* Overlay-Panel: Body füllt die Resthöhe unter dem Header und scrollt
-     innen — alle Chips erreichbar, kein Clip am Viewport. */
+  /* Overlay (Mobile): nur hier scrollt der Body intern, weil der Drawer die
+     volle Hoehe einnimmt und der Inhalt sonst nicht erreichbar waere. */
   body.filter-overlay .filter-drawer-body {
     overflow-y: auto;
     flex-grow: 1;
+    min-height: 0;
   }
 
   .filter-drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    /* Oberer Abstand ueber dem Titel, damit "Filteroptionen" nicht an der
+       Drawer-Oberkante klebt. Horizontal kein Padding, damit die Trennlinie
+       des Titels ueber die volle Drawer-Breite bis zur Fuge laeuft. */
+    padding: 1.6rem 0 0;
   }
 
   .filter-drawer-title {
+    display: block;
     font-family: var(--font-sans-serif);
-    /* Exakt wie der Anker-Schriftzug "Filter": 1.7rem, weight 400,
-       1px letter-spacing, lowercase small-caps. */
-    font-size: 1.7rem;
+    /* Exakt wie die Sektionsueberschrift "Kunst am Bau" (.bio-section-title):
+       clamp-Groesse, weight 400, 1px letter-spacing, lowercase small-caps,
+       line-height 24px + padding-bottom + Border -> die Trennlinie liegt auf
+       derselben Hoehe wie die Sektionslinie. */
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-weight: 400;
     letter-spacing: 1px;
     text-transform: lowercase;
     font-variant: small-caps;
     color: var(--color-primary);
-    line-height: 1.2;
-    /* Langes Filter-Tag-Set darf im engen Drawer nie horizontal abgeschnitten
-       werden — erst das Panel-Layout gibt vollen Platz. */
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 24px;
+    /* links eingerueckt wie die Chips, rechts Platz fuer den X-Button,
+       unten Abstand bis zur Trennlinie. */
+    padding: 0 2.8rem 0.6rem 1.95rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .filter-drawer-close {
+    position: absolute;
+    /* Vertikal zentriert zur Titelzeile: Titel-Text beginnt bei 1.6rem, hat
+       line-height 24px -> Mitte bei 1.6rem + 12px; Button (28px) rueckt um
+       2px hoch, damit seine Mitte deckungsgleich ist. */
+    top: 1.4rem;
+    right: 1.95rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     background: transparent !important;
     border: 1px solid var(--color-border) !important;
@@ -1489,12 +1577,13 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   }
 
   .filter-drawer-body {
-    overflow-y: visible;
-    padding: 1rem 1.5rem 1.5rem;
-    display: flex;
-    /* kein Wachstum im Desktop-Modus (Höhe bestimmt der Inhalt);
-       Overlay-Modus überschreibt flex-grow via body.filter-overlay */
-    flex: 0 1 auto;
+    /* Kein Scrollbar im Desktop-Modus: snappt der Drawer auf die Viewport-Hoehe
+       (hoher Zoom), wird der ueberzaehlige Inhalt unten abgeschnitten statt
+       gescrollt. Erst im Overlay (Mobile) scrollt der Body. */
+    overflow: hidden;
+    padding: 1.3rem 1.95rem 1.95rem;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   .filter-drawer-groups {
@@ -1513,6 +1602,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   .filter-drawer-body .tag-group:last-child {
     margin-bottom: 0;
   }
+
   /* Vorschlag 4: Statuszeile über dem gefilterten Ergebnis — aktive Filter
      als Petrol-Chips (wie in den Filteroptionen), weißer Text, rotes X zum
      Entfernen. */
@@ -1525,7 +1615,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-border);
     font-family: var(--font-sans-serif);
-    font-size: 1rem;
+    font-size: 1.3rem;
     color: #888;
   }
 
@@ -1552,7 +1642,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     box-shadow: none !important;
     color: var(--color-bg) !important;
     font-family: var(--font-sans-serif);
-    font-size: 0.95rem;
+    font-size: 1.24rem;
+    /* Normale Schreibweise wie die Chips im Drawer (kein globaler
+       button-small-caps) -> "Gefiltert nach"-Chips synchron. */
+    text-transform: none !important;
+    font-variant: normal !important;
     height: auto;
     line-height: 1.4;
     cursor: pointer;
@@ -1573,7 +1667,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      färbt sich das X rot — signalisiert "Klick entfernt den Filter". */
   .filter-statusbar-chip-x {
     color: #fff;
-    font-size: 1.1rem;
+    font-size: 1.43rem;
     line-height: 1;
     font-weight: 600;
   }
@@ -1621,7 +1715,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     gap: 0.6rem;
     font-family: var(--font-sans-serif);
     font-weight: 400;
-    font-size: 1.3rem;
+    font-size: 1.9rem;
     text-transform: lowercase;
     font-variant: small-caps;
     letter-spacing: 1px;
@@ -1648,26 +1742,26 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     box-shadow: none !important;
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif) !important;
-    font-size: 1.1rem !important;
+    /* Eine Stufe kleiner als die Unterabschnitts-Titel (profan/sakral),
+       bleibt gut lesbar. */
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem) !important;
     font-weight: 400;
     letter-spacing: 0.02em;
+    /* Normale Schreibweise (kein small-caps/uppercase wie der globale
+       button-Style): Keyword so lesen, wie es geschrieben ist. */
+    text-transform: none !important;
+    font-variant: normal !important;
     line-height: 1.4 !important;
     height: auto !important;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    /* Lange Labels bleiben einzeilig, Ellipsis kürzt (voller Text per
-       title/aria-label). */
-    min-width: 0;
+    /* Voller Text, kein Abschneiden/Abkuerzen: das Keyword muss komplett
+       lesbar sein. */
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
-  /* Text + Count horizontal zentriert; Ellipsis greift nur am Text. */
   .tag-chip-text {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .tag-chip:hover {
@@ -1681,7 +1775,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
      in Klammern. */
   .tag-chip-count {
     flex-shrink: 0;
-    font-size: 0.85rem;
+    font-size: 1.11rem;
     opacity: 0.55;
     /* vertikal mittig zur Chip-Textzeile (line-height 1.4 des Chips) */
     line-height: 1;
