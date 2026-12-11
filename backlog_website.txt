@@ -17,6 +17,7 @@ B2.11a | Status: offen
 DEV-11 | Status: offen
 DEV-1  | Status: offen
 DEV-5  | Status: offen
+DEV-12 | Status: offen
 
 WARTET (auf Künstlerin-Text):
 A1.6   | Status: wartet
@@ -148,6 +149,18 @@ OFFEN — OHNE INPUT (technisch erledigbar)
 - DEV-1) Mobile-Paradigma implementieren (gesamte Site mobil optimieren).
 
 - DEV-5) Textbasierte Referenzliste der KAB-Projekte.
+
+- DEV-12) Karte (Map): Werke geografisch aufarbeiten. Marker an den Orten der
+  Kunst-am-Bau-Projekte; Hover zeigt die Werk-Karteikarte wie in der
+  Werke-Übersicht, Klick öffnet die Detailseite. Startausschnitt
+  Rheinland-Pfalz/Deutschland.
+  (ANMERKUNG: kein Google Maps — Datenschutz. Vorschlag: Leaflet 2.x mit
+  OpenStreetMap-Tiles, lokal gebündelt, Karte erst nach Klick laden
+  (Click-to-consent), keine externen Requests im Grundzustand; Alternative:
+  self-hosted/statische Tiles. Koordinaten einmalig vorab geocodieren und im
+  Content/JSON ablegen — kein Client-Geocoding. Datenschutzerklärung um den
+  Tile-Anbieter ergänzen. Marker-Datenquelle: `location` der `kabp`/`kabs`-
+  Einträge.)
 
 =================================================
 OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
