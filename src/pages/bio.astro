@@ -325,7 +325,16 @@ const exhibitions = [
           <section class="bio-section" id="referenzen">
             <div class="bio-section-head">
               <h2 class="bio-section-title">Kunst am Bau – Referenzen</h2>
-              <button type="button" class="print-refs" id="print-refs">Als PDF speichern</button>
+              <button type="button" class="fb-btn fb-btn-download print-refs" id="print-refs"
+                      aria-label="Referenzliste als PDF speichern">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>PDF</span>
+              </button>
             </div>
             <div class="bio-catalog">
               {kabReferences.map((ref) => (
@@ -440,31 +449,13 @@ const exhibitions = [
   <style>
     .bio-section-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 1rem 1.5rem;
       flex-wrap: wrap;
     }
-    .print-refs {
-      font-family: var(--font-sans-serif);
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--color-base);
-      background: transparent;
-      border: 1px solid var(--color-border);
-      padding: 0.55rem 0.95rem;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    .print-refs:hover,
-    .print-refs:focus-visible {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-    }
-    .print-refs:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 3px;
-    }
+    /* PDF-Button erbt die Gestaltung des Katalog-Buttons (.fb-btn
+       .fb-btn-download: petrol gefuellt, weisse Schrift, Icon + "PDF"). */
+    .print-refs { white-space: nowrap; }
   </style>
 </BaseLayout>
