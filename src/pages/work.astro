@@ -903,6 +903,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       return true;
     }
     filterDrawer.addEventListener('pointerdown', function(e) {
+      // Voll offen: ein Klick in den Body (ausserhalb der Tags) darf NICHT als
+      // Drag/Tap gewertet werden, sonst schliesst der pointerup-Tap den Drawer.
+      // Schliessen nur ueber Anker oder X. Im Hover-Peek (nicht offen) bleibt
+      // der Drag auf dem hervorgelupften Streifen erhalten.
+      if (drawerIsOpen) return;
       tryStartDrag(e);
     });
     // Erweiterter Griffbereich: Während des Hover-Previews rutscht der Anker
@@ -1413,11 +1418,11 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     flex-direction: column;
     /* Hoehe bestimmt der Inhalt, solange er in den Viewport passt -> Drawer
        waechst bei Zoom mit. Uebersteigt der Inhalt den Viewport, clampt
-       max-height auf die Viewport-Hoehe: der Drawer snappt an Ober-/Unterkante
-       des vertikalen Viewports und fuellt ihn (statt oben+unten abgeschnitten).
-       Vertikal zentriert, horizontale Fuge via translateX. */
+       max-height auf die volle Viewport-Hoehe: der Drawer snappt buendig an
+       Ober-/Unterkante des vertikalen Viewports und fuellt ihn (statt oben/
+       unten abgeschnitten). Vertikal zentriert, horizontale Fuge via translateX. */
     height: auto;
-    max-height: calc(100dvh - 1.6rem);
+    max-height: 100dvh;
     /* Geschlossen: translateX(-100%) → Rechteck-Kante bei 0 (--seam 0). */
     transform: translateY(-50%) translateX(calc(var(--seam) - 100%));
     transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -1485,9 +1490,10 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
 
   .filter-drawer-close {
     position: absolute;
-    /* Senkrecht auf Hoehe des Titels, aber klein genug, dass der runde Button
-       ueber der Trennlinie endet (kein Ueberlappen). */
-    top: 1.6rem;
+    /* Vertikal zentriert zur Titelzeile: Titel-Text beginnt bei 1.6rem, hat
+       line-height 24px -> Mitte bei 1.6rem + 12px; Button (28px) rueckt um
+       2px hoch, damit seine Mitte deckungsgleich ist. */
+    top: 1.4rem;
     right: 1.95rem;
     display: inline-flex;
     align-items: center;
@@ -1512,10 +1518,10 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   }
 
   .filter-drawer-body {
-    /* Solange der Inhalt passt, ist nichts zu scrollen. Clampt max-height den
-       Drawer auf die Viewport-Hoehe (hoher Zoom), nimmt der Body den Rest auf
-       und scrollt innen. */
-    overflow-y: auto;
+    /* Kein Scrollbar im Desktop-Modus: snappt der Drawer auf die Viewport-Hoehe
+       (hoher Zoom), wird der ueberzaehlige Inhalt unten abgeschnitten statt
+       gescrollt. Erst im Overlay (Mobile) scrollt der Body. */
+    overflow: hidden;
     padding: 1.3rem 1.95rem 1.95rem;
     flex: 1 1 auto;
     min-height: 0;
