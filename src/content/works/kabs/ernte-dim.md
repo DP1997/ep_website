@@ -3,7 +3,7 @@ title: 'Ernte'
 location: 'Martin-Niemöller-Haus, Rüsselsheim'
 description: 'Echtantikgläser, Floatgläser, bemalt, geätzt, sandgestrahlt, 770 x 130cm'
 short: 'Glasgestaltung und Textile Wandgestaltung (1994/1999)'
-date: "1994/95"
+date: "1994–1995"
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'ernte'

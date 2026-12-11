@@ -90,8 +90,9 @@ const lightboxData = baseSections.flatMap((s) => [
   <div class:list={['wc-compose', isK3 && 'wc-compose--k3']}>
     {sections.map((s, i) => {
       const Content = s.Content;
-      // Jahr immer als Gesamt-Range der Kombiseite (Ernte 1994/95 + Dornenkrone 2000).
-      const sectionFrontmatter = { ...s.entry.data, date: frontmatter.date };
+      // Jahr je Abschnitt aus der Quelle (Ernte 1994–1995, Dornenkrone 2000).
+      // Die Karte in der Übersicht nutzt dagegen die Gesamt-Range (1994–2000).
+      const sectionFrontmatter = s.entry.data;
       return (
         <>
           {i > 0 && <div class="wc-compose__sep" aria-hidden="true"></div>}
