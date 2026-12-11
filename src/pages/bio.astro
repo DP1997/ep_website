@@ -256,8 +256,9 @@ const exhibitions = [
 <BaseLayout>
   <div class="bio-page">
 
-    <!-- Hero -->
-    <section class="bio-hero">
+    <!-- Hero: id="vita" damit der Dropdown-Punkt "Vita" am Portraet startet
+         (Oberkante Portraet == Oberkante Viewport). -->
+    <section class="bio-hero" id="vita">
       <h1 class="bio-hero-title-sr">Elke Pfaffmann</h1>
       <div class="bio-hero-portrait">
         <Image src={portrait} alt="Porträt Elke Pfaffmann" widths={[600]} sizes="300px" />
@@ -269,7 +270,7 @@ const exhibitions = [
     </section>
 
     <!-- Vita -->
-    <section class="bio-section" id="vita">
+    <section class="bio-section">
       <h2 class="bio-section-title">Vita</h2>
       <div class="bio-timeline bio-timeline--right">
             {vita.map((item) => (
