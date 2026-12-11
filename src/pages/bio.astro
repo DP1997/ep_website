@@ -323,7 +323,10 @@ const exhibitions = [
 
           <!-- Kunst am Bau – Referenzen -->
           <section class="bio-section" id="referenzen">
-            <h2 class="bio-section-title">Kunst am Bau – Referenzen</h2>
+            <div class="bio-section-head">
+              <h2 class="bio-section-title">Kunst am Bau – Referenzen</h2>
+              <button type="button" class="print-refs" id="print-refs">Als PDF speichern</button>
+            </div>
             <div class="bio-catalog">
               {kabReferences.map((ref) => (
                 <div class="bio-cat-row">
@@ -370,6 +373,47 @@ const exhibitions = [
   </div>
 
   <script>
+    // Referenzliste als druckfertiges PDF: eigenes Fenster mit reduzierter
+    // Tabelle (nur die Liste), damit weder Chrome noch leere Seiten mitkommen.
+    const printRefs = document.getElementById('print-refs');
+    if (printRefs) {
+      printRefs.addEventListener('click', function () {
+        const section = document.getElementById('referenzen');
+        if (!section) { window.print(); return; }
+        const rows = section.querySelectorAll('.bio-cat-row');
+        const body = Array.from(rows).map(function (row) {
+          const year = row.querySelector('.bio-cat-year');
+          const loc = row.querySelector('.bio-cat-location');
+          const desc = row.querySelector('.bio-cat-desc');
+          const mat = row.querySelector('.bio-cat-material');
+          return '<tr><td>' + (year ? year.textContent : '') +
+            '</td><td>' + (loc ? loc.textContent : '') +
+            (desc ? '<br><span class="d">' + desc.textContent + '</span>' : '') +
+            '</td><td>' + (mat ? mat.textContent : '') + '</td></tr>';
+        }).join('');
+        const win = window.open('', '_blank');
+        if (!win) { window.print(); return; }
+        win.document.write('<!doctype html><html lang="de"><head><meta charset="utf-8">' +
+          '<title>Kunst am Bau – Referenzen — Elke Pfaffmann</title><style>' +
+          '@page{margin:16mm}' +
+          'body{font-family:Georgia,serif;color:#141414;font-size:11pt;line-height:1.5;margin:0}' +
+          'h1{font-family:Arial,Helvetica,sans-serif;font-size:15pt;letter-spacing:.08em;' +
+          'text-transform:uppercase;margin:0 0 4mm}' +
+          'table{width:100%;border-collapse:collapse}' +
+          'td{vertical-align:top;padding:2mm 3mm 2mm 0;border-bottom:1px solid #ddd}' +
+          'td:first-child{width:12mm;white-space:nowrap;color:#555}' +
+          'td:last-child{width:38mm;font-size:9.5pt;color:#555}' +
+          '.d{color:#333}' +
+          '.foot{margin-top:6mm;font-size:8.5pt;color:#777}' +
+          '</style></head><body><h1>Kunst am Bau – Referenzen</h1><table>' + body + '</table>' +
+          '<p class="foot">Elke Pfaffmann · Glas – Licht – Architektur</p></body></html>');
+        win.document.close();
+        win.focus();
+        win.print();
+      });
+    }
+  </script>
+  <script>
     const items = document.querySelectorAll('.bio-timeline-year');
     if ('IntersectionObserver' in window) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -392,4 +436,35 @@ const exhibitions = [
       .bio-timeline-year { opacity: 1; transform: none; }
     </style>
   </noscript>
+
+  <style>
+    .bio-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    .print-refs {
+      font-family: var(--font-sans-serif);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-base);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      padding: 0.55rem 0.95rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .print-refs:hover,
+    .print-refs:focus-visible {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .print-refs:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+  </style>
 </BaseLayout>

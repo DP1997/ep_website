@@ -7,13 +7,12 @@ STATUS-REGISTRY (maschinenlesbar — Orchestrator A arbeitet mit dieser Liste)
 Format: ID | Status: offen | in_progress | fertig | wartet
 
 OFFEN (ohne Input erledigbar):
-A2.11  | Status: in_progress
 A3.9   | Status: offen
-B2.11a | Status: offen
 DEV-11 | Status: offen
 DEV-1  | Status: offen
 DEV-5  | Status: offen
 DEV-12 | Status: offen
+DEV-13 | Status: offen
 
 WARTET (auf Künstlerin-Text):
 A1.6   | Status: wartet
@@ -94,6 +93,10 @@ Navigation & Struktur:
 - A3.6 Landingpage: Vorschlag "Himmelsband als einziges Element" verworfen —
   aktueller Zustand ist korrekt
 - B2.11 Lebensbaum: Auftraggeber/Layout geklärt und umgesetzt
+- A2.11 Ernte + Dornenkrone: zu einer Werkseite zusammengelegt (zwei
+  Abschnitte, Ernte zuerst, je eigenes Meta/Bildraster; Basis + dim)
+- DEV-5 Referenzliste: "Als PDF speichern" in Bio → Kunst am Bau – Referenzen
+  (druckfertige Tabelle) + Einstieg über WERKE-Dropdown „Referenzliste"
 
 Seiten & Features:
 - A4.1 Filteroptionen: Filter-Drawer komplett überarbeitet (Anker, Ripple,
@@ -111,19 +114,9 @@ Seiten & Features:
 OFFEN — OHNE INPUT (technisch erledigbar)
 =================================================
 
-- A2.11) Ernte + Dornenkrone: zu einer Werkseite zusammenlegen (gleicher Ort:
-  Martin-Niemöller-Haus, Rüsselsheim; Ernte 1994/95, Dornenkrone 2000).
-  Vorschlag: eine Seite mit zwei Abschnitten, chronologisch Ernte zuerst,
-  darunter Dornenkrone — je eigener Titel/Meta und eigenes Bildraster;
-  Basis- und dim-Variante analog. Alternative (Bilder in einen Ordner mit
-  fortlaufenden Indizes) spart Code, verliert aber die zwei Werktexte.
-
 - A3.9 + B1.2) Erste Seite: Porträtfoto + Philosophie/künstlerische Position
   kombinieren. (ANMERKUNG: Statement existiert bereits auf index.astro und
   bio.astro; Porträtfoto auf der Startseite fehlt noch.)
-
-- B2.11a) Lebensbaum: Großen Bildausschnitt verändern, grünes Bild wirkt
-  abgeschnitten – korrigieren. (Werk heißt "Lebensbaum", nicht "Lebensband".)
 
 - DEV-11) KAB-Referenzen: 9 Einträge ohne Detailseite — Detailansichten
   einpflegen (Egbert-Grundschule Trier, Schulsporthalle Bad Bergzabern,
@@ -150,6 +143,17 @@ OFFEN — OHNE INPUT (technisch erledigbar)
   Content/JSON ablegen — kein Client-Geocoding. Datenschutzerklärung um den
   Tile-Anbieter ergänzen. Marker-Datenquelle: `location` der `kabp`/`kabs`-
   Einträge.)
+
+- DEV-13) Schrifttyp-Optimierung: Die aktuelle schriftliche Ausgestaltung der
+  Website überzeugt die Künstlerin nicht. Aufgabe: Analyse + Auswahl einer
+  passenderen Typografie für ein Portfolio/Editorial-Profil — professionell,
+  nüchtern, elegant, schlicht, sehr gut lesbar; nicht verspielt, nicht
+  „franzelig". Best Practices/Goldstandard für Künstler-Portfolios und
+  Editorial-Websites recherchieren (Serif/Sans-Kombination, Größen,
+  Zeilenlänge, Hierarchie), 2–3 Varianten im Browser vergleichen und eine
+  Empfehlung mit Begründung liefern. Keine Änderung der Inhalte/Struktur.
+  (Betrifft die Familien-Tokens: EB Garamond + League Spartan in
+  `src/styles/vars.css` und die Rollen-Tokens in `work-contract.css`.)
 
 =================================================
 OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)

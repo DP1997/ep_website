@@ -11,13 +11,15 @@ const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
 // Hover-Panel-Inhalte je Hauptpunkt (nur WERKE und BIOGRAPHIE — KONTAKT
 // bleibt ein einfacher Link, die Impressum-Abschnitte stehen ohnehin direkt
 // untereinander). Der Hash zeigt auf eine Sektions-ID der Zielseite.
-const menus: Record<string, { label: string; hash: string }[]> = {
+const menus: Record<string, { label: string; hash: string; path?: string }[]> = {
   work: [
     { label: 'Kunst am Bau – profan', hash: 'profan' },
     { label: 'Kunst am Bau – sakral', hash: 'sakral' },
     { label: 'Freie Glasarbeiten', hash: 'glas' },
     { label: 'Freie Malerei', hash: 'malerei' },
-    { label: 'Projektstudien', hash: 'projektstudien' }
+    { label: 'Projektstudien', hash: 'projektstudien' },
+    // Referenzliste liegt in der Biografie (bestehende Liste + PDF-Druck).
+    { label: 'Referenzliste', hash: 'referenzen', path: 'bio' }
   ],
   bio: [
     { label: 'Vita', hash: 'vita' },
@@ -40,7 +42,7 @@ const menus: Record<string, { label: string; hash: string }[]> = {
                aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
             <ul class="nav-submenu" id="nav-menu-work">
                 {menus.work.map((m) => (
-                    <li><a href={`${BASE_URL}work#${m.hash}`}>{m.label}</a></li>
+                    <li><a href={`${BASE_URL}${m.path ?? 'work'}#${m.hash}`}>{m.label}</a></li>
                 ))}
             </ul>
         </li>
