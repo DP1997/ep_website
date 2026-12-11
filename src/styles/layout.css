@@ -209,10 +209,29 @@ footer.site-foot a {
     opacity: 0.6;
 }
 
-.nav-current a,
+.nav-current > a,
 .site-head a:hover {
     text-decoration: none;
     opacity: 1;
+}
+
+/* Aktiv-Zustand: Petrol-Text + Petrol-Strich darunter (Entwurf 5).
+   position:relative am Link, damit der Strich nicht die Header-Hoehe
+   veraendert. > a beschraenkt auf den Trigger — die Submenu-Links im
+   Dropdown-Panel duerfen NICHT unterstrichen/eingefaerbt werden. */
+.nav-current > a {
+    color: var(--color-primary);
+    position: relative;
+}
+.nav-current > a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 3px;
+    background: var(--color-primary);
+    border-radius: 2px;
 }
 
 .site-head-center {
@@ -382,8 +401,13 @@ footer.site-foot a {
         opacity 0.9s cubic-bezier(0.4, 0.01, 0.165, 0.99);
         transform: scale(1) translateY(0px);
     }
-    .site-head-open .nav-current a {
-        border-bottom: var(--color-base) 2px solid;
+    .site-head-open .nav-current > a {
+        border-bottom: var(--color-primary) 2px solid;
+    }
+    /* Desktop-Strich (::after) im Burger-Menue ausblenden — dort uebernimmt
+       die petrolfarbene border-bottom den Aktiv-Indikator. */
+    .nav-current > a::after {
+        display: none;
     }
     .site-head-open .site-head-right a {
         opacity: 0.5;
@@ -396,4 +420,12 @@ footer.site-foot a {
         transition: transform 0.3s cubic-bezier(0.4, 0.01, 0.165, 0.99);
         transform: translateY(-4vw);
     }
+}
+
+/* Anker-Ziele (Navigation-Hover-Panels): Ziel-Sektion landet unter dem
+   fixierten Header (77px) + 1.5rem Luft. */
+.category-section,
+.bio-section,
+.legal-section {
+    scroll-margin-top: 96px;
 }

@@ -218,7 +218,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
               const subWorks = sortWorksWithVariants(allWorks.filter(w => w.data.tags.kontext.includes(sub.tag)));
               const subId = cat.id + '_' + sub.id;
               return (
-                <div class="category-section" data-category={subId} data-category-tag={sub.tag}>
+                <div class="category-section" data-category={subId} data-category-tag={sub.tag} id={sub.id}>
                   <h3 class="bio-section-subtitle">{sub.title}</h3>
                   <div class="bio-art-grid" data-expand={subId}>
                     {subWorks.map((item) => {
@@ -262,7 +262,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       // Regular (non-group) category
       const catalog = 'catalog' in cat ? cat.catalog : null;
       return (
-        <div class="category-section" data-category={cat.id} data-category-tag={cat.id}>
+        <div class="category-section" data-category={cat.id} data-category-tag={cat.id} id={cat.id}>
           <h2 class="bio-section-title">{cat.title}</h2>
           <div class="bio-art-grid" data-expand={cat.id}>
             {catalog && (
@@ -332,7 +332,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       );
     })}
 
-    <div class="category-section" data-category="projektstudien">
+    <div class="category-section" data-category="projektstudien" id="projektstudien">
       <h2 class="bio-section-title">Projektstudien</h2>
       <div class="bio-art-grid">
         {projektstudien.map((p) => {
@@ -1177,6 +1177,31 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   // Document um und bindet die Listener an die neuen Elemente.
   setupWorkPage();
   document.addEventListener('astro:page-load', setupWorkPage);
+
+  // Hash-Ziel (z. B. /work#glas): Sektion unter den Header scrollen und ggf.
+  // aufklappen. Der Aufklapp-Zustand haengt an aria-expanded der .expand-btn
+  // (kein Klassenname) — dieselbe Bedingung wie im bestehenden Expander.
+  var reduceMotionHash = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyHashTarget() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var section = document.querySelector('.category-section[data-category="' + id + '"]')
+      || document.getElementById(id);
+    if (!section) return;
+    var btn = section.querySelector('.expand-btn');
+    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    requestAnimationFrame(function () {
+      section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
+    });
+  }
+  // Direkter Aufruf wie bei setupWorkPage: deckt den ersten Besuch ab, bei
+  // dem das Skript erst waehrend der View-Transition geladen wird (der
+  // astro:page-load-Listener kommt sonst zu spaet und das Hash-Ziel wird
+  // nicht aufgeklappt/angescrollt). hashchange deckt Hash-only-Wechsel ab.
+  applyHashTarget();
+  window.addEventListener('hashchange', applyHashTarget);
+  document.addEventListener('astro:page-load', applyHashTarget);
+
 </script>
 
 <style>

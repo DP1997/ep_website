@@ -49,12 +49,16 @@ css
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Hero: Portrait links, Statement rechts */
+/* Hero: Portrait links, Statement rechts — linksbuendig mit den
+   Abschnittsueberschriften (gleiche 900px-Box wie .bio-section). */
 .bio-hero {
   display: flex;
   gap: 3rem;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
   margin-bottom: 4rem;
 }
 

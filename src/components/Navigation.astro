@@ -7,6 +7,26 @@ const path = Astro.url.pathname;
 const rel = (path.startsWith(BASE_URL) ? path.slice(BASE_URL.length) : path).replace(/^\//, '');
 const seg = rel.split('/')[0];
 const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
+
+// Hover-Panel-Inhalte je Hauptpunkt (nur WERKE und BIOGRAPHIE — KONTAKT
+// bleibt ein einfacher Link, die Impressum-Abschnitte stehen ohnehin direkt
+// untereinander). Der Hash zeigt auf eine Sektions-ID der Zielseite.
+const menus: Record<string, { label: string; hash: string }[]> = {
+  work: [
+    { label: 'Kunst am Bau – profan', hash: 'profan' },
+    { label: 'Kunst am Bau – sakral', hash: 'sakral' },
+    { label: 'Freie Glasarbeiten', hash: 'glas' },
+    { label: 'Freie Malerei', hash: 'malerei' },
+    { label: 'Projektstudien', hash: 'projektstudien' }
+  ],
+  bio: [
+    { label: 'Vita', hash: 'vita' },
+    { label: 'Preise, Stipendien, Ankäufe', hash: 'preise' },
+    { label: 'Mitglied u.a.', hash: 'mitglied' },
+    { label: 'Kunst am Bau – Referenzen', hash: 'referenzen' },
+    { label: 'Ausstellungen u.a.', hash: 'ausstellungen' }
+  ]
+};
 ---
 
 <div id="main-menu" class="nav-links">
@@ -14,14 +34,259 @@ const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
         <li class={`nav-home ${is('')}`.trim()}>
             <a href={BASE_URL} aria-current={seg === '' ? 'page' : undefined}>HOME</a>
         </li>
-        <li class={`nav-home ${is('work', 'projektstudien', 'katalog', 'glas', 'malerei')}`.trim()}>
-            <a href={`${BASE_URL}work`} aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
+        <li class={`nav-home nav-has-menu ${is('work', 'projektstudien', 'katalog', 'glas', 'malerei')}`.trim()}>
+            <a href={`${BASE_URL}work`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-work"
+               aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
+            <ul class="nav-submenu" id="nav-menu-work">
+                {menus.work.map((m) => (
+                    <li><a href={`${BASE_URL}work#${m.hash}`}>{m.label}</a></li>
+                ))}
+            </ul>
         </li>
-                <li class={`nav-home ${is('bio')}`.trim()}>
-            <a href={`${BASE_URL}bio`} aria-current={seg === 'bio' ? 'page' : undefined}>BIOGRAPHIE</a>
+        <li class={`nav-home nav-has-menu ${is('bio')}`.trim()}>
+            <a href={`${BASE_URL}bio`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-bio"
+               aria-current={seg === 'bio' ? 'page' : undefined}>BIOGRAPHIE</a>
+            <ul class="nav-submenu" id="nav-menu-bio">
+                {menus.bio.map((m) => (
+                    <li><a href={`${BASE_URL}bio#${m.hash}`}>{m.label}</a></li>
+                ))}
+            </ul>
         </li>
         <li class={`nav-home ${is('impressum')}`.trim()}>
             <a href={`${BASE_URL}impressum`} aria-current={seg === 'impressum' ? 'page' : undefined}>KONTAKT</a>
         </li>
     </ul>
 </div>
+
+<script is:inline>
+(function () {
+    var items = document.querySelectorAll('.nav-has-menu');
+    if (!items.length) return;
+    // Hover-faehige Geraete (Desktop) oeffnen per CSS (:hover/:focus-within)
+    // UND setzen data-open (fuer aria-expanded, Escape und den Stagger).
+    // Touch (hover: none) braucht den Tap-Toggle ueber data-open.
+    var canHover = window.matchMedia('(hover: hover)').matches;
+
+    function setOpen(item, open) {
+        if (open) item.setAttribute('data-open', '');
+        else item.removeAttribute('data-open');
+        var trig = item.querySelector('.nav-trigger');
+        if (trig) trig.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    Array.prototype.forEach.call(items, function (item) {
+        var trigger = item.querySelector('.nav-trigger');
+        var leaveTimer = null;
+
+        function open() {
+            if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+            setOpen(item, true);
+        }
+        function scheduleClose() {
+            // 120 ms Verzoegerung: deckt den Weg Maus -> Panel (innerhalb des
+            // <li>) ab, bevor das Panel schliesst.
+            if (leaveTimer) clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(function () {
+                leaveTimer = null;
+                setOpen(item, false);
+            }, 120);
+        }
+
+        // Hover + Tastatur-Fokus nur auf hover-faehigen Geraeten (Desktop):
+        // Auf Touch wuerden pointerenter/focusin beim Tap vor dem click feuern
+        // und den "erster Tap oeffnet"-Toggle zerstoeren — deshalb nur hier.
+        if (canHover) {
+            item.addEventListener('pointerenter', open);
+            item.addEventListener('pointerleave', scheduleClose);
+            item.addEventListener('focusin', open);
+            item.addEventListener('focusout', function (e) {
+                if (e.relatedTarget && !item.contains(e.relatedTarget)) scheduleClose();
+            });
+        }
+
+        // Escape schliesst und fokussiert den Trigger.
+        item.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && item.hasAttribute('data-open')) {
+                setOpen(item, false);
+                if (trigger) trigger.focus();
+            }
+        });
+
+        if (trigger) {
+            // ArrowDown/ArrowUp oeffnet und fokussiert den ersten Sub-Link
+            // (Tastatur-Navigation ohne Hover).
+            trigger.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setOpen(item, true);
+                    var links = item.querySelectorAll('.nav-submenu a');
+                    if (links.length) links[0].focus();
+                }
+            });
+
+            // Touch: erster Tap oeffnet das Panel (kein Seitenwechsel),
+            // zweiter Tap folgt dem Link.
+            trigger.addEventListener('click', function (e) {
+                if (canHover) return;
+                if (!item.hasAttribute('data-open')) {
+                    e.preventDefault();
+                    setOpen(item, true);
+                } else {
+                    setOpen(item, false);
+                }
+            });
+        }
+
+        // Klick auf einen Sub-Link schliesst das Panel (Navigation folgt).
+        item.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('.nav-submenu a')) {
+                setOpen(item, false);
+            }
+        });
+    });
+
+    // Klick ausserhalb schliesst offene Panels.
+    document.addEventListener('click', function (e) {
+        Array.prototype.forEach.call(items, function (item) {
+            if (item.hasAttribute('data-open') && !item.contains(e.target)) {
+                setOpen(item, false);
+            }
+        });
+    });
+})();
+</script>
+
+<style>
+    /* Hover-Panel: linksbuendig unter dem Trigger. position:relative am <li>
+       ist der Bezugspunkt. z-index 120 liegt ueber .site-head-center (Logo),
+       aber innerhalb des Stacking-Kontexts von .site-head-left. */
+    .nav-has-menu {
+        position: relative;
+    }
+
+    /* Papier-Optik: exakt dieselbe Textur wie der Filter-Drawer (Radial-
+       Schimmer + Linear) und die Karteikarten der Seite — weiche Ecken, feiner
+       Rand, weicher Schatten. */
+    .nav-submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 120;
+        width: max-content;
+        /* lists.css setzt ul { max-width: 100% } — das wuerde das Panel auf
+           die Breite des schmalen <li> (Containing Block) klemmen. Aufheben,
+           damit max-content greift (Fenster schmiegt sich an den Text). */
+        max-width: none;
+        margin: 0;
+        padding: 0.6rem 0.2rem;
+        list-style: none;
+        background:
+            radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
+            linear-gradient(180deg, #FBF9F4, #F5F2EB);
+        border: 1px solid #E0E0E0;
+        border-radius: 0.9rem;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+        opacity: 0;
+        visibility: hidden;
+        transform-origin: top center;
+        transform: translateY(-8px) scaleY(0.9);
+        transition: opacity .18s ease, transform .22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear .22s;
+    }
+
+    .nav-submenu li {
+        margin: 0;
+        padding: 0;
+        /* Einzeln eingeflogen (Stagger unten): Start versetzt, unsichtbar. */
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity .16s ease, transform .16s ease;
+    }
+
+    /* Spezifischer als .site-head-left a, damit die grossen Header-Styles
+       (1.8rem, opacity 0.6, small-caps) den Panel-Link nicht uebersteuern. */
+    .nav-has-menu .nav-submenu a {
+        display: block;
+        padding: 0.7rem 1.5rem;
+        white-space: nowrap;
+        font-family: var(--font-sans-serif);
+        font-size: 1.6rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        font-variant: normal;
+        color: var(--color-base);
+        /* .site-head-left a setzt opacity 0.6 — fuer die Submenu-Links auf
+           volle Deckkraft zurueck (kein Dimmen, kein Petrol-/Strich-Leak). */
+        opacity: 1;
+        border-radius: 0.6rem;
+        transition: color .15s ease, background .15s ease;
+    }
+
+    /* Staerkeres Hover-Feedback: Petrol-Text + dezenter Petrol-Schleier. */
+    .nav-has-menu .nav-submenu a:hover,
+    .nav-has-menu .nav-submenu a:focus-visible {
+        color: var(--color-primary);
+        background: rgba(74, 154, 154, 0.12);
+    }
+
+    /* Oeffnen: Panel drop-in (von oben wachsend) + Items einzeln sichtbar.
+       :hover/:focus-within (Desktop-Fallback) und [data-open] (JS/Touch). */
+    .nav-has-menu:hover .nav-submenu,
+    .nav-has-menu:focus-within .nav-submenu,
+    .nav-has-menu[data-open] .nav-submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scaleY(1);
+        transition: opacity .18s ease, transform .22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-has-menu:hover .nav-submenu li,
+    .nav-has-menu:focus-within .nav-submenu li,
+    .nav-has-menu[data-open] .nav-submenu li {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Stagger: Items fliegen nacheinander ein (data-open wird von JS auf
+       Hover/Fokus/Touch gesetzt). Kleine, gekappte Gesamtverzoegerung. */
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(1) { transition-delay: 30ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(2) { transition-delay: 60ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(3) { transition-delay: 90ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(4) { transition-delay: 120ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(5) { transition-delay: 150ms; }
+
+    /* Mobil: keine Panels — Sublisten eingerueckt im Burger-Menue sichtbar.
+       Bricht exakt dort um, wo das Fullscreen-Menue aktiv wird (1150px in
+       layout.css), sonst bleiben Panels im 741–1150px-Fenster als schwebende
+       absolute Elemente haengen (Tablet-Hochformat). */
+    @media (max-width: 1150px) {
+        .nav-submenu {
+            position: static;
+            width: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+            border: 0;
+            padding: 0 0 0.4rem 1rem;
+            background: transparent;
+        }
+        .nav-submenu li {
+            opacity: 1;
+            transform: none;
+        }
+        .nav-has-menu .nav-submenu a {
+            padding: 0.35rem 1rem;
+            font-size: 1.4rem;
+            border-radius: 0.4rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav-submenu,
+        .nav-submenu li {
+            transition: none;
+        }
+    }
+</style>
