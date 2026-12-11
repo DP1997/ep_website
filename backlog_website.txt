@@ -7,11 +7,7 @@ STATUS-REGISTRY (maschinenlesbar — Orchestrator A arbeitet mit dieser Liste)
 Format: ID | Status: offen | in_progress | fertig | wartet
 
 OFFEN (ohne Input erledigbar):
-B3.2a  | Status: offen
 A2.11  | Status: in_progress
-A2.12  | Status: offen
-B1.3   | Status: offen
-A3.8   | Status: offen
 A3.9   | Status: offen
 B2.11a | Status: offen
 DEV-11 | Status: offen
@@ -30,7 +26,7 @@ B2.3   | Status: wartet
 B2.4   | Status: wartet
 B2.10  | Status: wartet
 
-Überlappungen: B3.2a = A2.12 (Paramente); B2.12a = B2.12 (Durchbruch,
+Überlappungen: B3.2 enthält A2.12 (Paramente); B2.12a = B2.12 (Durchbruch,
 technischer Teil — erledigt, offen bleibt nur der Text). A2.9 ist in A1.7
 aufgegangen (Impuls/Uniklinik Mainz).
 
@@ -115,23 +111,12 @@ Seiten & Features:
 OFFEN — OHNE INPUT (technisch erledigbar)
 =================================================
 
-- B3.2a) Lot: Blick in den Gesamtkirchenraum + eigener Abschnitt "textile
-  Gestaltung" mit allen Paramenten-Entwürfen.
-  (ANMERKUNG: lot/2–4.jpg vorhanden; Paramenten-Abschnitt fehlt. Text-Teil
-  separat unter WARTET. Koordiniert mit A2.12.)
-
 - A2.11) Ernte + Dornenkrone: zu einer Werkseite zusammenlegen (gleicher Ort:
   Martin-Niemöller-Haus, Rüsselsheim; Ernte 1994/95, Dornenkrone 2000).
   Vorschlag: eine Seite mit zwei Abschnitten, chronologisch Ernte zuerst,
   darunter Dornenkrone — je eigener Titel/Meta und eigenes Bildraster;
   Basis- und dim-Variante analog. Alternative (Bilder in einen Ordner mit
   fortlaufenden Indizes) spart Code, verliert aber die zwei Werktexte.
-
-- A2.12) Paramente: Extra Feld ergänzen (thematisch zu B3.2a).
-
-- B1.3) Referenzliste: Unter "Werke" einsortieren.
-
-- A3.8) Referenzen-Übersicht: Tabellarisch UND chronologisch darstellen.
 
 - A3.9 + B1.2) Erste Seite: Porträtfoto + Philosophie/künstlerische Position
   kombinieren. (ANMERKUNG: Statement existiert bereits auf index.astro und
@@ -148,7 +133,11 @@ OFFEN — OHNE INPUT (technisch erledigbar)
 
 - DEV-1) Mobile-Paradigma implementieren (gesamte Site mobil optimieren).
 
-- DEV-5) Textbasierte Referenzliste der KAB-Projekte.
+- DEV-5 + B1.3 + A3.8) Referenzliste der KAB-Projekte, textbasiert:
+  tabellarisch UND chronologisch (Jahr, Ort, Titel, Auftraggeber), unter
+  "Werke" verlinkt und idealerweise als Download (PDF/Print) verfügbar.
+  (OFFEN: Platzierung — siehe Empfehlung im Chat; der Abschnitt
+  "Kunst am Bau – Referenzen" in bio.astro ist bereits die Liste.)
 
 - DEV-12) Karte (Map): Werke geografisch aufarbeiten. Marker an den Orten der
   Kunst-am-Bau-Projekte; Hover zeigt die Werk-Karteikarte wie in der
@@ -176,8 +165,10 @@ OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
 - B2.12) Durchbruch: Neuformulierung des Textes nötig. (Fensterabfolge B2.12a
   erledigt.)
 
-- B3.2) Lot: Neuformulierung des Textes nötig. (Technischer Teil
-  Paramenten-Abschnitt separat unter B3.2a.)
+- B3.2) Lot (inkl. A2.12 Paramente): Neuformulierung des Textes nötig.
+  Der technische Teil ist unabhängig davon machbar: Blick in den
+  Gesamtkirchenraum + eigener Abschnitt "textile Gestaltung" mit allen
+  Paramenten-Entwürfen (lot/2–4.jpg vorhanden).
 
 - A1.8) Atem: Neuformulierung von Titel und Beschreibung nötig. (client t.b.d.)
 
@@ -191,7 +182,7 @@ OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
 HINWEISE
 =================================================
 
-- B3.2a = A2.12 (Paramente) — zusammen erledigen.
 - B2.12a = B2.12 (Durchbruch) — technischer Teil erledigt; offen nur noch Text.
-- B3.2a = B3.2 (Lot) — technischer Teil unabhängig vom Text machbar.
+- B3.2 (Lot) = Text + technischer Paramenten-Abschnitt — der technische Teil
+  ist unabhängig vom Text machbar.
 - Alle WARTET-Punkte: nicht anfassen, bis Künstlerin-Input vorliegt.
