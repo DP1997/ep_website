@@ -145,6 +145,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         <span class="filter-anchor-ripple" aria-hidden="true">
           <span class="filter-anchor-ripple-wave"></span>
         </span>
+        <span class="filter-anchor-hole" aria-hidden="true"></span>
         <span class="filter-anchor-label">
           <span class="filter-anchor-label-text">Filter</span>
         </span>
@@ -1233,37 +1234,21 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     width: 36px;
     min-height: 150px;
     padding: 3rem 0.4rem;
-    /* Papier-Textur: exakt derselbe Gradient wie der Drawer (Radial-Schimmer
-       + Linear), background-attachment: fixed → an der Fuge zeigen Anker und
-       Drawer dieselbe Farbhöhe. Der Anker ist Teil des Papiers, kein separates
-       Stück. */
-    background:
-      radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
-      linear-gradient(180deg, #FBF9F4, #F5F2EB);
-    background-attachment: fixed;
-    border: 1px solid #d9d4c6;
-    border-right: 1px solid #d9d4c6;
-    /* Linke Kante liegt an der Drawer-Rechenkante an — keine eigene Border,
-       sonst entsteht an der Fuge ein doppelter grauer Strich. */
-    border-left: 0;
-    /* 1px Überlappung: der Anker schiebt sich über die Drawer-Border, damit
-       an der Fuge keine Linie sichtbar bleibt. */
+    /* Der Button selbst ist transparent und NICHT beschnitten. Die sichtbare
+       Karte liegt in ::before (geschnitten). So bleibt der Ripple (Kind des
+       Buttons) unbeschitten und ragt rechts ueber die Kante hinaus. */
+    background: none;
+    border: 0;
+    /* 1px Ueberlappung an der Fuge (kein doppelter Strich). */
     margin-left: -1px;
-    border-radius: 0 0.7rem 0.7rem 0;
-    /* Unten-rechts angeschnittene Ecke — spitzer/dominater als im ersten Wurf. */
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
-    /* Klare Kante statt weichem Schatten; nur ein feiner Lichtreflex oben. */
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     /* Basis dunkel (wie profan/sakral); der Schriftzug selbst ist petrol. */
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif);
     cursor: pointer;
-    /* Anker folgt der Fuge per transform (translateX) — dieselbe
-       Animations-Property wie der Drawer (transform), beide GPU-beschleunigt
-       und frame-synchron → keine Lücke beim Herausziehen. */
+    /* Anker folgt der Fuge per transform (translateX) — synchron mit dem Drawer. */
     transform: translateY(-50%) translateX(var(--seam));
-    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.3s ease;
-    /* Ripple-Container: Wellen an der rechten Außenseite des Tabs. */
+    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    /* Ripple darf ueber die rechte Kante hinaus sichtbar sein. */
     overflow: visible;
     /* Doppeltipp-Zoom vermeiden; pan-y erlaubt vertikales Scrollen, blockt
        aber pan-x, damit der horizontale Touch-Drag am Anker nicht als
@@ -1271,9 +1256,35 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     touch-action: pan-y;
   }
 
-  /* Gestanztes Griffloch oben (Karteikarten-Metapher). */
+  /* Die sichtbare Karteikarte: Papier (fixed -> deckungsgleich mit dem Drawer
+     an der Fuge), Petrol-Kante unten, klare Kante, unten-rechts angeschnitten.
+     Liegt hinter dem Inhalt (negative z-index); wird von der clip-path
+     beschnitten — der Ripple (Kind des Buttons) nicht. */
   .filter-anchor::before {
     content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(180deg, #58abab, #3f8a8a),
+      radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
+      linear-gradient(180deg, #FBF9F4, #F5F2EB);
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: bottom left, center, center;
+    background-size: 100% 6px, auto, auto;
+    background-attachment: scroll, fixed, fixed;
+    border: 1px solid #d9d4c6;
+    border-left: 0;
+    border-bottom: 0;
+    border-radius: 0 0.7rem 0.7rem 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+  }
+
+  /* Gestanztes Griffloch oben (Karteikarten-Metapher). */
+  .filter-anchor-hole {
     position: absolute;
     top: 1.2rem;
     left: 50%;
@@ -1284,32 +1295,16 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     background: radial-gradient(circle at 38% 34%, #f0eada, #c8c0ad);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
     pointer-events: none;
+    z-index: 1;
   }
 
-  /* Schmale Petrol-Kante unten. */
-  .filter-anchor::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 1px;
-    bottom: 0;
-    height: 6px;
-    background: linear-gradient(180deg, #58abab, #3f8a8a);
-    /* Links eckig (buendig an der Fuge/Drawer-Aussenkante); rechts formt die
-       angeschnittene Ecke des Ankers den Abschluss. */
-    border-radius: 0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    pointer-events: none;
-  }
-
-  .filter-anchor:hover {
+  .filter-anchor:hover::before {
     border-color: #bfb9a7;
   }
 
   .filter-anchor:focus-visible {
-    /* clip-path schneidet einen aussen liegenden Ring ab -> nach innen legen. */
     outline: 2px solid var(--color-primary);
-    outline-offset: -3px;
+    outline-offset: 3px;
   }
 
   .filter-anchor-label {
