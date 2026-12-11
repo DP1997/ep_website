@@ -13,6 +13,7 @@ DEV-1  | Status: offen
 DEV-5  | Status: offen
 DEV-12 | Status: offen
 DEV-13 | Status: offen
+DEV-14 | Status: offen
 
 WARTET (auf Künstlerin-Text):
 A1.6   | Status: wartet
@@ -154,6 +155,12 @@ OFFEN — OHNE INPUT (technisch erledigbar)
   Empfehlung mit Begründung liefern. Keine Änderung der Inhalte/Struktur.
   (Betrifft die Familien-Tokens: EB Garamond + League Spartan in
   `src/styles/vars.css` und die Rollen-Tokens in `work-contract.css`.)
+
+- DEV-14) Werk-Detailansichten (alle Kunst-am-Bau-Projekte und Projektstudien):
+  Bilder sollen **keine abgerundeten Ecken** mehr haben, sondern scharfkantig
+  (normal rechteckig, `border-radius: 0`). Betrifft die Bildrahmen in
+  `WorkBody`/`WorkLightbox`, die Projektstudien-Seiten (`projektstudien.css`)
+  und `FWLayout`; Karten/Thumbnails in den Übersichten bleiben unverändert.
 
 =================================================
 OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)

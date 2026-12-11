@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { Image } from 'astro:assets';
+import { lightboxSrc as makeLightboxSrc } from '../lib/lightbox-src';
 import { getCollection } from 'astro:content';
 import { compareWorks } from '../lib/sort';
 
@@ -54,6 +55,8 @@ const prevImg = prevWork ? getSingleImage(prevWork.data.image_dir) : null;
 const nextImg = nextWork ? getSingleImage(nextWork.data.image_dir) : null;
 
 const img = getSingleImage(frontmatter.image_dir);
+// Lightbox als grosse WebP-Rendition statt Roh-JPG (Deploy-Groesse).
+const lightboxUrl = img ? await makeLightboxSrc(img) : '';
 ---
 
 <BaseLayout>
@@ -244,7 +247,7 @@ const img = getSingleImage(frontmatter.image_dir);
       </button>
     </dialog>
 
-    <script define:vars={{ lightboxSrc: img?.src ?? '', lightboxAlt: frontmatter.title }}>
+    <script define:vars={{ lightboxSrc: lightboxUrl, lightboxAlt: frontmatter.title }}>
       // Lightbox: Klick auf das Werk-Bild öffnet die Gesamtansicht in voller
       // Viewport-Größe (eine Kante bündig). Schließen per Klick auf den
       // Schließen-Knopf, den Backdrop oder Escape (natives <dialog>).

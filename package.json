@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/prune-unreferenced-assets.mjs",
     "preview": "astro preview",
     "astro": "astro",
       "audit:optimization": "node scripts/optimization-audit.mjs",

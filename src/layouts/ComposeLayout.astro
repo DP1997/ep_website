@@ -6,6 +6,7 @@ import WorkLightbox from '../components/WorkLightbox.astro';
 import WorkMetaScript from '../components/WorkMetaScript.astro';
 import { getCollection, render } from 'astro:content';
 import { collectWorkImages } from '../lib/work-images';
+import { lightboxSrc } from '../lib/lightbox-src';
 import { computeWorkMetrics } from '../lib/work-layout';
 import type { ImageMetadata } from 'astro';
 
@@ -77,13 +78,16 @@ const sections = baseSections.map((s) => {
 });
 
 // Lightbox: Union aller Abschnitte (Hero + Galerie je Abschnitt, in Reihenfolge).
-const lightboxData = baseSections.flatMap((s) => [
-  ...(s.heroImg ? [{ src: s.heroImg.src, alt: s.entry.data.title }] : []),
+const lightboxData = await Promise.all(baseSections.flatMap((s) => [
+  ...(s.heroImg ? [{ img: s.heroImg, alt: s.entry.data.title }] : []),
   ...s.gallery.map((g) => ({
-    src: g.img.src,
+    img: g.img,
     alt: `${s.entry.data.title} — Bild ${g.index}`
   }))
-]);
+]).map(async (item) => ({
+  src: await lightboxSrc(item.img),
+  alt: item.alt
+})));
 ---
 
 <BaseLayout>

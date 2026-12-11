@@ -5,6 +5,7 @@ import WorkNav from '../components/WorkNav.astro';
 import WorkLightbox from '../components/WorkLightbox.astro';
 import WorkMetaScript from '../components/WorkMetaScript.astro';
 import { collectWorkImages } from '../lib/work-images';
+import { lightboxSrc } from '../lib/lightbox-src';
 
 interface Props {
   frontmatter: {
@@ -40,10 +41,10 @@ const lightboxImages = [
     alt: `${frontmatter.title} — Bild ${g.index}`
   }))
 ];
-const lightboxData = lightboxImages.map((item) => ({
-  src: item.img.src,
+const lightboxData = await Promise.all(lightboxImages.map(async (item) => ({
+  src: await lightboxSrc(item.img),
   alt: item.alt
-}));
+})));
 ---
 
 <BaseLayout>
