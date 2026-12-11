@@ -1622,6 +1622,10 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     color: var(--color-bg) !important;
     font-family: var(--font-sans-serif);
     font-size: 1.24rem;
+    /* Normale Schreibweise wie die Chips im Drawer (kein globaler
+       button-small-caps) -> "Gefiltert nach"-Chips synchron. */
+    text-transform: none !important;
+    font-variant: normal !important;
     height: auto;
     line-height: 1.4;
     cursor: pointer;
@@ -1717,9 +1721,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     box-shadow: none !important;
     color: var(--color-base) !important;
     font-family: var(--font-sans-serif) !important;
-    /* Groesse wie die Unterabschnitts-Titel "profan/sakral"
-       (.bio-section-subtitle) -> gut lesbar bei 100 % Zoom. */
-    font-size: clamp(1.3rem, 2vw, 1.7rem) !important;
+    /* Eine Stufe kleiner als die Unterabschnitts-Titel (profan/sakral),
+       bleibt gut lesbar. */
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem) !important;
     font-weight: 400;
     letter-spacing: 0.02em;
     /* Normale Schreibweise (kein small-caps/uppercase wie der globale
