@@ -145,7 +145,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         <span class="filter-anchor-ripple" aria-hidden="true">
           <span class="filter-anchor-ripple-wave"></span>
         </span>
+        <span class="filter-anchor-card" aria-hidden="true"></span>
         <span class="filter-anchor-hole" aria-hidden="true"></span>
+        <span class="filter-anchor-accent" aria-hidden="true"></span>
         <span class="filter-anchor-label">
           <span class="filter-anchor-label-text">Filter</span>
         </span>
@@ -1256,27 +1258,23 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     touch-action: pan-y;
   }
 
-  /* Die sichtbare Karteikarte: Papier (fixed -> deckungsgleich mit dem Drawer
-     an der Fuge), Petrol-Kante unten, klare Kante, unten-rechts angeschnitten.
-     Liegt hinter dem Inhalt (negative z-index); wird von der clip-path
-     beschnitten — der Ripple (Kind des Buttons) nicht. */
-  .filter-anchor::before {
-    content: "";
+  /* Die sichtbare Karte liegt in einem eigenen Kind (.filter-anchor-card),
+     damit Button (Ripple) unbeschitten bleibt. Oben rechts bewusst SCHARF
+     (90°): gerundete/abgeschraegte Kanten erzeugen im Browser einen
+     petrolfarbenen Subpixel-Farbfringe; rechte Winkel nicht. Unten rechts
+     der grosse Anschnitt. */
+  .filter-anchor-card {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image:
-      linear-gradient(180deg, #58abab, #3f8a8a),
+    /* Papier (fixed -> deckungsgleich mit dem Drawer an der Fuge). */
+    background:
       radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
       linear-gradient(180deg, #FBF9F4, #F5F2EB);
-    background-repeat: no-repeat, no-repeat, no-repeat;
-    background-position: bottom left, center, center;
-    background-size: 100% 6px, auto, auto;
-    background-attachment: scroll, fixed, fixed;
+    background-attachment: fixed;
     border: 1px solid #d9d4c6;
     border-left: 0;
     border-bottom: 0;
-    border-radius: 0 0.7rem 0.7rem 0;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     pointer-events: none;
@@ -1298,7 +1296,21 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     z-index: 1;
   }
 
-  .filter-anchor:hover::before {
+  /* Petrol-Kante unten. Rechts folgt sie exakt der angeschnittenen Ecke
+     (eigener clip-path), links eckig/buendig an der Fuge. */
+  .filter-anchor-accent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: linear-gradient(180deg, #58abab, #3f8a8a);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, calc(100% - 18px) 100%, 0 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+  }
+
+  .filter-anchor:hover .filter-anchor-card {
     border-color: #bfb9a7;
   }
 
