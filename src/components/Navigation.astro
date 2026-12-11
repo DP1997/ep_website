@@ -8,8 +8,9 @@ const rel = (path.startsWith(BASE_URL) ? path.slice(BASE_URL.length) : path).rep
 const seg = rel.split('/')[0];
 const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
 
-// Hover-Panel-Inhalte je Hauptpunkt. Der Hash zeigt auf eine Sektions-ID der
-// jeweiligen Zielseite (work/bio/impressum).
+// Hover-Panel-Inhalte je Hauptpunkt (nur WERKE und BIOGRAPHIE — KONTAKT
+// bleibt ein einfacher Link, die Impressum-Abschnitte stehen ohnehin direkt
+// untereinander). Der Hash zeigt auf eine Sektions-ID der Zielseite.
 const menus: Record<string, { label: string; hash: string }[]> = {
   work: [
     { label: 'Kunst am Bau – profan', hash: 'profan' },
@@ -24,13 +25,6 @@ const menus: Record<string, { label: string; hash: string }[]> = {
     { label: 'Mitglied u.a.', hash: 'mitglied' },
     { label: 'Kunst am Bau – Referenzen', hash: 'referenzen' },
     { label: 'Ausstellungen u.a.', hash: 'ausstellungen' }
-  ],
-  impressum: [
-    { label: 'Angaben gem. § 5 DDG', hash: 'angaben' },
-    { label: 'Kontakt', hash: 'kontakt' },
-    { label: 'Haftung für Inhalte', hash: 'haftung-inhalte' },
-    { label: 'Haftung für Links', hash: 'haftung-links' },
-    { label: 'Urheberrecht', hash: 'urheberrecht' }
   ]
 };
 ---
@@ -60,15 +54,8 @@ const menus: Record<string, { label: string; hash: string }[]> = {
                 ))}
             </ul>
         </li>
-        <li class={`nav-home nav-has-menu ${is('impressum')}`.trim()}>
-            <a href={`${BASE_URL}impressum`} class="nav-trigger"
-               aria-expanded="false" aria-controls="nav-menu-impressum"
-               aria-current={seg === 'impressum' ? 'page' : undefined}>KONTAKT</a>
-            <ul class="nav-submenu" id="nav-menu-impressum">
-                {menus.impressum.map((m) => (
-                    <li><a href={`${BASE_URL}impressum#${m.hash}`}>{m.label}</a></li>
-                ))}
-            </ul>
+        <li class={`nav-home ${is('impressum')}`.trim()}>
+            <a href={`${BASE_URL}impressum`} aria-current={seg === 'impressum' ? 'page' : undefined}>KONTAKT</a>
         </li>
     </ul>
 </div>
@@ -77,7 +64,8 @@ const menus: Record<string, { label: string; hash: string }[]> = {
 (function () {
     var items = document.querySelectorAll('.nav-has-menu');
     if (!items.length) return;
-    // Hover-faehige Geraete (Desktop) oeffnen per CSS (:hover/:focus-within).
+    // Hover-faehige Geraete (Desktop) oeffnen per CSS (:hover/:focus-within)
+    // UND setzen data-open (fuer aria-expanded, Escape und den Stagger).
     // Touch (hover: none) braucht den Tap-Toggle ueber data-open.
     var canHover = window.matchMedia('(hover: hover)').matches;
 
@@ -107,8 +95,7 @@ const menus: Record<string, { label: string; hash: string }[]> = {
         }
 
         // Hover + Tastatur-Fokus nur auf hover-faehigen Geraeten (Desktop):
-        // data-open spiegelt den Zustand fuer aria-expanded und Escape. Auf
-        // Touch wuerden pointerenter/focusin beim Tap vor dem click feuern
+        // Auf Touch wuerden pointerenter/focusin beim Tap vor dem click feuern
         // und den "erster Tap oeffnet"-Toggle zerstoeren — deshalb nur hier.
         if (canHover) {
             item.addEventListener('pointerenter', open);
@@ -179,68 +166,92 @@ const menus: Record<string, { label: string; hash: string }[]> = {
         position: relative;
     }
 
+    /* Papier-Optik: exakt dieselbe Textur wie der Filter-Drawer (Radial-
+       Schimmer + Linear) und die Karteikarten der Seite — weiche Ecken, feiner
+       Rand, weicher Schatten. */
     .nav-submenu {
         position: absolute;
         top: 100%;
         left: 0;
         z-index: 120;
-        min-width: 240px;
+        width: max-content;
+        /* lists.css setzt ul { max-width: 100% } — das wuerde das Panel auf
+           die Breite des schmalen <li> (Containing Block) klemmen. Aufheben,
+           damit max-content greift (Fenster schmiegt sich an den Text). */
+        max-width: none;
         margin: 0;
-        padding: 0.5rem 0;
+        padding: 0.6rem 0.2rem;
         list-style: none;
-        background: #FBF9F4;
+        background:
+            radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, 0.55), transparent 55%),
+            linear-gradient(180deg, #FBF9F4, #F5F2EB);
         border: 1px solid #E0E0E0;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        border-radius: 0.9rem;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-4px);
-        transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s;
+        transform-origin: top center;
+        transform: translateY(-8px) scaleY(0.9);
+        transition: opacity .18s ease, transform .22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear .22s;
     }
 
     .nav-submenu li {
         margin: 0;
         padding: 0;
+        /* Einzeln eingeflogen (Stagger unten): Start versetzt, unsichtbar. */
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity .16s ease, transform .16s ease;
     }
 
     /* Spezifischer als .site-head-left a, damit die grossen Header-Styles
-       (1.8rem, opacity 0.6) den Panel-Link nicht uebersteuern. */
+       (1.8rem, opacity 0.6, small-caps) den Panel-Link nicht uebersteuern. */
     .nav-has-menu .nav-submenu a {
         display: block;
-        padding: 0.6rem 1rem;
+        padding: 0.7rem 1.5rem;
         white-space: nowrap;
         font-family: var(--font-sans-serif);
-        font-size: 1.15rem;
-        letter-spacing: 0;
+        font-size: 1.6rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
         text-transform: none;
         font-variant: normal;
-        font-weight: 400;
-        opacity: 0.8;
         color: var(--color-base);
+        border-radius: 0.6rem;
+        transition: color .15s ease, background .15s ease;
     }
 
+    /* Staerkeres Hover-Feedback: Petrol-Text + dezenter Petrol-Schleier. */
     .nav-has-menu .nav-submenu a:hover,
     .nav-has-menu .nav-submenu a:focus-visible {
-        opacity: 1;
+        color: var(--color-primary);
+        background: rgba(74, 154, 154, 0.12);
     }
 
-    /* Hover/focus oeffnet (nur auf hover-faehigen Geraeten). data-open deckt
-       den Touch-Tap ab und gilt auf allen Geraeten. */
-    @media (hover: hover) {
-        .nav-has-menu:hover .nav-submenu,
-        .nav-has-menu:focus-within .nav-submenu,
-        .nav-has-menu[data-open] .nav-submenu {
-            opacity: 1;
-            visibility: visible;
-            transform: none;
-            transition: opacity .14s ease, transform .14s ease;
-        }
-    }
-
+    /* Oeffnen: Panel drop-in (von oben wachsend) + Items einzeln sichtbar.
+       :hover/:focus-within (Desktop-Fallback) und [data-open] (JS/Touch). */
+    .nav-has-menu:hover .nav-submenu,
+    .nav-has-menu:focus-within .nav-submenu,
     .nav-has-menu[data-open] .nav-submenu {
         opacity: 1;
         visibility: visible;
+        transform: translateY(0) scaleY(1);
+        transition: opacity .18s ease, transform .22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-has-menu:hover .nav-submenu li,
+    .nav-has-menu:focus-within .nav-submenu li,
+    .nav-has-menu[data-open] .nav-submenu li {
+        opacity: 1;
         transform: none;
     }
+
+    /* Stagger: Items fliegen nacheinander ein (data-open wird von JS auf
+       Hover/Fokus/Touch gesetzt). Kleine, gekappte Gesamtverzoegerung. */
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(1) { transition-delay: 30ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(2) { transition-delay: 60ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(3) { transition-delay: 90ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(4) { transition-delay: 120ms; }
+    .nav-has-menu[data-open] .nav-submenu li:nth-child(5) { transition-delay: 150ms; }
 
     /* Mobil: keine Panels — Sublisten eingerueckt im Burger-Menue sichtbar.
        Bricht exakt dort um, wo das Fullscreen-Menue aktiv wird (1150px in
@@ -249,6 +260,7 @@ const menus: Record<string, { label: string; hash: string }[]> = {
     @media (max-width: 1150px) {
         .nav-submenu {
             position: static;
+            width: auto;
             opacity: 1;
             visibility: visible;
             transform: none;
@@ -257,14 +269,20 @@ const menus: Record<string, { label: string; hash: string }[]> = {
             padding: 0 0 0.4rem 1rem;
             background: transparent;
         }
+        .nav-submenu li {
+            opacity: 1;
+            transform: none;
+        }
         .nav-has-menu .nav-submenu a {
             padding: 0.35rem 1rem;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
+            border-radius: 0.4rem;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .nav-submenu {
+        .nav-submenu,
+        .nav-submenu li {
             transition: none;
         }
     }
