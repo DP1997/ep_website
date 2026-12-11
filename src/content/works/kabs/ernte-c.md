@@ -11,6 +11,7 @@ canonical: K3
 variant_of: 'ernte'
 layout_mode: 'k3'
 copy_align: bottom
+hidden: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

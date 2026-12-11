@@ -1,8 +1,8 @@
 ---
 title: 'Ernte / Dornenkrone'
 location: 'Martin-Niemöller-Haus, Rüsselsheim'
-description: 'Glasgestaltung (1994/95) und textile Wandgestaltung (2000)'
-short: 'Glas und Textil'
+description: 'Fenstergestaltung und textile Wandgestaltung'
+short: 'Fenstergestaltung und textile Wandgestaltung'
 date: "1994–2000"
 client: 'Evangelische Kirche Hessen-Nassau'
 image_layout: "1-3"

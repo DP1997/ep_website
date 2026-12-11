@@ -6,6 +6,7 @@ import WorkLightbox from '../components/WorkLightbox.astro';
 import WorkMetaScript from '../components/WorkMetaScript.astro';
 import { getCollection, render } from 'astro:content';
 import { collectWorkImages } from '../lib/work-images';
+import { computeWorkMetrics } from '../lib/work-layout';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -30,6 +31,9 @@ interface Props {
 
 const { frontmatter, category, slug } = Astro.props;
 const composeSlugs = frontmatter.compose ?? [];
+// K3-Kombiseite: K3 nutzt die historische 82vw-Blattbreite (globales CSS,
+// !important). Damit beide Abschnitte gleich breit sind, alle auf 82vw zwingen.
+const isK3 = frontmatter.canonical === 'K3';
 
 // Quell-Einträge finden (id endet auf /<slug>) und je Abschnitt rendern.
 const allWorks = await getCollection('works');
@@ -39,29 +43,41 @@ type Section = {
   Content: any;
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
+  srcSlug: string;
+  srcCategory: string;
+  fitAR: number;
   offset: number;
 };
 
-const sections = await Promise.all(composeSlugs.map(async (cs) => {
+const found = await Promise.all(composeSlugs.map(async (cs) => {
   const entry = allWorks.find((w) => w.id.endsWith(`/${cs}`));
   if (!entry) return null;
   const { Content } = await render(entry);
   const { heroImg, gallery } = collectWorkImages(entry.data.image_dir, entry.data.exclude_images);
-  return { entry, Content, heroImg, gallery, offset: 0 } as Section;
+  const srcSlug = entry.id.split('/').pop() as string;
+  const srcCategory = entry.id.split('/')[0];
+  // fit-ar je Abschnitt aus derselben Quelle wie die Einzelseite.
+  const fitAR = computeWorkMetrics({ frontmatter: entry.data, heroImg, gallery, slug: srcSlug }).fitAR;
+  return { entry, Content, heroImg, gallery, srcSlug, srcCategory, fitAR, offset: 0 } as Section;
 }));
 
-const validSections = sections.filter((s): s is Section => s !== null);
+const baseSections = found.filter((s): s is Section => s !== null);
+
+// Gemeinsamer fit-ar = kleinster aller Abschnitte → alle gleich breit.
+const commonFitAR = baseSections.length
+  ? Math.min(...baseSections.map((s) => s.fitAR))
+  : undefined;
 
 // lightboxOffset je Abschnitt: kumulative Bildanzahl der vorherigen Abschnitte.
 let acc = 0;
-const orderedSections = validSections.map((s) => {
+const sections = baseSections.map((s) => {
   const offset = acc;
   acc += (s.heroImg ? 1 : 0) + s.gallery.length;
   return { ...s, offset };
 });
 
 // Lightbox: Union aller Abschnitte (Hero + Galerie je Abschnitt, in Reihenfolge).
-const lightboxData = validSections.flatMap((s) => [
+const lightboxData = baseSections.flatMap((s) => [
   ...(s.heroImg ? [{ src: s.heroImg.src, alt: s.entry.data.title }] : []),
   ...s.gallery.map((g) => ({
     src: g.img.src,
@@ -71,26 +87,29 @@ const lightboxData = validSections.flatMap((s) => [
 ---
 
 <BaseLayout>
-  {orderedSections.map((s, i) => {
-    const Content = s.Content;
-    const srcSlug = s.entry.id.split('/').pop();
-    const srcCategory = s.entry.id.split('/')[0];
-    return (
-      <section class="wc-compose__section">
-        <WorkBody
-          frontmatter={s.entry.data}
-          heroImg={s.heroImg}
-          gallery={s.gallery}
-          category={srcCategory}
-          slug={srcSlug}
-          heading={i === 0 ? 'h1' : 'h2'}
-          lightboxOffset={s.offset}
-        >
-          <Content />
-        </WorkBody>
-      </section>
-    );
-  })}
+  <div class:list={['wc-compose', isK3 && 'wc-compose--k3']}>
+    {sections.map((s, i) => {
+      const Content = s.Content;
+      // Jahr immer als Gesamt-Range der Kombiseite (Ernte 1994/95 + Dornenkrone 2000).
+      const sectionFrontmatter = { ...s.entry.data, date: frontmatter.date };
+      return (
+        <section class="wc-compose__section">
+          <WorkBody
+            frontmatter={sectionFrontmatter}
+            heroImg={s.heroImg}
+            gallery={s.gallery}
+            category={s.srcCategory}
+            slug={s.srcSlug}
+            heading={i === 0 ? 'h1' : 'h2'}
+            lightboxOffset={s.offset}
+            fitAROverride={commonFitAR}
+          >
+            <Content />
+          </WorkBody>
+        </section>
+      );
+    })}
+  </div>
   {category && slug && <WorkNav category={category} slug={slug} />}
   <WorkLightbox lightboxData={lightboxData} lightboxMax={frontmatter.lightbox_max !== false} />
   <WorkMetaScript />
@@ -101,5 +120,10 @@ const lightboxData = validSections.flatMap((s) => [
     margin-top: 1.5rem;
     border-top: 1px solid var(--color-border);
     padding-top: 1.5rem;
+  }
+  /* K3-Kombi: alle Abschnitte auf die historische 82vw-Blattbreite (gleich breit). */
+  .wc-compose--k3 :global(.wc) {
+    width: 82vw !important;
+    max-width: calc(100vw - 2 * (44px + 6vw)) !important;
   }
 </style>

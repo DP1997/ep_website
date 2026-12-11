@@ -3,8 +3,7 @@ import type { ImageMetadata } from 'astro';
 import WorkFigure from './WorkFigure.astro';
 import WorkCopy from './WorkCopy.astro';
 import WorkVariant from './WorkVariant.astro';
-import { aspect as arOf, groupRows, heroSidePlan, villaDimFractions } from '../lib/work-rows';
-import { getImage } from '../lib/work-images';
+import { computeWorkMetrics } from '../lib/work-layout';
 import '../styles/components/work-contract.css';
 
 interface Props {
@@ -30,29 +29,27 @@ interface Props {
   slug?: string;
   heading?: 'h1' | 'h2';
   lightboxOffset?: number;
+  /** Gemeinsamer fit-ar (Kombiseite: kleinster aller Abschnitte → gleiche Blattbreite). */
+  fitAROverride?: number;
 }
 
-const { frontmatter, heroImg, gallery, category, slug, heading = 'h1', lightboxOffset = 0 } = Astro.props;
-const dim = frontmatter.dim === true;
+const { frontmatter, heroImg, gallery, category, slug, heading = 'h1', lightboxOffset = 0, fitAROverride } = Astro.props;
 
-// Abgenommene Layouts: diese Seiten bleiben unverändert. Alle anderen
-// Seiten bekommen die neue Variante (Textzeile im Raster der Bildzeile).
-// Aus der OK-Liste sind die Seiten herausgenommen, die laut Künstlerin noch
-// kaputt waren: Villa Fluss (beide), Arche (beide), Regenwald-Dim,
-// Paragraph-Dim, Säulen-Dim, Marathon-Dim, Aufbruch-Dim, Glut-Dim.
-const KEEP_LAYOUT = new Set([
-  'schichtungen', 'maria', 'nimm', 'quell', 'glied', 'ernte', 'atem', 'lot',
-  'säulen', 'bademaxx', 'bildungsspirale', 'platine', 'regenwald',
-  'paragraph',
-  'dornenkrone-dim', 'schwelle-dim', 'ecce_homo-dim', 'himmelspforten-dim',
-  'himmelsband-dim', 'weite-dim', 'christophorus-dim',
-  'scribere-dim', 'impuls-dim', 'gleiten-dim'
-]);
-const keep = !frontmatter.layout_mode && KEEP_LAYOUT.has(`${slug ?? ''}${dim ? '-dim' : ''}`);
+// Layout-/Fit-Kennzahlen aus gemeinsamer Quelle (identisch zur Einzelseite).
+const layoutModeQuery = import.meta.env.DEV
+  ? new URL(Astro.request.url).searchParams.get('layout_mode')
+  : null;
+const metrics = computeWorkMetrics({ frontmatter, heroImg, gallery, slug, layoutModeQuery });
 
-const dir = frontmatter.image_dir;
+const {
+  dim, keep, heroAR, C, galleryAR, colsTemplate, heroSpan, copySpan,
+  stackTemplate, dimBand, isAufbruch, isBademaxx, isSaeulen, tallImg,
+} = metrics;
 
-// Lightbox: forlaufende Indizes. Hero = Offset, Galerie = Offset + Position
+// Kombiseite: gemeinsamer fit-ar erzwingt gleiche Blattbreite aller Abschnitte.
+const fitAR = fitAROverride ?? metrics.fitAR;
+
+// Lightbox: fortlaufende Indizes. Hero = Offset, Galerie = Offset + Position
 // (Position = Index-Reihenfolge aus collectWorkImages). lightboxOffset
 // verschiebt die Indizes eines Abschnitts hinter die vorherigen Abschnitte.
 const heroLb = lightboxOffset;
@@ -60,241 +57,6 @@ const heroLb = lightboxOffset;
 // Galerie direkt beim Offset. Deckungsgleich mit der Offset-Summe in
 // ComposeLayout (heroImg ? 1 : 0 + gallery.length).
 const galleryLb = gallery.map((g, i) => ({ ...g, lb: lightboxOffset + (heroImg ? 1 : 0) + i }));
-
-const C = gallery.length;
-const galleryAR = gallery.map((g) => arOf(g.img));
-const colsTemplate = galleryAR.map((a) => `${a}fr`).join(' ');
-const heroSpan = Math.max(1, Math.ceil(C / 2));
-const copySpan = Math.max(0, C - heroSpan);
-
-const heroAR = heroImg ? arOf(heroImg) : 1;
-
-// Die sechs Contract-Test-Werke behalten ihr Basis-Layout aus dem Preview
-// (Aufbruch: Band + Hero/Hochbild/Copy; Bademaxx: 5 gleiche Spalten;
-// Säulen: 3-Spalten-Strip mit deklariertem Hero-Crop).
-const isAufbruch = slug === 'aufbruch' || frontmatter.variant_of === 'aufbruch';
-const isBademaxx = slug === 'bademaxx' || frontmatter.variant_of === 'bademaxx';
-const isSaeulen = slug === 'säulen' || frontmatter.variant_of === 'säulen';
-const tallImg = isAufbruch ? (gallery[3]?.img ?? getImage(dir, 5)) : null;
-
-// Dim: 2-Spalten-Stack. Hauptspalte = Hero (spannt alle Detailzeilen),
-// Detailspalte = alle Bilder untereinander; Copy als eigene Zeile.
-// Spaltenbreiten werden so gelöst, dass Hero-Höhe = Summe der Detail-Höhen.
-const stackSumInv = gallery.reduce((s, g) => s + 1 / arOf(g.img), 0);
-const gapFrac = 0.015;
-// Spalten-Gap wird von der Blattbreite abgezogen, bevor die fr-Spalten
-// verteilt werden: g/(W-g). Die Zeilen-Gaps sind (C-1)*g.
-const colGapFrac = gapFrac / (1 - gapFrac);
-// Exakt: Hero-Höhe = Summe der Detailhöhen + (C-1) Gaps.
-// s = (1/heroAR - g/(W-g)*(C-1)) / (Σ1/ar_i + 1/heroAR)
-const stackExact = C >= 1
-  ? (1 / heroAR - colGapFrac * (C - 1)) / (stackSumInv + 1 / heroAR)
-  : 0;
-const stackSFrac = C >= 1 ? Math.max(0.12, Math.min(0.6, stackExact)) : 0;
-const stackMFrac = 1 - stackSFrac;
-// Sehr breiter Hero oder sehr breites Detail: Band-Ordnung statt Stack,
-// damit der Hero das größte Bild bleibt und nichts beschnitten wird.
-const dimBand =
-  heroAR >= 2.5 ||
-  (C === 1 && stackExact > 0.6) ||
-  stackExact < 0.12;
-const stackTemplate = `grid-template-columns: ${stackMFrac}fr ${stackSFrac}fr; grid-template-rows: repeat(${C}, auto) auto;`;
-
-// ---------------------------------------------------------------------------
-// Bild-Constraint (auf einen Blick): Jedes Bild muss bei 100 % Zoom
-// vollstaendig in den Viewport passen. Die Blattbreite W wird so gewaehlt,
-// dass W <= viewportHoehe * fitAR gilt.
-//
-// Ein Bild mit Spaltenanteil k und m abgezogenen Spalten-Gaps hat die Breite
-// W*(k - gapFrac*m); seine Hoehe ist Breite/Aspekt. Fuer jede Bildrolle wird
-// der Faktor aspekt/(k - gapFrac*m) gebildet - das Minimum ist fitAR. Die
-// Rollen (k, m) folgen exakt dem jeweiligen Layout (WorkVariant, Keep-Stack,
-// Band, Bademaxx, Top-Zeile, Zwei-/Ein-Bild-Raster).
-// ---------------------------------------------------------------------------
-const fitLimits: number[] = [];
-const fitAdd = (ar: number, k: number, m: number) => {
-  const eff = k - gapFrac * m;
-  if (Number.isFinite(ar) && ar > 0 && eff > 0.0001) fitLimits.push(ar / eff);
-};
-
-const sidePlan = frontmatter.hero_side === true && heroImg
-  ? heroSidePlan(heroAR, gallery, 0.4, gapFrac)
-  : null;
-const sideUsable = sidePlan !== null && sidePlan.factor > 0.02;
-const dimLayoutMode = import.meta.env.DEV
-  ? (new URL(Astro.request.url).searchParams.get('layout_mode') as typeof frontmatter.layout_mode) ?? frontmatter.layout_mode ?? (dim ? frontmatter.dim_layout : undefined)
-  : frontmatter.layout_mode ?? (dim ? frontmatter.dim_layout : undefined);
-
-if (!keep && dimLayoutMode === 'mosaic4') {
-  // Hero allein oben (volle Blattbreite); darunter das 4-Spalten-Mosaik.
-  if (heroImg) fitLimits.push(heroAR);
-} else if (!keep && dimLayoutMode === 'threecol') {
-  // Hochformat | gestapelte Details | Hero, alle gleich hoch (H). H ist ein
-  // fester Anteil der Blattbreite; daraus folgt die Fit-Grenze.
-  const portrait = gallery.find((g) => arOf(g.img) < 1);
-  const others = gallery.filter((g) => arOf(g.img) >= 1);
-  if (portrait && others.length) {
-    const inv = others.reduce((s, g) => s + 1 / arOf(g.img), 0);
-    const hFrac =
-      (1 + gapFrac / inv - 2 * gapFrac) /
-      (arOf(portrait.img) + 1 / inv + heroAR);
-    if (hFrac > 0) fitLimits.push(1 / hFrac);
-  }
-} else if (!keep && dimLayoutMode === 'underhero') {
-  // Hero links (45 %), Details darunter im selben Raster, Copy rechts zentriert.
-  const sumAR = galleryAR.reduce((a, b) => a + b, 0);
-  if (sumAR > 0) {
-    fitLimits.push(1 / (0.45 / heroAR + 0.45 / sumAR + gapFrac));
-  }
-} else if (!keep && dimLayoutMode === 'heroleft') {
-  // Hero (70 %) links, Copy rechts, alle Details als Band darunter.
-  if (heroImg) fitAdd(heroAR, 0.67, 0.67);
-  fitAdd(galleryAR.reduce((a, b) => a + b, 0), 1, gallery.length - 1);
-} else if (!keep && dimLayoutMode === 'band') {
-  // Hero + alle Details in EINER Zeile (aspektproportional), Copy darunter.
-  fitAdd(
-    heroAR + galleryAR.reduce((a, b) => a + b, 0),
-    1,
-    gallery.length
-  );
-} else if (!keep && dimLayoutMode === 'kompakt') {
-  // Hero-Spalte ist per CSS auf min(60 %, Viewporthoehe x Aspekt) begrenzt;
-  // nur die Detailzeilen bestimmen die Blattbreite.
-  const sortedFit = [...gallery].sort((a, b) => arOf(b.img) - arOf(a.img));
-  const orderedFit = frontmatter.gallery_swap ? [...sortedFit].reverse() : sortedFit;
-  for (const row of groupRows(orderedFit, 3).rows) {
-    fitAdd(row.reduce((s, g) => s + arOf(g.img), 0), 1, row.length - 1);
-  }
-} else if (!keep && dimLayoutMode === 'stack') {
-  const heroStackAR = frontmatter.hero_crop ?? heroAR;
-  const galleryStackAR = gallery.map(
-    (g) => frontmatter.dim_crops?.[String(g.index)] ?? arOf(g.img)
-  );
-  const sumInv = galleryStackAR.reduce((s, a) => s + 1 / a, 0);
-  const colGf = gapFrac / (1 - gapFrac);
-  const exact =
-    (1 / heroStackAR - colGf * (gallery.length - 1)) /
-    (sumInv + 1 / heroStackAR);
-  const sFrac = Math.max(0.12, Math.min(0.6, exact));
-  const mFrac = 1 - sFrac;
-  if (heroImg) fitAdd(heroStackAR, mFrac, mFrac);
-  for (const ar of galleryStackAR) fitAdd(ar, sFrac, sFrac);
-} else if (!keep && dimLayoutMode === 'reihen') {
-  if (heroImg) fitAdd(heroAR, 1, 0);
-  for (const ar of galleryAR) fitAdd(ar, 1, 0);
-} else if (!keep && frontmatter.impuls === true && heroImg && gallery.length) {
-  const portraitAR = arOf(gallery[0].img);
-  // Basis: Hero + Detail als eine Zeile (Aspekt-Anteile), darunter die
-  // Copy-Zeile. Dim: Hochformat links per min(50 %, H x Aspekt), Querformat
-  // rechts; Blattbreite entsprechend.
-  fitLimits.push(
-    dim
-      ? heroAR * 0.93
-      : (heroAR + portraitAR) / (1 - gapFrac)
-  );
-} else if (!keep && frontmatter.villa === true && heroImg) {
-  // Basis: zwei gleiche Spalten; Hero-Breite = (W - Gap)/2, daraus folgt
-  // W <= H * 2 * HeroAspekt / (1 - Gap). Dim: drei Zeilen (Hero links, zwei
-  // gleich breite Spalten rechts), Spaltenanteile exakt geloest.
-  const dimFrac = villaDimFractions(
-    heroAR,
-    gallery.reduce((s, g) => s + 1 / arOf(g.img), 0),
-    gapFrac
-  );
-  fitLimits.push(dim ? heroAR / dimFrac.heroFrac : (2 * heroAR) / (1 - gapFrac));
-} else if (!keep && sideUsable) {
-  // Width first: Hero + Copy + Hochformate in einer Zeile; ihre gemeinsame
-  // Hoehe ist W * factor. Querformate darunter als eigene Zeilen.
-  const landRows = groupRows(
-    [...sidePlan!.landscapes].sort((a, b) => arOf(b.img) - arOf(a.img)),
-    3
-  ).rows;
-  const topCols = 2 + sidePlan!.portraits.length;
-  const bottomRow =
-    frontmatter.hero_side_align === 'bottom' &&
-    landRows[0] &&
-    landRows[0].length === topCols
-      ? landRows[0]
-      : null;
-  if (bottomRow) {
-    // Untere Detailzeile definiert die Spalten: jedes Top-Bild sitzt in
-    // seiner Spalte (Anteil = Aspekt/Summe) und darf den Viewport nicht
-    // ueberschreiten.
-    const sum = bottomRow.reduce((s, g) => s + arOf(g.img), 0);
-    if (heroImg) fitAdd(heroAR, arOf(bottomRow[0].img) / sum, 0);
-    sidePlan!.portraits.forEach((g, i) =>
-      fitAdd(arOf(g.img), arOf(bottomRow[i + 2].img) / sum, 0)
-    );
-  } else {
-    fitLimits.push(1 / sidePlan!.factor);
-  }
-  for (const row of landRows) {
-    fitAdd(row.reduce((s, g) => s + arOf(g.img), 0), 1, row.length - 1);
-  }
-} else if (!keep) {
-  // WorkVariant: Hero volle Breite, Detailbilder in aspect-proportionalen
-  // Zeilen, copy_image als deklarierte Hoehe in der Textzeile.
-  const perRow = dim ? 3 : 2;
-  const sortedFit = [...gallery].sort((a, b) => arOf(b.img) - arOf(a.img));
-  const orderedFit = frontmatter.gallery_swap ? [...sortedFit].reverse() : sortedFit;
-  const copyNum = frontmatter.copy_image ?? null;
-  const copyH = frontmatter.copy_image_h ?? null;
-  const hasCopy =
-    copyNum !== null && copyH !== null && orderedFit.some((g) => g.index === copyNum);
-
-  if (heroImg) fitAdd(heroAR, 1, 0);
-
-  if (hasCopy && copyH) {
-    fitLimits.push(1 / copyH);
-    const stripArs = orderedFit.filter((g) => g.index !== copyNum).map((g) => arOf(g.img));
-    fitAdd(stripArs.reduce((a, b) => a + b, 0), 1, stripArs.length - 1);
-  } else {
-    const { rows: fitRows, asideImg } = groupRows(orderedFit, perRow);
-    for (const row of fitRows) {
-      fitAdd(row.reduce((s, g) => s + arOf(g.img), 0), 1, row.length - 1);
-    }
-    // Restbild sitzt in der Textzeile: Hoehe = (W - Gaps)/(Summe + Aspekt).
-    if (asideImg && fitRows[0]) {
-      const firstSum = fitRows[0].reduce((s, g) => s + arOf(g.img), 0);
-      fitAdd(firstSum + arOf(asideImg.img), 1, fitRows[0].length);
-    }
-  }
-} else if (dim) {
-  if (heroImg) {
-    if (dimBand) fitAdd(heroAR, 1, 0);
-    else fitAdd(heroAR, stackMFrac, stackMFrac);
-  }
-  if (dimBand) {
-    fitAdd(galleryAR.reduce((a, b) => a + b, 0), 1, gallery.length - 1);
-  } else {
-    for (const ar of galleryAR) fitAdd(ar, stackSFrac, stackSFrac);
-  }
-} else if (isBademaxx) {
-  if (heroImg) fitAdd(heroAR, 0.6, 0.4);
-  for (const ar of galleryAR) fitAdd(ar, 0.2, 0.8);
-} else if (C >= 3) {
-  const sum = galleryAR.reduce((a, b) => a + b, 0);
-  if (heroImg) {
-    const spanSum = galleryAR.slice(0, heroSpan).reduce((a, b) => a + b, 0);
-    const k = spanSum / sum;
-    fitAdd(heroAR, k, (C - 1) * k - (heroSpan - 1));
-  }
-  fitAdd(sum, 1, C - 1);
-} else if (C === 2) {
-  const sum = galleryAR[0] + galleryAR[1] + 1;
-  if (heroImg) {
-    const k = (galleryAR[0] + galleryAR[1]) / sum;
-    fitAdd(heroAR, k, 2 * k - 1);
-  }
-  fitAdd(sum, 1, 2);
-} else if (C === 1) {
-  if (heroImg) fitAdd(heroAR, 0.5, 0.5);
-  fitAdd(galleryAR[0], 0.5, 0.5);
-} else if (heroImg) {
-  fitAdd(heroAR, 0.5, 0.5);
-}
-
-const fitAR = fitLimits.length ? Math.min(...fitLimits) : 1;
 
 const heroSizes = '(min-width: 741px) 82vw, 92vw';
 const stripSizes = '(min-width: 741px) 33vw, 46vw';
