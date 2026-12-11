@@ -1722,6 +1722,10 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     font-size: clamp(1.3rem, 2vw, 1.7rem) !important;
     font-weight: 400;
     letter-spacing: 0.02em;
+    /* Normale Schreibweise (kein small-caps/uppercase wie der globale
+       button-Style): Keyword so lesen, wie es geschrieben ist. */
+    text-transform: none !important;
+    font-variant: normal !important;
     line-height: 1.4 !important;
     height: auto !important;
     cursor: pointer;
