@@ -217,6 +217,9 @@ const menus: Record<string, { label: string; hash: string }[]> = {
         text-transform: none;
         font-variant: normal;
         color: var(--color-base);
+        /* .site-head-left a setzt opacity 0.6 — fuer die Submenu-Links auf
+           volle Deckkraft zurueck (kein Dimmen, kein Petrol-/Strich-Leak). */
+        opacity: 1;
         border-radius: 0.6rem;
         transition: color .15s ease, background .15s ease;
     }
