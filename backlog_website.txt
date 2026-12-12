@@ -98,6 +98,9 @@ Navigation & Struktur:
   (Nutzer-Entscheidung 12.12.2026), Übersichten unverändert.
 - DEV-5 Referenzliste: "Als PDF speichern" in Bio → Kunst am Bau – Referenzen
   (druckfertige Tabelle) + Einstieg über WERKE-Dropdown „Referenzliste"
+- DEV-15 Impressum & Datenschutz: Typo/Größen an die Site-Baseline angeglichen
+  (Body 14 px, h1 24 px, h2 16 px, h3 13 px, Zeilenmaß 70ch); die
+  Typo-Varianten A/B/C wirken jetzt auch dort.
 
 Seiten & Features:
 - A4.1 Filteroptionen: Filter-Drawer komplett überarbeitet (Anker, Ripple,

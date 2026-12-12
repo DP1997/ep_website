@@ -2,14 +2,14 @@
    ---------------------------------------------------------- */
 
 .page-content {
-  max-width: 960px;
+  max-width: 70ch;
   margin: 0 auto;
 }
 
 h1 {
   font-family: var(--font-sans-serif);
-  font-weight: 400;
-  font-size: 2.2rem;
+  font-weight: 500;
+  font-size: 2.4rem;
   text-transform: lowercase;
   font-variant: small-caps;
   letter-spacing: 2px;
@@ -24,8 +24,8 @@ h1 {
 
 .legal-section h2 {
   font-family: var(--font-sans-serif);
-  font-weight: 400;
-  font-size: 1.3rem;
+  font-weight: 500;
+  font-size: 1.6rem;
   text-transform: lowercase;
   font-variant: small-caps;
   letter-spacing: 1.5px;
@@ -39,7 +39,7 @@ h1 {
 .legal-block h3 {
   font-family: var(--font-sans-serif);
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   text-transform: lowercase;
   font-variant: small-caps;
   letter-spacing: 1px;
@@ -51,8 +51,8 @@ h1 {
 .legal-block p,
 .legal-block li {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1.4rem;
+  line-height: 1.6;
   color: var(--color-base);
   margin-bottom: 0.6rem;
 }
@@ -63,7 +63,6 @@ h1 {
 
 .legal-block strong {
   font-weight: 700;
-  font-size: 1.15rem;
 }
 
 .legal-address {
@@ -115,15 +114,16 @@ h1 {
 .legal-toc a {
   color: var(--color-primary);
   text-decoration: none;
+  font-size: 1.4rem;
 }
 
 @media (max-width: 740px) {
   .legal-section h2 {
-    font-size: 1.15rem;
+    font-size: 1.4rem;
     letter-spacing: 1px;
   }
 
   .legal-block h3 {
-    font-size: 1rem;
+    font-size: 1.2rem;
   }
 }
