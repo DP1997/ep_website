@@ -11,7 +11,6 @@ DEV-11 | Status: offen
 DEV-1  | Status: offen
 DEV-5  | Status: offen
 DEV-12 | Status: offen
-DEV-13 | Status: in_progress
 
 WARTET (auf Künstlerin-Text):
 A1.6   | Status: wartet
@@ -124,7 +123,19 @@ OFFEN — OHNE INPUT (technisch erledigbar)
   Flughafenkapelle Bruck, Kirche St. Georg Kirchmohr, Aussegnungshalle
   Frickingen, Universität Mainz). In bio.astro aktuell href: null.
 
-- DEV-1) Mobile-Paradigma implementieren (gesamte Site mobil optimieren).
+- DEV-1) Mobile-Paradigma / Responsive: gesamte Site für Laptop- und
+  Smartphone-Breiten adäquat nutzbar machen.
+  (BEFUND 12.12.2026, gemessen bei 392 und 960 px: (a) Projektstudien-Seiten
+  kollabieren — `.ps-text` rendert mit 3,5 px/73 px Breite bei 392 px, weil die
+  Layouts in `cqh`/`cqw` gegen das Blatt rechnen; (b) Startseite: `.hero__dots`
+  sind 1023 px breit → Dots unerreichbar; (c) Touchziele: Burger 44×40,
+  Navigationslinks 25–35 px hoch, Typo-Umschalter 24×26 px (Soll 44×44);
+  (d) Impressum-Fließtext 10,5 px (Soll ≥12); (e) Breakpoints inkonsistent:
+  verwendet werden 480/500/600/740/800/850/900/901/980/1150/1199/1250 px,
+  `vars.css` definiert 1680/1280/980/740/480 (überwiegend ungenutzt).
+  Feasibility + Aufwand: siehe Chat-Analyse; empfohlene Matrix
+  1920/1440/1366 (Composition), 1024–1359 (Stack/Laptop), 768–1023 (Tablet),
+  ≤740 (Phone, Smoke 390/360).)
 
 - DEV-5 + B1.3 + A3.8) Referenzliste der KAB-Projekte, textbasiert:
   tabellarisch UND chronologisch (Jahr, Ort, Titel, Auftraggeber), unter
@@ -144,16 +155,10 @@ OFFEN — OHNE INPUT (technisch erledigbar)
   Tile-Anbieter ergänzen. Marker-Datenquelle: `location` der `kabp`/`kabs`-
   Einträge.)
 
-- DEV-13) Schrifttyp-Optimierung: Die aktuelle schriftliche Ausgestaltung der
-  Website überzeugt die Künstlerin nicht. Aufgabe: Analyse + Auswahl einer
-  passenderen Typografie für ein Portfolio/Editorial-Profil — professionell,
-  nüchtern, elegant, schlicht, sehr gut lesbar; nicht verspielt, nicht
-  „franzelig". Best Practices/Goldstandard für Künstler-Portfolios und
-  Editorial-Websites recherchieren (Serif/Sans-Kombination, Größen,
-  Zeilenlänge, Hierarchie), 2–3 Varianten im Browser vergleichen und eine
-  Empfehlung mit Begründung liefern. Keine Änderung der Inhalte/Struktur.
-  (Betrifft die Familien-Tokens: EB Garamond + League Spartan in
-  `src/styles/vars.css` und die Rollen-Tokens in `work-contract.css`.)
+- DEV-13) Schrifttyp-Optimierung: erledigt (12.12.2026) — Libre-Franklin-Experiment
+  als A/B/C live umschaltbar (`?type=a|b|c` + Umschalter unten links,
+  auch im Production-Build). Die Auswahl der Variante ist eine reine
+  Entscheidung der Künstlerin, keine Implementierungsaufgabe mehr.
 
 =================================================
 OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
