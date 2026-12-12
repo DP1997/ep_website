@@ -38,6 +38,15 @@ const SITE_TITLE = "Elke Pfaffmann";
 
 	<head>
 		<meta charset="utf-8" />
+		<!-- Typografie-Experiment: ?type=a|b|c waehlt die Variante. -->
+		<script is:inline>
+			(function () {
+				var t = new URLSearchParams(location.search).get('type');
+				if (t === 'a' || t === 'b' || t === 'c') {
+					document.documentElement.setAttribute('data-type', t);
+				}
+			})();
+		</script>
 		<link rel="icon" type="image/svg+xml" href={`${BASE_URL}favicon.svg`} />
 		<link rel="icon" href={`${BASE_URL}favicon.ico`} />
 		<meta name="viewport" content="width=device-width" />
@@ -54,6 +63,16 @@ const SITE_TITLE = "Elke Pfaffmann";
             </div>
         </main>
 		<Footer title={SITE_TITLE} />
+
+		{import.meta.env.DEV && (
+			<nav class="type-switch" aria-label="Typografie-Varianten">
+				<span class="type-switch__label">Typo</span>
+				<a href="?type=a">A</a>
+				<a href="?type=b">B</a>
+				<a href="?type=c">C</a>
+				<a href="?type=">aus</a>
+			</nav>
+		)}
 		
 		<!-- Global Flipbook Modal -->
 		<dialog id="fb-modal" class="fb-modal">
@@ -120,5 +139,29 @@ const SITE_TITLE = "Elke Pfaffmann";
 			})();
 		</script>
 	</body>
+
+	<style>
+		.type-switch {
+			position: fixed;
+			left: 1rem;
+			bottom: 1rem;
+			z-index: 9999;
+			display: flex;
+			align-items: center;
+			gap: 0.35rem;
+			padding: 0.45rem 0.6rem;
+			background: #fff;
+			border: 1px solid #ccc;
+			font: 12px/1.2 var(--font-sans-serif);
+		}
+		.type-switch__label { opacity: 0.6; margin-right: 0.2rem; }
+		.type-switch a {
+			padding: 0.2rem 0.45rem;
+			border: 1px solid #ddd;
+			text-decoration: none;
+			color: #222;
+		}
+		.type-switch a:hover { border-color: var(--color-primary); color: var(--color-primary); }
+	</style>
 
 </html>
