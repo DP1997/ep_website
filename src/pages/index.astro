@@ -77,12 +77,6 @@ function toCard(w: (typeof allWorks)[number]) {
 
 const glasCards = glasWerke.map(toCard).filter((w) => w.img);
 const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
-
-// Neueste Ausstellungen als „Aktuell"-Teaser (aus der Bio abgeleitet).
-const aktuell = [
-  { year: '2026', text: '„Auftakt". Arbeitsgemeinschaft Pfälzer Künstler. Villa Streccius, Landau' },
-  { year: '2026', text: '„Wasserzeichen". Kunstgilde Bad Bergzabern, Stefan Kindel und Elke Pfaffmann' },
-];
 ---
 
 <BaseLayout>
@@ -124,12 +118,28 @@ const aktuell = [
     </div>
   </section>
 
-  <!-- Intro + Link zur Biographie -->
+  <!-- Künstlerische Position + Link zur Biographie (Text: src/assets/kuenstlerische_position.txt) -->
   <section class="intro" id="intro" data-reveal>
     <p class="intro__text">
-      Elke Pfaffmann arbeitet seit 1991 als Künstlerin mit Schwerpunkt Kunst am Bau.
-      Ihre Arbeiten aus Glas, Email und Malerei verbinden Licht, Farbe und Architektur
-      zu Räumen, die berühren.
+      Seit 1987 realisiere ich künstlerische Gestaltungen in der Architektur. Glas und Email
+      sind die Materialien, die ich bevorzugt für mein Spezialgebiet Kunst im öffentlichen
+      Raum/Kunst am Bau einsetze.
+    </p>
+    <p class="intro__text">
+      Wird ein Konzept für eine künstlerische Gestaltung angefragt, so steht für mich immer der
+      zu gestaltende Ort im Mittelpunkt meiner ästhetischen Intervention. Es ist für meine
+      künstlerische Inspiration und Arbeit von großer Bedeutung, die Atmosphäre des Raumes
+      selbst zu erfahren und zu erleben, die Nutzer des Gebäudes kennenzulernen und zu wissen,
+      welche Anforderungen an den Raum gestellt werden. Vor Ort versuche ich zu erspüren, welche
+      Art der Gestaltung sich eignet und welche inhaltliche Assoziationen, welcher
+      Bedeutungshorizont sich anbietet. Jedes Projekt stellt eine ganz neue Herausforderung dar
+      und verlangt eine individuelle Kreativität.
+    </p>
+    <p class="intro__text">
+      Lösungsmöglichkeiten erarbeite ich zunächst skizzenhaft, dann weiter konkretisierend als
+      Collage oder direkt mit dem Material und den Farben selbst, in welchen das Werk realisiert
+      werden soll. Immer ist es meine Absicht, die leisen Zwischentöne zu erspüren, die der Raum
+      braucht um ein ganz besonderer Ort mit einer außergewöhnlichen Ausstrahlung zu werden
     </p>
     <a class="intro__link" href={`${BASE_URL}bio`}>Zur Biographie</a>
   </section>
@@ -191,19 +201,6 @@ const aktuell = [
       </div>
     </div>
     <a class="freie__more" href={`${BASE_URL}work`}>Alle Werke ansehen</a>
-  </section>
-
-  <!-- Aktuell -->
-  <section class="aktuell" data-reveal>
-    <h2 class="section-title">Aktuell</h2>
-    <ul class="aktuell__list">
-      {aktuell.map((a) => (
-        <li class="aktuell__item">
-          <span class="aktuell__badge">{a.year}</span>
-          <span class="aktuell__text">{a.text}</span>
-        </li>
-      ))}
-    </ul>
   </section>
 </BaseLayout>
 
@@ -763,47 +760,6 @@ const aktuell = [
     border-color: var(--color-primary);
   }
 
-  /* Aktuell */
-  .aktuell {
-    max-width: var(--large);
-    margin: 0 auto;
-    padding: 0 var(--margin) calc(var(--margin) * 2);
-  }
-
-  .aktuell__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .aktuell__item {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.1rem 0;
-  }
-
-  .aktuell__badge {
-    flex: 0 0 auto;
-    font-family: var(--font-sans-serif);
-    font-weight: 400;
-    font-size: 0.85rem;
-    color: var(--color-bg);
-    background: var(--color-primary);
-    border-radius: var(--radius);
-    padding: 0.35rem 0.9rem;
-    text-transform: lowercase;
-    font-variant: small-caps;
-    letter-spacing: 0.1em;
-  }
-
-  .aktuell__text {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: var(--color-base);
-  }
-
   /* Scroll-Reveal: sanftes Einblenden der Sektionen */
   [data-reveal] {
     opacity: 0;
@@ -863,12 +819,6 @@ const aktuell = [
 
     .process__item {
       width: 70vw;
-    }
-
-    .aktuell__item {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.4rem;
     }
   }
 </style>
