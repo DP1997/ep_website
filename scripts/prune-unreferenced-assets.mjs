@@ -19,7 +19,6 @@ async function walk(dir, out = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (full === ASSETS) continue;
       await walk(full, out);
     } else {
       out.push(full);
@@ -30,6 +29,10 @@ async function walk(dir, out = []) {
 
 const force = process.argv.includes('--force');
 
+// WICHTIG: auch CSS/JS INNERHALB von _astro in den Haystack aufnehmen -
+// Schrift- und Bilddateien werden oft nur aus dort liegenden Bundles
+// referenziert (z. B. @font-face-url() in der gebundelten CSS). Wird _astro
+// uebersprungen, gelten Fonts als "unbenutzt" und werden geloescht.
 const textFiles = (await walk(DIST)).filter((f) => {
   const lower = f.toLowerCase();
   return [...TEXT_EXT].some((ext) => lower.endsWith(ext));
