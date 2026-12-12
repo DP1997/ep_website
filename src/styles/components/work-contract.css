@@ -37,7 +37,10 @@
    `100%` statt 82vw: das Blatt bleibt in seiner Spalte (body ist auf 1920px
    gedeckelt) - 82vw waere auf breiten Monitoren breiter als der Rahmen. */
 .wc[data-row-fit] {
-  width: min(100%, calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
+  /* Contract A9: Blatt hoechstens client - 2*(44px + 6%). Der exakte Cap
+     kommt als --wc-a9-w aus dem Inline-Skript (clientWidth statt vw, sonst
+     rechnet die Scrollbar mit und die Pfeil-Baender werden zu schmal). */
+  width: min(var(--wc-a9-w, 82vw), calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
 }
 
 @media (max-width: 900px) {
@@ -801,7 +804,8 @@
    Unter 901px gilt die Mobile-Breite (88vw, s. o.). */
 @media (min-width: 901px) {
   .wc[data-work='ecce_homo'][data-canonical='K2'][data-row-fit] {
-    width: min(100%, calc((100svh - 18rem) * var(--row-ar, 2.6) / 0.955));
+    /* Contract A9: Pfeile brauchen die 3-%-Baender -> Blatt max. --wc-a9-w. */
+    width: min(var(--wc-a9-w, 82vw), calc((100svh - 18rem) * var(--row-ar, 2.6) / 0.955));
   }
 }
 /* K3 nutzt die historische Blattbreite; H0 wird separat geprüft. */

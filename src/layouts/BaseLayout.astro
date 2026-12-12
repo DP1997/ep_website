@@ -136,6 +136,22 @@ const SITE_TITLE = "Elke Pfaffmann";
 				}
 			})();
 		</script>
+		{/* Contract A9: Blatt-Cap exakt aus clientWidth (ohne Scrollbar-Anteil,
+		    den vw einschliessen wuerde) - nur fuer Seiten mit Datenzeilen-Fit. */}
+		<script is:inline>
+			(function () {
+				function apply() {
+					var wc = document.querySelector('.wc[data-row-fit]');
+					if (!wc) return;
+					var cw = document.documentElement.clientWidth;
+					var cap = cw - 2 * (44 + 0.06 * cw);
+					wc.style.setProperty('--wc-a9-w', Math.round(cap) + 'px');
+				}
+				apply();
+				window.addEventListener('resize', apply);
+			})();
+		</script>
+
 	</body>
 
 	<style>
