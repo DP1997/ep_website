@@ -9,8 +9,7 @@ image_layout: "1-3"
 image_dir: 'ecce_homo'
 hero_fit: true
 canonical: K2
-dim_layout: stack
-stack_copy_stacked: true
+dim_layout: quad
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
