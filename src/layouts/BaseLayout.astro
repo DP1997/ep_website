@@ -64,15 +64,13 @@ const SITE_TITLE = "Elke Pfaffmann";
         </main>
 		<Footer title={SITE_TITLE} />
 
-		{import.meta.env.DEV && (
-			<nav class="type-switch" aria-label="Typografie-Varianten">
-				<span class="type-switch__label">Typo</span>
-				<a href="?type=a">A</a>
-				<a href="?type=b">B</a>
-				<a href="?type=c">C</a>
-				<a href="?type=">aus</a>
-			</nav>
-		)}
+		<nav class="type-switch" aria-label="Schriftvarianten">
+			<span class="type-switch__label">Schrift</span>
+			<a href="?type=a" title="A — alles in Franklin (Libre Franklin)">A</a>
+			<a href="?type=b" title="B — Überschriften Franklin, Fließtext Garamond">B</a>
+			<a href="?type=c" title="C — nur Fließtext Franklin">C</a>
+			<a href="?type=" title="aktuelle Schrift (League Spartan + Garamond)">aus</a>
+		</nav>
 		
 		<!-- Global Flipbook Modal -->
 		<dialog id="fb-modal" class="fb-modal">
@@ -162,6 +160,14 @@ const SITE_TITLE = "Elke Pfaffmann";
 			color: #222;
 		}
 		.type-switch a:hover { border-color: var(--color-primary); color: var(--color-primary); }
+		/* aktive Variante markieren (ohne JS, ueber data-type am <html>) */
+		html[data-type='a'] .type-switch a[href='?type=a'],
+		html[data-type='b'] .type-switch a[href='?type=b'],
+		html[data-type='c'] .type-switch a[href='?type=c'] {
+			background: var(--color-primary);
+			border-color: var(--color-primary);
+			color: #fff;
+		}
 	</style>
 
 </html>
