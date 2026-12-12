@@ -33,9 +33,11 @@
 /* Vierer-Reihe: Breite folgt dem Zeilen-Aspekt (Summe der vier Einzel-
    aspekte), nicht dem Hero. 120px Budget fuer Header + Luft; /0.955 rechnet
    die drei 1,5-%-Gaps der Zeile heraus. Steht nach dem hero_fit-Block,
-   damit es bei quad-Seiten gewinnt. */
+   damit es bei quad-Seiten gewinnt.
+   `100%` statt 82vw: das Blatt bleibt in seiner Spalte (body ist auf 1920px
+   gedeckelt) - 82vw waere auf breiten Monitoren breiter als der Rahmen. */
 .wc[data-row-fit] {
-  width: min(82vw, calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
+  width: min(100%, calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
 }
 
 @media (max-width: 900px) {
@@ -795,10 +797,11 @@
    (Summe der vier Einzelaspekte), nicht dem hochformatigen Hero. So wird die
    Reihe maximal gross und bleibt mit Titel/Subtitel im Viewport (H0).
    18rem Budget fuer Header/Titel, /0.955 rechnet die drei Gaps heraus.
+   `100%` haelt das Blatt in seiner Spalte (body max-width 1920px).
    Unter 901px gilt die Mobile-Breite (88vw, s. o.). */
 @media (min-width: 901px) {
   .wc[data-work='ecce_homo'][data-canonical='K2'][data-row-fit] {
-    width: min(82vw, calc((100svh - 18rem) * var(--row-ar, 2.6) / 0.955));
+    width: min(100%, calc((100svh - 18rem) * var(--row-ar, 2.6) / 0.955));
   }
 }
 /* K3 nutzt die historische Blattbreite; H0 wird separat geprüft. */
