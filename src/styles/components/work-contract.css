@@ -43,6 +43,12 @@
   width: min(var(--wc-a9-w, 82vw), calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
 }
 
+/* KAB-Seiten haben zusaetzlich den [data-kab][data-hero-fit]-Fit (0,3,0);
+   die Datenzeile (quad/lform) muss dagegen gewinnen (0,4,0). */
+.wc[data-kab][data-row-fit][data-hero-fit] {
+  width: min(var(--wc-a9-w, 82vw), calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
+}
+
 @media (max-width: 900px) {
   .wc[data-hero-fit] {
     width: min(88vw, calc(100svh * var(--fit-ar, 0.88)));

@@ -20,8 +20,8 @@ interface Props {
     dim?: boolean;
     variant_of?: string;
     canonical?: 'K1' | 'K2' | 'K3' | 'S';
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'lform';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'lform';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number }[];
@@ -49,12 +49,16 @@ const {
 // Kombiseite: gemeinsamer fit-ar erzwingt gleiche Blattbreite aller Abschnitte.
 const fitAR = fitAROverride ?? metrics.fitAR;
 
-// Vierer-Reihe (quad): Blattbreite nach dem Zeilen-Aspekt statt nach dem Hero.
-// Die vier Bilder sind hoehengleich, die Reihe ist damit Σar mal so breit wie
-// hoch - so wird sie maximal gross und bleibt mit dem Titel im Viewport.
+// Vierer-Reihe (quad) bzw. L-Form (lform): Blattbreite nach dem Zeilen-Aspekt
+// statt nach dem Hero. Die Zeile ist hoehengleich, damit ist sie Σar mal so
+// breit wie hoch - so wird sie maximal gross und bleibt mit dem Titel im
+// Viewport.
 const dimMode = frontmatter.layout_mode ?? (dim ? frontmatter.dim_layout : undefined);
 const quadMode = dimMode === 'quad';
-const rowAR = heroAR + gallery.slice(0, 3).reduce((sum, g) => sum + g.img.width / g.img.height, 0);
+const lformMode = dimMode === 'lform';
+const rowMode = quadMode || lformMode;
+const rowCount = quadMode ? 3 : 2;
+const rowAR = heroAR + gallery.slice(0, rowCount).reduce((sum, g) => sum + g.img.width / g.img.height, 0);
 
 // Lightbox: fortlaufende Indizes. Hero = Offset, Galerie = Offset + Position
 // (Position = Index-Reihenfolge aus collectWorkImages). lightboxOffset
@@ -75,13 +79,14 @@ const stripSizes = '(min-width: 741px) 33vw, 46vw';
   data-work={frontmatter.variant_of ?? ''}
   data-copy-align={frontmatter.copy_align ?? 'top'}
   data-hero-fit={heroImg ? '' : undefined}
-  data-row-fit={quadMode && heroImg ? '' : undefined}
+  data-row-fit={rowMode && heroImg ? '' : undefined}
   data-kab={category === 'kabs' || category === 'kabp' ? '' : undefined}
   data-copy-stacked={frontmatter.copy_stacked ? '' : undefined}
   data-canonical={frontmatter.canonical}
   style={[
     heroImg ? `--fit-ar: ${fitAR.toFixed(4)}; --hero-ar: ${heroAR.toFixed(4)};` : '',
-    quadMode && heroImg ? `--row-ar: ${rowAR.toFixed(4)};` : ''
+    quadMode && heroImg ? `--row-ar: ${rowAR.toFixed(4)};` : '',
+    lformMode && heroImg ? `--row-ar: ${rowAR.toFixed(4)};` : ''
   ].filter(Boolean).join(' ') || undefined}
 >
   {!keep ? (

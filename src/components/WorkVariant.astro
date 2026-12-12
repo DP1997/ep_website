@@ -24,8 +24,8 @@ interface Props {
     band_narrow_first?: boolean;
     band_reverse?: boolean;
     band_hero_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'lform';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'lform';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number; lb: number }[];
@@ -420,7 +420,53 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
 ---
 
 <div class="wv" data-variant={dim ? 'dim' : 'base'}>
-  {heroSideUsable ? (
+  {dimMode === 'lform' && heroImg && gallery.length >= 3 ? (
+    /* L-Form (ecce homo K1): drei Bilder in einer Zeile (aspektproportional,
+       hoehengleich), darunter links ueber zwei Spalten Meta+Text, rechts das
+       vierte Bild buendig in der dritten Spalte. */
+    <div
+      class="wv-lform"
+      style={`grid-template-columns: ${rowTemplate([{ img: heroImg, index: 0 }, ...gallery.slice(0, 2)])};`}
+    >
+      <WorkFigure
+        img={heroImg}
+        alt={frontmatter.title}
+        index={heroLb}
+        figureClass="wc-hero"
+        eager
+        sizes="(min-width: 741px) 30vw, 46vw"
+        widths={[800, 1200, 1600, 2000]}
+      />
+      {gallery.slice(0, 2).map((g) => (
+        <WorkFigure
+          img={g.img}
+          alt={`${frontmatter.title} — Bild ${g.index}`}
+          index={g.lb}
+          sizes="(min-width: 741px) 30vw, 46vw"
+          widths={[800, 1200, 1600]}
+        />
+      ))}
+      <WorkCopy
+        heading={heading}
+        frontmatter={frontmatter}
+        dim={dim}
+        variant="stacked"
+        style="grid-column: 1 / 3; grid-row: 2;"
+      >
+        <slot />
+      </WorkCopy>
+      {gallery[2] && (
+        <WorkFigure
+          img={gallery[2].img}
+          alt={`${frontmatter.title} — Bild ${gallery[2].index}`}
+          index={gallery[2].lb}
+          style="grid-column: 3; grid-row: 2;"
+          sizes="(min-width: 741px) 30vw, 46vw"
+          widths={[800, 1200, 1600]}
+        />
+      )}
+    </div>
+  ) : heroSideUsable ? (
     <>
       <div class="wv-heroside" style={`grid-template-columns: ${heroSideFinalTemplate};`}>
         {heroImg && (
@@ -1471,6 +1517,14 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
   .wv-quad {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: var(--gap);
+    align-items: start;
+  }
+
+  /* L-Form: Zeile 1 drei Bilder (aspektproportional), Zeile 2 Copy + 4. Bild. */
+  .wv-lform {
+    display: grid;
     column-gap: var(--gap);
     row-gap: var(--gap);
     align-items: start;

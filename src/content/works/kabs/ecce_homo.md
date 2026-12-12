@@ -9,7 +9,7 @@ image_layout: "1-3"
 image_dir: 'ecce_homo'
 hero_fit: true
 canonical: K1
-layout_mode: 'brow'
+layout_mode: 'lform'
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']
