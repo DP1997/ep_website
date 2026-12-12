@@ -14,6 +14,12 @@
 @import '@fontsource/league-spartan/600.css';
 @import '@fontsource/league-spartan/700.css';
 
+/* Typografie-Experiment: Libre Franklin als web-lizenzierbarer
+   Franklin-Gothic-Zwilling (OFL). Wird nur ueber data-type aktiviert. */
+@import '@fontsource/libre-franklin/400.css';
+@import '@fontsource/libre-franklin/500.css';
+@import '@fontsource/libre-franklin/600.css';
+
 :root {
 
     /* Colours */
@@ -27,8 +33,7 @@
 
     /* Fonts */
     --font-sans-serif: 'League Spartan', 'Trebuchet MS', Arial, sans-serif;
-    --font-serif: 'EB Garamond', Georgia, Times, serif;
-    --font-mono: Menlo, Courier, monospace;
+    --font-serif: 'EB Garamond', Georgia, Times, serif;    --font-mono: Menlo, Courier, monospace;
     --font-light: 100;
     --font-normal: 400;
     --font-bold: 700;
@@ -58,4 +63,24 @@
 
 
     /* Old BG--color-bg: #f8f8f8;*/
+}
+
+/* --- Typografie-Varianten (nur im Dev-Build umschaltbar, s. BaseLayout) ---
+   Ohne data-type bleibt alles wie in Produktion (League Spartan + Garamond).
+   Ueberschriften-/Body-Rollen tauscht nur Variante B (work-contract.css). */
+
+/* A - Franklin ueberall */
+html[data-type='a'] {
+    --font-sans-serif: 'Libre Franklin', 'Trebuchet MS', Arial, sans-serif;
+    --font-serif: 'Libre Franklin', Georgia, Times, serif;
+}
+
+/* B - Editorial: Struktur Franklin, Fliesstext Garamond (Rollen getauscht) */
+html[data-type='b'] {
+    --font-sans-serif: 'Libre Franklin', 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* C - nur Fliesstext/Struktur Franklin, Titel bleiben Garamond */
+html[data-type='c'] {
+    --font-sans-serif: 'Libre Franklin', 'Trebuchet MS', Arial, sans-serif;
 }

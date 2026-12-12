@@ -353,6 +353,11 @@
   line-height: 1.914;
   text-align: justify;
   hyphens: auto;
+
+  /* Typografie-Experiment: Franklin Gothic Medium entspricht 500. */
+  html[data-type] & { font-weight: 500; }
+  /* Variante B: Fliesstext in Garamond (Titel dagegen Franklin). */
+  html[data-type='b'] & { font-family: var(--font-serif); }
 }
 
 .wc-body .post-content {
@@ -927,3 +932,10 @@
   object-position: center;
 }
 
+
+/* --- Typografie-Experiment: Rollentausch nur in Variante B ---
+   Titel in Franklin (Grotesk), Fliesstext in Garamond (s. .wc-body). */
+html[data-type='b'] .wc-title {
+  font-family: var(--font-sans-serif);
+  font-weight: 600;
+}
