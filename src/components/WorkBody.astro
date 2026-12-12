@@ -57,16 +57,15 @@ const fitAR = fitAROverride ?? metrics.fitAR;
 const dimMode = frontmatter.layout_mode ?? (dim ? frontmatter.dim_layout : undefined);
 const quadMode = dimMode === 'quad';
 const stack4Mode = dimMode === 'stack4';
-const rowMode = quadMode;
+const rowMode = quadMode || stack4Mode;
 const rowAR = (() => {
   if (quadMode) {
     return heroAR + gallery.slice(0, 3).reduce((sum, g) => sum + g.img.width / g.img.height, 0);
   }
   if (stack4Mode && heroImg && gallery.length >= 3) {
-    const arOf = (i: { width: number; height: number }) => i.width / i.height;
-    const top = heroAR + arOf(gallery[0].img);
-    const bottom = arOf(gallery[1].img) + arOf(gallery[2].img);
-    return Math.min(top, bottom);
+    // H0: die obere Zeile (Hero + Detail) muss mit dem Header in den ersten
+    // Viewport passen - massgeblich ist ihr Σar, nicht die untere Zeile.
+    return heroAR + gallery[0].img.width / gallery[0].img.height;
   }
   return 0;
 })();
@@ -91,7 +90,7 @@ const stripSizes = '(min-width: 741px) 33vw, 46vw';
   data-copy-align={frontmatter.copy_align ?? 'top'}
   data-hero-fit={heroImg ? '' : undefined}
   data-row-fit={rowMode && heroImg ? '' : undefined}
-  data-cap-fit={stack4Mode && heroImg ? '' : undefined}
+  data-stack4={stack4Mode ? '' : undefined}
   data-kab={category === 'kabs' || category === 'kabp' ? '' : undefined}
   data-copy-stacked={frontmatter.copy_stacked ? '' : undefined}
   data-canonical={frontmatter.canonical}

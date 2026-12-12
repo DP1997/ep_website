@@ -49,12 +49,10 @@
   width: min(var(--wc-a9-w, 82vw), calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
 }
 
-/* Mehrzeilige Sonderseiten (stack4): kein Hoehen-Fit, nur der A9-Cap. */
-.wc[data-cap-fit] {
-  width: var(--wc-a9-w, 82vw);
-}
-.wc[data-kab][data-cap-fit][data-hero-fit] {
-  width: var(--wc-a9-w, 82vw);
+/* Mehrzeilige Sonderseite (stack4): nur die obere Bildzeile muss mit dem
+   Header in den ersten Viewport (H0) - 18rem Budget fuer Header/Titel. */
+.wc[data-kab][data-row-fit][data-hero-fit][data-stack4] {
+  width: min(var(--wc-a9-w, 82vw), calc((100svh - 18rem) * var(--row-ar, 2.6) / 0.955));
 }
 
 @media (max-width: 900px) {
