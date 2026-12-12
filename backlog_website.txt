@@ -94,9 +94,9 @@ Navigation & Struktur:
 - B2.11 Lebensbaum: Auftraggeber/Layout geklärt und umgesetzt
 - A2.11 Ernte + Dornenkrone: zu einer Werkseite zusammengelegt (zwei
   Abschnitte, Ernte zuerst, je eigenes Meta/Bildraster; Basis + dim)
-- DEV-14 Werk-Detailbilder: scharfkantig (border-radius 0), kein Hover-Zoom/
-  Lift mehr; petrol-Innenrahmen als Klick-Hinweis (KAB, Projektstudien, FW).
-  Karten/Thumbnails in den Übersichten bleiben unverändert.
+- DEV-14 Werk-Detailbilder: kein Hover-Zoom/Lift mehr; petrol-Innenrahmen
+  als Klick-Hinweis (KAB, Projektstudien, FW). Abgerundete Ecken bleiben
+  (Nutzer-Entscheidung 12.12.2026), Übersichten unverändert.
 - DEV-5 Referenzliste: "Als PDF speichern" in Bio → Kunst am Bau – Referenzen
   (druckfertige Tabelle) + Einstieg über WERKE-Dropdown „Referenzliste"
 

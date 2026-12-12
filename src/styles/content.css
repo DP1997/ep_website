@@ -339,10 +339,3 @@ production stylesheet in assets/built/screen.css using gulp dev
 img.gatsby-resp-image-image { border-radius: 10px !important;}
 
 img {border-radius: 10px;}
-
-/* DEV-14: Werkbilder in den Detailansichten sind scharfkantig. Karten und
-   Thumbnails in den Übersichten behalten den Radius. */
-.ps-detail img,
-.fw-work img,
-.wc img,
-.wc-hero { border-radius: 0; }
