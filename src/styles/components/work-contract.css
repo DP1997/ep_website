@@ -27,7 +27,15 @@
    cqw-abgeleiteten Masse (Bildbreiten, Gaps), sodass das Raster
    proportional bleibt. */
 .wc[data-hero-fit] {
-  width: min(82vw, calc(100svh * var(--fit-ar, 0.82)));
+  width: min(82vw, calc(100svh * var(--hero-ar, 0.82)));
+}
+
+/* Vierer-Reihe: Breite folgt dem Zeilen-Aspekt (Summe der vier Einzel-
+   aspekte), nicht dem Hero. 120px Budget fuer Header + Luft; /0.955 rechnet
+   die drei 1,5-%-Gaps der Zeile heraus. Steht nach dem hero_fit-Block,
+   damit es bei quad-Seiten gewinnt. */
+.wc[data-row-fit] {
+  width: min(82vw, calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
 }
 
 @media (max-width: 900px) {
@@ -783,9 +791,15 @@
 .wc[data-work='impuls'][data-layout='dim'] .wc-body {
   margin-top: auto;
 }
-/* Ecce B: K2-Hero ist hochformatig; H0 mit Hero-AR begrenzen. */
-.wc[data-work='ecce_homo'][data-canonical='K2'][data-hero-fit] {
-  width: min(82vw, calc((100svh - 18rem) * var(--hero-ar, 0.82)));
+/* Ecce B: K2 ist eine Vierer-Reihe - die Blattbreite folgt dem Zeilen-Aspekt
+   (Summe der vier Einzelaspekte), nicht dem hochformatigen Hero. So wird die
+   Reihe maximal gross und bleibt mit Titel/Subtitel im Viewport (H0).
+   18rem Budget fuer Header/Titel, /0.955 rechnet die drei Gaps heraus.
+   Unter 901px gilt die Mobile-Breite (88vw, s. o.). */
+@media (min-width: 901px) {
+  .wc[data-work='ecce_homo'][data-canonical='K2'][data-row-fit] {
+    width: min(82vw, calc((100svh - 18rem) * var(--row-ar, 2.6) / 0.955));
+  }
 }
 /* K3 nutzt die historische Blattbreite; H0 wird separat geprüft. */
 .wc[data-canonical='K3'] {
