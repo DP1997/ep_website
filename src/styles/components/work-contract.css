@@ -44,9 +44,17 @@
 }
 
 /* KAB-Seiten haben zusaetzlich den [data-kab][data-hero-fit]-Fit (0,3,0);
-   die Datenzeile (quad/lform) muss dagegen gewinnen (0,4,0). */
+   die Datenzeile (quad) muss dagegen gewinnen (0,4,0). */
 .wc[data-kab][data-row-fit][data-hero-fit] {
   width: min(var(--wc-a9-w, 82vw), calc((100svh - 120px) * var(--row-ar, 2.6) / 0.955));
+}
+
+/* Mehrzeilige Sonderseiten (stack4): kein Hoehen-Fit, nur der A9-Cap. */
+.wc[data-cap-fit] {
+  width: var(--wc-a9-w, 82vw);
+}
+.wc[data-kab][data-cap-fit][data-hero-fit] {
+  width: var(--wc-a9-w, 82vw);
 }
 
 @media (max-width: 900px) {

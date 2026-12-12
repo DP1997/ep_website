@@ -141,7 +141,7 @@ const SITE_TITLE = "Elke Pfaffmann";
 		<script is:inline>
 			(function () {
 				function apply() {
-					var wc = document.querySelector('.wc[data-row-fit]');
+					var wc = document.querySelector('.wc[data-row-fit], .wc[data-cap-fit]');
 					if (!wc) return;
 					var cw = document.documentElement.clientWidth;
 					var cap = cw - 2 * (44 + 0.06 * cw);
