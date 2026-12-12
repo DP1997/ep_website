@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { compareWorks } from '../lib/sort';
+import portrait from '../assets/portrait.jpg';
 
 // Alle Werke laden, um kuratierte Auswahl dynamisch zu verknüpfen.
 // hidden-Einträge (Quellen kombinierter Seiten) nicht in Hero/Karten zeigen.
@@ -120,28 +121,42 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
 
   <!-- Künstlerische Position + Link zur Biographie (Text: src/assets/kuenstlerische_position.txt) -->
   <section class="intro" id="intro" data-reveal>
-    <p class="intro__text">
-      Seit 1987 realisiere ich künstlerische Gestaltungen in der Architektur. Glas und Email
-      sind die Materialien, die ich bevorzugt für mein Spezialgebiet Kunst im öffentlichen
-      Raum/Kunst am Bau einsetze.
-    </p>
-    <p class="intro__text">
-      Wird ein Konzept für eine künstlerische Gestaltung angefragt, so steht für mich immer der
-      zu gestaltende Ort im Mittelpunkt meiner ästhetischen Intervention. Es ist für meine
-      künstlerische Inspiration und Arbeit von großer Bedeutung, die Atmosphäre des Raumes
-      selbst zu erfahren und zu erleben, die Nutzer des Gebäudes kennenzulernen und zu wissen,
-      welche Anforderungen an den Raum gestellt werden. Vor Ort versuche ich zu erspüren, welche
-      Art der Gestaltung sich eignet und welche inhaltliche Assoziationen, welcher
-      Bedeutungshorizont sich anbietet. Jedes Projekt stellt eine ganz neue Herausforderung dar
-      und verlangt eine individuelle Kreativität.
-    </p>
-    <p class="intro__text">
-      Lösungsmöglichkeiten erarbeite ich zunächst skizzenhaft, dann weiter konkretisierend als
-      Collage oder direkt mit dem Material und den Farben selbst, in welchen das Werk realisiert
-      werden soll. Immer ist es meine Absicht, die leisen Zwischentöne zu erspüren, die der Raum
-      braucht um ein ganz besonderer Ort mit einer außergewöhnlichen Ausstrahlung zu werden
-    </p>
-    <a class="intro__link" href={`${BASE_URL}bio`}>Zur Biographie</a>
+    <h2 class="section-title">Künstlerische Position</h2>
+    <div class="intro__grid">
+      <figure class="intro__portrait">
+        <Image
+          src={portrait}
+          alt="Porträt Elke Pfaffmann"
+          widths={[300, 600]}
+          sizes="(min-width: 901px) 300px, 60vw"
+          loading="lazy"
+        />
+      </figure>
+      <div class="intro__body">
+        <p class="intro__text">
+          Seit 1987 realisiere ich künstlerische Gestaltungen in der Architektur. Glas und Email
+          sind die Materialien, die ich bevorzugt für mein Spezialgebiet Kunst im öffentlichen
+          Raum/Kunst am Bau einsetze.
+        </p>
+        <p class="intro__text">
+          Wird ein Konzept für eine künstlerische Gestaltung angefragt, so steht für mich immer der
+          zu gestaltende Ort im Mittelpunkt meiner ästhetischen Intervention. Es ist für meine
+          künstlerische Inspiration und Arbeit von großer Bedeutung, die Atmosphäre des Raumes
+          selbst zu erfahren und zu erleben, die Nutzer des Gebäudes kennenzulernen und zu wissen,
+          welche Anforderungen an den Raum gestellt werden. Vor Ort versuche ich zu erspüren, welche
+          Art der Gestaltung sich eignet und welche inhaltliche Assoziationen, welcher
+          Bedeutungshorizont sich anbietet. Jedes Projekt stellt eine ganz neue Herausforderung dar
+          und verlangt eine individuelle Kreativität.
+        </p>
+        <p class="intro__text">
+          Lösungsmöglichkeiten erarbeite ich zunächst skizzenhaft, dann weiter konkretisierend als
+          Collage oder direkt mit dem Material und den Farben selbst, in welchen das Werk realisiert
+          werden soll. Immer ist es meine Absicht, die leisen Zwischentöne zu erspüren, die der Raum
+          braucht um ein ganz besonderer Ort mit einer außergewöhnlichen Ausstrahlung zu werden
+        </p>
+        <a class="intro__link" href={`${BASE_URL}bio`}>Zur Biographie</a>
+      </div>
+    </div>
   </section>
 
   <!-- Arbeitsprozess: Perlenkette, endlos von links nach rechts -->
@@ -542,20 +557,44 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
     transform: none;
   }
 
-  /* Intro */
+  /* Künstlerische Position: Porträt links, Text im Blocksatz rechts */
   .intro {
-    max-width: 720px;
+    max-width: var(--large);
     margin: 0 auto;
-    padding: calc(var(--margin) * 2) var(--margin);
-    text-align: center;
+    padding: calc(var(--margin) * 2) var(--margin) calc(var(--margin) * 2);
+    text-align: left;
+  }
+
+  .intro__grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .intro__portrait {
+    margin: 0;
+  }
+
+  .intro__portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+  }
+
+  .intro__body {
+    min-width: 0;
   }
 
   .intro__text {
     font-family: var(--font-serif);
-    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-    line-height: 1.6;
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    line-height: 1.7;
     color: var(--color-base);
-    margin: 0 0 1.5rem;
+    text-align: justify;
+    hyphens: auto;
+    margin: 0 0 1.2rem;
   }
 
   .intro__link {
@@ -782,6 +821,20 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
 
   /* Responsive */
   @media (max-width: 740px) {
+    .intro__grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .intro__portrait {
+      max-width: 300px;
+    }
+
+    .intro__text {
+      text-align: left;
+      hyphens: manual;
+    }
+
     .hero {
       height: 100svh;
     }
