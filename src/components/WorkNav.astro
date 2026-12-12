@@ -118,10 +118,17 @@ const hrefFor = (work: (typeof works)[number]) =>
       node.style.visibility = 'hidden';
     });
 
+    // Bezugsrahmen ist der Site-Rahmen (body, max-width 1920), nicht der
+    // rohe Viewport: auf breiten Monitoren liegt der Rahmen zentriert, die
+    // Pfeile müssen aber im 9-%-Gutter ZWISCHEN Rahmen und Blatt sitzen -
+    // sonst stehen sie weit draussen im Leerraum.
+    const frame = document.body.getBoundingClientRect();
+    const leftGutter = rect.left - frame.left;
+    const rightGutter = frame.right - rect.right;
     const fits =
       window.innerWidth > 900 &&
-      rect.left >= size + air &&
-      window.innerWidth - rect.right >= size + air;
+      leftGutter >= size + air &&
+      rightGutter >= size + air;
     if (!fits) {
       if (prev) prev.style.display = 'none';
       if (next) next.style.display = 'none';
@@ -135,8 +142,8 @@ const hrefFor = (work: (typeof works)[number]) =>
       (node as HTMLElement).style.visibility = 'visible';
     };
 
-    place(prev, (rect.left - size) / 2);
-    place(next, (rect.right + window.innerWidth) / 2 - half);
+    place(prev, frame.left + (leftGutter - size) / 2);
+    place(next, frame.right - rightGutter + (rightGutter - size) / 2);
   }
 
   const scheduleWorkNav = () => requestAnimationFrame(setupWorkNav);
