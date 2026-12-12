@@ -550,6 +550,13 @@ const lightboxUrl = img ? await makeLightboxSrc(img) : '';
      füllt, Metainformationen mit Blick erfasst) bleibt unangetastet. */
   .fw-work__frame {
     position: relative;
+    transition: box-shadow 0.2s ease;
+  }
+
+  /* DEV-14: Klick-Hinweis als petrol-Innenrahmen, kein Zoom/Lift. */
+  .fw-work__frame:hover,
+  .fw-work__frame:focus-within {
+    box-shadow: inset 0 0 0 3px var(--color-primary);
   }
 
   .fw-work__btn {
