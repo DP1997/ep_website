@@ -7,12 +7,11 @@ STATUS-REGISTRY (maschinenlesbar — Orchestrator A arbeitet mit dieser Liste)
 Format: ID | Status: offen | in_progress | fertig | wartet
 
 OFFEN (ohne Input erledigbar):
-A3.9   | Status: offen
 DEV-11 | Status: offen
 DEV-1  | Status: offen
 DEV-5  | Status: offen
 DEV-12 | Status: offen
-DEV-13 | Status: offen
+DEV-13 | Status: in_progress
 DEV-14 | Status: offen
 
 WARTET (auf Künstlerin-Text):
@@ -110,14 +109,12 @@ Seiten & Features:
   Vita neu sortiert, Jurorin ergänzt
 - DEV-10 "Aktuelles"-Seite: entfällt (10.12.2026) — wird nicht umgesetzt;
   Reiter "AKTUELL" aus der Navigation und Route /news entfernt
+- A3.9 + B1.2 Erste Seite: Porträtfoto + künstlerische Position als eigener
+  Abschnitt auf der Landingpage (Porträt links, Text im Blocksatz rechts)
 
 =================================================
 OFFEN — OHNE INPUT (technisch erledigbar)
 =================================================
-
-- A3.9 + B1.2) Erste Seite: Porträtfoto + Philosophie/künstlerische Position
-  kombinieren. (ANMERKUNG: Statement existiert bereits auf index.astro und
-  bio.astro; Porträtfoto auf der Startseite fehlt noch.)
 
 - DEV-11) KAB-Referenzen: 9 Einträge ohne Detailseite — Detailansichten
   einpflegen (Egbert-Grundschule Trier, Schulsporthalle Bad Bergzabern,
