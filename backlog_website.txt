@@ -8,7 +8,7 @@ Format: ID | Status: offen | in_progress | fertig | wartet
 
 OFFEN (ohne Input erledigbar):
 DEV-11 | Status: offen
-DEV-1  | Status: offen
+DEV-1  | Status: in_progress
 DEV-5  | Status: offen
 DEV-12 | Status: offen
 
