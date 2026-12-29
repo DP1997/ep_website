@@ -23,13 +23,63 @@ B2.3   | Status: wartet
 B2.4   | Status: wartet
 B2.10  | Status: wartet
 
+KORREKTUREN 15./17.12.2026 (Details: Abschnitt „KORREKTUREN HOMEPAGE“):
+K-A1   | Status: offen
+K-A4   | Status: offen
+K-A5   | Status: offen
+K-A6   | Status: offen
+K-A7   | Status: offen
+K-A9   | Status: offen
+K-A10  | Status: offen
+K-A11  | Status: offen
+K-A12  | Status: offen
+K-A14  | Status: offen
+K-A15  | Status: offen
+K-A17  | Status: offen
+K-A18  | Status: offen
+K-A19  | Status: offen
+K-A22  | Status: offen
+K-A23  | Status: offen
+K-A24  | Status: offen
+K-A32  | Status: offen
+K-A34  | Status: offen
+K-B1   | Status: offen
+K-B2   | Status: offen
+K-B3.1 | Status: offen
+K-B3.2 | Status: offen
+K-B3.4 | Status: offen
+K-B3.6 | Status: offen
+K-B3.7 | Status: offen
+K-B3.8 | Status: offen
+K-B3.9 | Status: offen
+K-B3.10| Status: offen
+K-B3.12| Status: offen
+K-B3.13| Status: offen
+K-B3.14| Status: offen
+K-B3.15| Status: offen
+K-B3.16| Status: offen
+K-B3.17| Status: offen
+
+K-A2   | Status: wartet
+K-A3   | Status: wartet
+K-A8   | Status: wartet
+K-A13  | Status: wartet
+K-A20  | Status: wartet
+K-A29  | Status: wartet
+K-B3.3 | Status: wartet
+
+
 Überlappungen: B3.2 enthält A2.12 (Paramente); B2.12a = B2.12 (Durchbruch,
 technischer Teil — erledigt, offen bleibt nur der Text). A2.9 ist in A1.7
 aufgegangen (Impuls/Uniklinik Mainz).
+  Neu: K-A34 = A1.7 (Impuls/Tanz), K-B3.10 = A1.8 (Atem),
+  K-B3.13 = B2.10 (Brückenglied), K-B3.15 = B2.4 (Zeichen),
+  K-B3.8 = B3.2 (Lot/Paramente), K-B3.9 = B2.12 (Durchbruch).
 
 Quellen:
 - TEIL A/B: Handschriftliche Notizen (Künstlerin), hochgeladen 24./25.08.2026
 - DEV: Manuell ergänzte Punkte des Entwicklers
+- KORREKTUREN: Korrekturen Homepage.docx (Künstlerin), 15./17.12.2026
 
 =================================================
 ABGEARBEITET
@@ -189,6 +239,136 @@ OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
 - B2.4) Zeichen: Neuformulierung des Textes nötig.
 
 - B2.10) Brückenglied: Neuformulierung des Textes nötig.
+
+=================================================
+KORREKTUREN HOMEPAGE — 15.12.2026 (Block A)
+Quelle: "Korrekturen Homepage.docx" (Künstlerin); Block A = 15.12.2026, Block B = 17.12.2026.
+Status: offen = technisch erledigbar | wartet = braucht Künstlerin-Input (Text/Bild/Entscheidung).
+Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A31, A33, B3.5, B3.11).
+-------------------------------------------------
+
+- K-A1) Biographie: Portraitfoto kennzeichnen mit Fotografen-Name „Karl Jotter“. | offen
+
+- K-A2) Kunst-am-Bau-Referenzen ordnen: entweder chronologisch oder nach Rubriken
+  (z. B. Schulen, Krankenhäuser); Werke-Übersicht jüngstes → ältestes. | wartet
+  (Entscheidung: welche der beiden Varianten)
+
+- K-A3) KABP-Übersicht: Karteikarten grau oder ganz ohne Rahmen (Rahmen zieht zu
+  viel Aufmerksamkeit auf den Text). | wartet (Design-Entscheidung)
+
+- K-A4) Ausstellungen: Struktur „Titel → Ausstellungstyp → Ort (Museum, Stadt)“;
+  Titel fett, danach ein Punkt. Beispiel: „Sinneswandeln II“ – APK im Kunsthaus
+  Frankenthal. | offen
+
+- K-A5) Vita chronologisch alt → jung; zwei Zeilen ergänzen: „seit 1991:
+  Künstlerisch tätig mit Schwerpunkt Kunst am Bau“ und „seit 2023: Jurorin der
+  Berufsverbände BBK und Bündnis Kunsthandwerk Rheinland-Pfalz für Kunst am Bau“. | offen
+
+- K-A6) Projektstudien chronologisch ordnen. | offen
+
+- K-A7) „Störche und Frösche“ von Projektstudien zu den Kunst-am-Bau-Referenzen
+  verschieben. | offen
+
+- K-A8) Neue Projektstudie ergänzen: Rheinwelle, Kirrweiler. | wartet (Bilder/Infos)
+
+- K-A9) Balla-Balla: das 2. Bild als Standbild verwenden. | offen
+
+- K-A10) Bubbles: Auftraggeber VG Flammersfeld eintragen; Fotos sind verzerrt
+  (korrigieren). | offen
+
+- K-A11) Dschungel: Jahr 2024, Auftraggeber Stadt Mainz. | offen
+
+- K-A12) Entwicklung: Auftraggeber Stadt Würth a. Rhein. | offen
+
+- K-A13) Sportler in Bewegung: Bild gegen „Standort 2“ auswechseln. | wartet (Bild/Stick)
+
+- K-A14) Stadttor und Skydance entfernen (Arbeiten mit Stefan Kindel). | offen
+
+- K-A15) Navigation: „Freie Arbeiten“ → „Werke“; Reiter „WERKE“ aufteilen in
+  „Kunst am Bau (profan, sakral)“ und „Werke (Glas, Malerei, Email)“. | offen
+
+- K-A17) Rechtschreibung „Maße“ prüfen und korrigieren — sitewide. | offen
+
+- K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
+  Metainformationsfeld (analog „Ort“). | offen
+
+- K-A19) Kunst am Bau: überall Variation K1 außer bei Villa Fuss und Impuls. | offen
+
+- K-A20) Marathon: weitere Fotos ergänzen (Stick). | wartet (Bilder)
+
+- K-A22) Aufbruch: „Arbeitsgemeinschaft mit Stefan Kindel“ ergänzen. | offen
+
+- K-A23) Glut umbenennen in „Weg“ (Bürgerhaus Gusterath); korrigierter Text liegt in
+  der Korrektur-Datei vor (drei Stelen aus gefustem Glas …). | offen
+
+- K-A24) Christophorus: „Arbeitsgemeinschaft mit S. Kindel“ ergänzen + neues
+  Detailbild unten. | offen (Text) / Bild wartet
+
+- K-A29) Regenwald: Gesamtansicht hinzufügen
+  (Lichtdecke_Kreuznach_Glaselemente_400x137_300dpi). | wartet (Bild)
+
+- K-A32) Paragraph: weitere Fotos ergänzen; Textinhalt beachten (18 Fenster auf
+  drei Etagen, abstrahiertes Paragraphenzeichen …). | offen (Text) / Fotos wartet
+
+- K-A34) Impuls: umbenennen in „Tanz“ + neuer Text + weiteres Bild
+  (cross-ref A1.7). | Text offen / Bild wartet
+
+=================================================
+KORREKTUREN HOMEPAGE — 17.12.2026 (Block B)
+-------------------------------------------------
+
+- K-B1) Sakral: Werke nach Bedeutung ordnen (nicht chronologisch); Überschriften
+  vergrößern. Reihenfolge: 1 Himmelspforte, 2 Himmelsband, 3 Maria, 4 Lot,
+  5 Schwelle, 6 Ernte, 7 Durchbruch, 8 Atem, 9 Ecce homo, 10 Nimm, 11 Brückenglied,
+  12 Weite, 13 Zeichen, 14 Schichtungen, 15 Gleiten. | offen
+
+- K-B2) Von allen Werken die Variante „Version 1“ wählen. | offen
+
+- K-B3.1) Himmelspforten: Jahr 2009; Blick in den Chorraum hervorheben;
+  mitgelieferte Texte (Dr. Markus Zink / Stadtkirche Groß-Gerau) abgleichen und
+  einarbeiten. | offen
+
+- K-B3.2) Himmelsband: Karteikarten-Preview muss ein bewusst gewählter, scharfer
+  Ausschnitt sein (aktuell unscharf); weitere Bilder im Ordner „homepage sakral“.
+  | offen (Crop) / Bilder wartet
+
+- K-B3.3) Hertlingshausen „Maria“: Reihenfolge der Bilder evtl. ändern; mittlere
+  Bilder sauber zuschneiden; weitere Bilder im Ordner. | wartet (Bilder)
+
+- K-B3.4) Lot: Jahr 2010, Paramente 2012; weitere Abbildungen im Ordner. | offen
+
+- K-B3.6) Ernte: Auftraggeber „Evang. Kirche Hessen“; Kapelle und Aufbahrungsraum
+  (linkes grünes Fenster besser in den Rahmen setzen); Titel → „Lebensband“. | offen
+
+- K-B3.7) Dornenkrone: als eigene Rubrik/Karteikarte separieren (zusammen mit den
+  Paramenten von Lot & Quell), Material „textil“. | offen
+
+- K-B3.8) Lot/Paramente: erstes Detailbild von links nach ganz rechts; Material
+  „Textil“; Satz „Paramente setzen die Gestaltung der Glasfenster … fort“ +
+  darunter die Paramenten-Entwürfe als neue Detailbilder. | offen (Satz) / Entwürfe wartet
+
+- K-B3.9) Durchbruch: Bildfolge tauschen — erst Foyer-Fensterabfolge, dann Kapelle
+  mit sitzender Person. | offen
+
+- K-B3.10) Atem: Titel und Text kommen von der Künstlerin (cross-ref A1.8);
+  Auftraggeber „Arbeiterwohlfahrt Bad Kreuznach“; Entstehungsjahr 2004; Ort
+  „Kapelle Lotte-Lemke-Haus, Bad Kreuznach“. | Metadaten offen / Text wartet
+
+- K-B3.12) Nimm: Titel ergänzen zu „Nimm zu dir“; Text ergänzen (Mt 1,20 …). | offen
+
+- K-B3.13) Brückenglied: Textergänzung („Versöhnung kein sanfter Prozess …“). | offen
+
+- K-B3.14) Weite: Entstehungsjahr 2002; Auftraggeber „Evang. Kirche Bodenseekreis“;
+  Werkangaben „Fusingglas, 5 Fenster je 50 × 180 cm“; anderes Foto vom fertigen
+  Raum (Stick). | Metadaten offen / Foto wartet
+
+- K-B3.15) Zeichen: Auftraggeber „Evang. Kirche Bodenseekreis“ ergänzen. | offen
+
+- K-B3.16) Schichtungen: Primärbild mit dem 2. Detailbild (Mitte der Detailzeile)
+  tauschen; Textinhalt beachten (JVA-Kapelle, Meistermann-Fenster). | offen
+
+- K-B3.17) Gleiten: Primärbild = 2. Detailbild (rechts unten); Titel → „Panta Rhei“;
+  Textkorrektur (Schmelzglastechnik/Fusing) + Textinhalt Panta rhei beachten. | offen
 
 =================================================
 HINWEISE
