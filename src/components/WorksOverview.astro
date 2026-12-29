@@ -1,11 +1,40 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { sortWorksWithVariants, yearNum } from '../lib/sort';
 
+interface Subsection {
+  id: string;
+  title: string;
+  tag: string;
+}
+
+interface CategoryCatalog {
+  title: string;
+  href: string;
+}
+
+interface Category {
+  id: string;
+  title: string;
+  isGroup: boolean;
+  subsections?: Subsection[];
+  catalog?: CategoryCatalog;
+  filter?: (w: CollectionEntry<'works'>) => boolean;
+}
+
+interface Props {
+  categories: Category[];
+  showFilter: boolean;
+  showProjektstudien?: boolean;
+}
+
+const { categories, showFilter, showProjektstudien = false } = Astro.props;
+
 const allWorks = (await getCollection('works')).filter((w) => !w.data.hidden);
-const projektstudien = await getCollection('projektstudien');
+const projektstudien: CollectionEntry<'projektstudien'>[] = showProjektstudien
+  ? await getCollection('projektstudien')
+  : [];
 // Stoerche & Froesche gehoert laut K-A7 zu den profanen Kunst-am-Bau-Projekten.
 const stoerche = projektstudien.find((p) => p.id.split('/').pop() === 'stoerche-froesche');
 const projektstudienGrid = projektstudien
@@ -39,26 +68,61 @@ function getCatalogCover(id: string) {
   return key ? allImages[key].default : null;
 }
 
+// Build works per category
+function getWorksForCategory(cat: Category) {
+  if ('filter' in cat && cat.filter) {
+    return sortWorksWithVariants(allWorks.filter(cat.filter));
+  }
+  if ('subsections' in cat && cat.subsections) {
+    return []; // group categories don't have works directly
+  }
+  return [];
+}
+
+// Katalog-Karte als Filtertreffer: kombiniert Kategorie + Material-Tags,
+// damit sie im gefilterten Ergebnis erscheint (z. B. „Freies Werk" + „Glas"
+// zeigt den Glaskatalog zuerst an).
+function catalogTags(cat: Category): string {
+  if ('filter' in cat && cat.filter && cat.id === 'glas') return 'Freies Werk,Glas';
+  if ('filter' in cat && cat.filter && cat.id === 'malerei') return 'Freies Werk,Malerei';
+  return '';
+}
+
+const worksByCategory = Object.fromEntries(
+  categories.map(cat => [cat.id, getWorksForCategory(cat)])
+);
+
+// Werke, die auf dieser Seite tatsaechlich sichtbar sind: Basis fuer
+// Chip-Listen, Trefferzahlen und Relevanz-Sortierung.
+const visibleWorksMap = new Map<string, CollectionEntry<'works'>>();
+categories.forEach(cat => {
+  const works = 'subsections' in cat && cat.subsections
+    ? allWorks.filter(w => cat.subsections!.some(sub => w.data.tags.kontext.includes(sub.tag)))
+    : 'filter' in cat && cat.filter
+      ? allWorks.filter(cat.filter)
+      : [];
+  works.forEach(w => visibleWorksMap.set(w.id, w));
+});
+const visibleWorks = [...visibleWorksMap.values()];
+
 // Schlüsselbegriffe: absteigend nach Relevanz sortieren, wobei Relevanz die
 // Anzahl der Kunst-am-Bau-Projekte ist, die diesen Begriff teilen. Der Begriff
 // mit den meisten Kunst-am-Bau-Treffern steht zuerst. Bei Gleichstand bleibt
 // die Eingabereihenfolge (alphabetisch) erhalten — sort ist stabil.
-const kabWorks = allWorks.filter(w => w.data.tags.kategorie.includes('Kunst am Bau'));
-
 function sortByRelevanceDesc(tags: string[], key: string): string[] {
-  const count = (tag: string) => kabWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
+  const count = (tag: string) => visibleWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
   return tags.slice().sort((a, b) => count(b) - count(a));
 }
 
-const kategorieTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.kategorie).filter(Boolean))], 'kategorie');
-const kontextTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.kontext).filter(Boolean))], 'kontext');
-const gebaeudetypTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.gebaeudetyp).filter(Boolean))], 'gebaeudetyp');
-const materialTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.material).filter(Boolean))], 'material');
+const kategorieTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.kategorie).filter(Boolean))], 'kategorie');
+const kontextTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.kontext).filter(Boolean))], 'kontext');
+const gebaeudetypTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.gebaeudetyp).filter(Boolean))], 'gebaeudetyp');
+const materialTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.material).filter(Boolean))], 'material');
 
 // Trefferzahlen pro Schlüsselbegriff (Anzahl Werke, die den Begriff tragen).
 // Wird am Chip als dezentes Label angezeigt (State of the Art bei Facet-Filtern).
 function tagCount(tag: string, key: string): number {
-  return allWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
+  return visibleWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
 }
 const materialCounts = Object.fromEntries(materialTags.map(t => [t, tagCount(t, 'material')]));
 const kategorieCounts = Object.fromEntries(kategorieTags.map(t => [t, tagCount(t, 'kategorie')]));
@@ -82,73 +146,12 @@ const tagGroups = [
   { label: 'Material', key: 'material', tags: materialTags, single: false },
 ];
 
-// Primary categories
-const categories = [
-  {
-    id: 'kunst_am_bau',
-    title: 'Kunst am Bau',
-    isGroup: true,
-    subsections: [
-      { id: 'profan',  title: 'Profan',  tag: 'Profan' },
-      { id: 'sakral',  title: 'Sakral',  tag: 'Sakral' },
-    ],
-  },
-  {
-    id: 'glas',
-    title: 'Glas',
-    isGroup: false,
-    catalog: {
-      title: 'Katalog Fusingglas',
-      href: `${BASE_URL}katalog/glas`,
-    },
-    filter: (w: typeof allWorks[number]) =>
-      w.data.tags.kategorie.includes('Freies Werk') && w.data.tags.material.includes('Glas'),
-  },
-  {
-    id: 'malerei',
-    title: 'Malerei',
-    isGroup: false,
-    catalog: {
-      title: 'Katalog Malerei',
-      href: `${BASE_URL}katalog/malerei`,
-    },
-    filter: (w: typeof allWorks[number]) =>
-      w.data.tags.kategorie.includes('Freies Werk') && w.data.tags.material.includes('Malerei'),
-  },
-];
-
 // Sort key: erste Jahreszahl; Werke ohne Datum (z. B. "t.b.d.") bekommen 0 und landen hinten.
-
-// Build works per category
-function getWorksForCategory(cat: typeof categories[number]) {
-  if ('filter' in cat && cat.filter) {
-    return sortWorksWithVariants(allWorks.filter(cat.filter));
-  }
-  if ('subsections' in cat && cat.subsections) {
-    return []; // group categories don't have works directly
-  }
-  return [];
-}
-
-// Katalog-Karte als Filtertreffer: kombiniert Kategorie + Material-Tags,
-// damit sie im gefilterten Ergebnis erscheint (z. B. „Freies Werk" + „Glas"
-// zeigt den Glaskatalog zuerst an).
-function catalogTags(cat: typeof categories[number]): string {
-  if ('filter' in cat && cat.filter && cat.id === 'glas') return 'Freies Werk,Glas';
-  if ('filter' in cat && cat.filter && cat.id === 'malerei') return 'Freies Werk,Malerei';
-  return '';
-}
-
-const worksByCategory = Object.fromEntries(
-  categories.map(cat => [cat.id, getWorksForCategory(cat)])
-);
-
-// Flat, date-sorted list of all works for the filtered result view
-const allWorksSorted = sortWorksWithVariants([...allWorks]);
 ---
 
-<BaseLayout>
-  <div class="bio-section work-layout">
+<div class="bio-section work-layout">
+  {showFilter && (
+    <Fragment>
     <!-- Anker: vertikaler Papier-Tab, immer sichtbar, mittig am linken Rand.
          Linke Kante klebt an der Fuge --seam (== Drawer-Rechenkante). -->
       <button class="filter-anchor" id="filter-anchor" type="button" aria-expanded="false" aria-controls="filter-drawer">
@@ -224,17 +227,23 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         </svg>
         <span id="filter-toast-text"></span>
       </div>
+    </Fragment>
+  )}
 
     <div class="work-content">
-      <!-- Flat filtered results (shown only when a filter is active) -->
-      <div class="filter-results" id="filter-results" hidden>
-        <!-- Statuszeile: zeigt aktive Filter + Entfernen-Buttons (Vorschlag 4) -->
-        <div class="filter-statusbar" id="filter-statusbar" hidden>
-          <span class="filter-statusbar-label">Gefiltert nach:</span>
-          <span class="filter-statusbar-chips" id="filter-statusbar-chips"></span>
+      {showFilter && (
+        <Fragment>
+        <!-- Flat filtered results (shown only when a filter is active) -->
+        <div class="filter-results" id="filter-results" hidden>
+          <!-- Statuszeile: zeigt aktive Filter + Entfernen-Buttons (Vorschlag 4) -->
+          <div class="filter-statusbar" id="filter-statusbar" hidden>
+            <span class="filter-statusbar-label">Gefiltert nach:</span>
+            <span class="filter-statusbar-chips" id="filter-statusbar-chips"></span>
+          </div>
+          <div class="bio-art-grid" id="filter-results-grid"></div>
         </div>
-        <div class="bio-art-grid" id="filter-results-grid"></div>
-      </div>
+        </Fragment>
+      )}
 
     {categories.map(cat => {
       if ('isGroup' in cat && cat.isGroup && 'subsections' in cat && cat.subsections) {
@@ -372,6 +381,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       );
     })}
 
+    {showProjektstudien && (
     <div class="category-section" data-category="projektstudien" id="projektstudien">
       <h2 class="bio-section-title">Projektstudien</h2>
       <div class="bio-art-grid">
@@ -393,6 +403,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         })}
       </div>
     </div>
+    )}
     </div>
   </div>
   
@@ -408,8 +419,122 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   });
 </script>
 
-</BaseLayout>
+<script>
+  // Aufklapp-Logik + Hash-Ziel: laeuft auf beiden Uebersichten (mit/ohne Filter).
+  function countColumns(grid) {
+    var style = getComputedStyle(grid);
+    var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0;
+    var width = grid.clientWidth;
+    return Math.max(1, Math.floor((width + gap) / (280 + gap)));
+  }
 
+  function hasActiveFilter() {
+    return document.querySelectorAll('.tag-chip[aria-pressed="true"]').length > 0;
+  }
+
+  function updateGrid(grid) {
+    var gridId = grid.getAttribute('data-expand');
+    var btn = document.querySelector('.expand-btn[data-target="' + gridId + '"]');
+    if (!btn) return;
+
+    var visibleCards = Array.from(grid.querySelectorAll('.bio-art-card:not(.tag-hidden)'));
+    var cols = countColumns(grid);
+    var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    var isFiltering = hasActiveFilter();
+
+    // When a filter is active, show ALL matching cards (user knows what they want)
+    // When no filter, use expand/collapse logic (show first row only)
+    visibleCards.forEach(function(card, i) {
+      if (isFiltering || isExpanded || i < cols) {
+        card.classList.remove('is-hidden');
+      } else {
+        card.classList.add('is-hidden');
+      }
+    });
+
+    // Ensure tag-hidden cards stay hidden
+    var hiddenByTag = Array.from(grid.querySelectorAll('.bio-art-card.tag-hidden'));
+    hiddenByTag.forEach(function(card) {
+      card.classList.add('is-hidden');
+    });
+
+    // Hide expand button when filtering (all cards already visible)
+    if (isFiltering) {
+      btn.style.display = 'none';
+    } else {
+      btn.style.display = visibleCards.length <= cols ? 'none' : '';
+    }
+  }
+
+  function setupWorkGrids() {
+    // Doppelbindung unterbinden (gleiches Muster wie data-filter-init).
+    if (document.body.getAttribute('data-expand-init') === '1') return;
+    document.body.setAttribute('data-expand-init', '1');
+
+    var grids = document.querySelectorAll('[data-expand]');
+    var buttons = document.querySelectorAll('.expand-btn');
+
+    grids.forEach(function(grid) { updateGrid(grid); });
+
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-target');
+        var grid = document.querySelector('[data-expand="' + targetId + '"]');
+        if (!grid) return;
+
+        var expanding = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', expanding ? 'true' : 'false');
+        btn.querySelector('.expand-btn-text').textContent = expanding ? 'Weniger anzeigen' : 'Mehr anzeigen';
+        btn.querySelector('.expand-btn-arrow').classList.toggle('rotated', expanding);
+
+        updateGrid(grid);
+      });
+    });
+
+    var observer = new ResizeObserver(function() {
+      grids.forEach(function(grid) { updateGrid(grid); });
+    });
+    grids.forEach(function(grid) { observer.observe(grid); });
+  }
+
+  // Filter-Skript meldet Filterwechsel, damit die Grids neu berechnet werden.
+  document.addEventListener('works:grids-refresh', function() {
+    document.querySelectorAll('[data-expand]').forEach(function(grid) { updateGrid(grid); });
+  });
+
+  // Direkter Aufruf beim initialen Laden + astro:page-load für jede View-
+  // Transition. setupWorkGrids markiert den body selbst (Guard): Nach einer
+  // View-Transition ersetzt Astro den body, der Guard zieht auf das frische
+  // Document um und bindet die Listener an die neuen Elemente.
+  setupWorkGrids();
+  document.addEventListener('astro:page-load', setupWorkGrids);
+
+  // Hash-Ziel (z. B. /werke#glas): Sektion unter den Header scrollen und ggf.
+  // aufklappen. Der Aufklapp-Zustand haengt an aria-expanded der .expand-btn
+  // (kein Klassenname) — dieselbe Bedingung wie im bestehenden Expander.
+  var reduceMotionHash = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyHashTarget() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var section = document.querySelector('.category-section[data-category="' + id + '"]')
+      || document.getElementById(id);
+    if (!section) return;
+    var btn = section.querySelector('.expand-btn');
+    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    requestAnimationFrame(function () {
+      section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
+    });
+  }
+  // Direkter Aufruf wie bei setupWorkGrids: deckt den ersten Besuch ab, bei
+  // dem das Skript erst waehrend der View-Transition geladen wird (der
+  // astro:page-load-Listener kommt sonst zu spaet und das Hash-Ziel wird
+  // nicht aufgeklappt/angescrollt). hashchange deckt Hash-only-Wechsel ab.
+  applyHashTarget();
+  window.addEventListener('hashchange', applyHashTarget);
+  document.addEventListener('astro:page-load', applyHashTarget);
+</script>
+
+{showFilter && (
 <script>
   function setupWorkPage() {
     // Doppelbindung unterbinden: Bei View-Transitions ersetzt Astro den body
@@ -466,6 +591,22 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     var categorySections = document.querySelectorAll('.category-section');
     var filterAnchor = document.getElementById('filter-anchor');
     var filterDrawer = document.getElementById('filter-drawer');
+    // Scope-Attribut fuer JS-erzeugte Elemente (Astro-CSS) zur Laufzeit vom
+    // Drawer ableiten statt einen Hash hardzucoden.
+    var scopeAttr = null;
+    if (filterDrawer) {
+      filterDrawer.getAttributeNames().some(function(name) {
+        if (name.indexOf('data-astro-cid') === 0) {
+          scopeAttr = name;
+          return true;
+        }
+        return false;
+      });
+    }
+    function applyScope(el) {
+      if (scopeAttr) el.setAttribute(scopeAttr, '');
+      return el;
+    }
     var filterDrawerClose = document.getElementById('filter-drawer-close');
     var filterScrim = document.getElementById('filter-scrim');
     var filterCount = null;
@@ -622,9 +763,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         categorySections.forEach(function(section) {
           section.classList.remove('category-hidden');
         });
-        document.querySelectorAll('[data-expand]').forEach(function(grid) {
-          updateGrid(grid);
-        });
+        document.dispatchEvent(new CustomEvent('works:grids-refresh'));
       }
 
       updateFilterUI(activeTags);
@@ -645,15 +784,15 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
           // Astro-scoped CSS matcht nur mit data-astro-cid-Attribut — das
           // statische HTML bekommt es automatisch, JS-erzeugte Elemente
           // müssen es selbst tragen.
-          chip.setAttribute('data-astro-cid-r3bc3sjw', '');
+          applyScope(chip);
           // Text + rotes X als eigene Spans (X klickbar, Text petrol/weiß).
           var text = document.createElement('span');
           text.className = 'filter-statusbar-chip-text';
-          text.setAttribute('data-astro-cid-r3bc3sjw', '');
+          applyScope(text);
           text.textContent = tag;
           var x = document.createElement('span');
           x.className = 'filter-statusbar-chip-x';
-          x.setAttribute('data-astro-cid-r3bc3sjw', '');
+          applyScope(x);
           x.setAttribute('aria-hidden', 'true');
           x.textContent = '×';
           chip.appendChild(text);
@@ -1177,76 +1316,6 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       }
     });
 
-    // --- Expandable Grids ---
-    var grids = document.querySelectorAll('[data-expand]');
-    var buttons = document.querySelectorAll('.expand-btn');
-
-    function countColumns(grid) {
-      var style = getComputedStyle(grid);
-      var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0;
-      var width = grid.clientWidth;
-      return Math.max(1, Math.floor((width + gap) / (280 + gap)));
-    }
-
-    function hasActiveFilter() {
-      return document.querySelectorAll('.tag-chip[aria-pressed="true"]').length > 0;
-    }
-
-    function updateGrid(grid) {
-      var gridId = grid.getAttribute('data-expand');
-      var btn = document.querySelector('.expand-btn[data-target="' + gridId + '"]');
-      if (!btn) return;
-
-      var visibleCards = Array.from(grid.querySelectorAll('.bio-art-card:not(.tag-hidden)'));
-      var cols = countColumns(grid);
-      var isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      var isFiltering = hasActiveFilter();
-
-      // When a filter is active, show ALL matching cards (user knows what they want)
-      // When no filter, use expand/collapse logic (show first row only)
-      visibleCards.forEach(function(card, i) {
-        if (isFiltering || isExpanded || i < cols) {
-          card.classList.remove('is-hidden');
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
-
-      // Ensure tag-hidden cards stay hidden
-      var hiddenByTag = Array.from(grid.querySelectorAll('.bio-art-card.tag-hidden'));
-      hiddenByTag.forEach(function(card) {
-        card.classList.add('is-hidden');
-      });
-
-      // Hide expand button when filtering (all cards already visible)
-      if (isFiltering) {
-        btn.style.display = 'none';
-      } else {
-        btn.style.display = visibleCards.length <= cols ? 'none' : '';
-      }
-    }
-
-    grids.forEach(function(grid) { updateGrid(grid); });
-
-    buttons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var targetId = btn.getAttribute('data-target');
-        var grid = document.querySelector('[data-expand="' + targetId + '"]');
-        if (!grid) return;
-
-        var expanding = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', expanding ? 'true' : 'false');
-        btn.querySelector('.expand-btn-text').textContent = expanding ? 'Weniger anzeigen' : 'Mehr anzeigen';
-        btn.querySelector('.expand-btn-arrow').classList.toggle('rotated', expanding);
-
-        updateGrid(grid);
-      });
-    });
-
-    var observer = new ResizeObserver(function() {
-      grids.forEach(function(grid) { updateGrid(grid); });
-    });
-    grids.forEach(function(grid) { observer.observe(grid); });
   }
 
   // Direkter Aufruf beim initialen Laden + astro:page-load für jede View-
@@ -1256,31 +1325,8 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   setupWorkPage();
   document.addEventListener('astro:page-load', setupWorkPage);
 
-  // Hash-Ziel (z. B. /work#glas): Sektion unter den Header scrollen und ggf.
-  // aufklappen. Der Aufklapp-Zustand haengt an aria-expanded der .expand-btn
-  // (kein Klassenname) — dieselbe Bedingung wie im bestehenden Expander.
-  var reduceMotionHash = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function applyHashTarget() {
-    var id = location.hash.slice(1);
-    if (!id) return;
-    var section = document.querySelector('.category-section[data-category="' + id + '"]')
-      || document.getElementById(id);
-    if (!section) return;
-    var btn = section.querySelector('.expand-btn');
-    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
-    requestAnimationFrame(function () {
-      section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
-    });
-  }
-  // Direkter Aufruf wie bei setupWorkPage: deckt den ersten Besuch ab, bei
-  // dem das Skript erst waehrend der View-Transition geladen wird (der
-  // astro:page-load-Listener kommt sonst zu spaet und das Hash-Ziel wird
-  // nicht aufgeklappt/angescrollt). hashchange deckt Hash-only-Wechsel ab.
-  applyHashTarget();
-  window.addEventListener('hashchange', applyHashTarget);
-  document.addEventListener('astro:page-load', applyHashTarget);
-
 </script>
+)}
 
 <style>
   /* Anker als Karteikarten-Tab: Karte mit gestanztem Griffloch oben,

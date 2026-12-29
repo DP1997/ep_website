@@ -100,6 +100,7 @@ Seiten & Features:
   Variantenwahl ist Künstlerin-Entscheidung
 - DEV-14 Werk-Detailbilder: kein Hover-Zoom/Lift; petrol-Innenrahmen als Klick-Hinweis
 - DEV-15 Impressum & Datenschutz: Typo/Größen auf Site-Baseline
+- K-A15 Navigation: `Kunst am Bau` (Profan, Sakral, Projektstudien) + `Werke` (Glas, Malerei); Übersicht auf `/kunst-am-bau` und `/werke` aufgeteilt (29.12.2026)
 
 =================================================
 OFFEN — technisch erledigbar (Entwickler)
@@ -118,9 +119,6 @@ OFFEN — technisch erledigbar (Entwickler)
   Kirchmohr, Aussegnungshalle Frickingen, Universität Mainz). In bio.astro href: null.
 
 - K-A9) Balla-Balla: das 2. Bild als Standbild verwenden.
-
-- K-A15) Navigation: „Freie Arbeiten“ → „Werke“; Reiter „WERKE“ aufteilen in
-  „Kunst am Bau (profan, sakral)“ und „Werke (Glas, Malerei, Email)“.
 
 - K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
   Metainformationsfeld (analog „Ort“).

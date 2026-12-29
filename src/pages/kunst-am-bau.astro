@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorksOverview from '../components/WorksOverview.astro';
+import type { ComponentProps } from 'astro/types';
+type Category = ComponentProps<typeof WorksOverview>['categories'][number];
+const categories: Category[] = [
+  { id: 'kunst_am_bau', title: 'Kunst am Bau', isGroup: true,
+    subsections: [
+      { id: 'profan', title: 'Profan', tag: 'Profan' },
+      { id: 'sakral', title: 'Sakral', tag: 'Sakral' },
+    ] },
+];
+---
+<BaseLayout>
+  <WorksOverview categories={categories} showFilter={true} showProjektstudien={true} />
+</BaseLayout>
