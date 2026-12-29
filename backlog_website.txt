@@ -24,7 +24,7 @@ B2.4   | Status: wartet
 B2.10  | Status: wartet
 
 KORREKTUREN 15./17.12.2026 (Details: Abschnitt „KORREKTUREN HOMEPAGE“):
-K-A1   | Status: offen
+K-A1   | Status: fertig
 K-A4   | Status: offen
 K-A5   | Status: offen
 K-A6   | Status: offen
@@ -35,7 +35,7 @@ K-A11  | Status: fertig
 K-A12  | Status: fertig
 K-A14  | Status: offen
 K-A15  | Status: offen
-K-A17  | Status: offen
+K-A17  | Status: fertig
 K-A18  | Status: offen
 K-A19  | Status: offen
 K-A22  | Status: offen
@@ -252,7 +252,7 @@ Status: offen = technisch erledigbar | wartet = braucht Künstlerin-Input (Text/
 Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A31, A33, B3.5, B3.11).
 -------------------------------------------------
 
-- K-A1) Biographie: Portraitfoto kennzeichnen mit Fotografen-Name „Karl Jotter“. | offen
+- K-A1) Biographie: Portraitfoto kennzeichnen mit Fotografen-Name „Karl Jotter“. | fertig (29.12.2026)
 
 - K-A2) Kunst-am-Bau-Referenzen ordnen: entweder chronologisch oder nach Rubriken
   (z. B. Schulen, Krankenhäuser); Werke-Übersicht jüngstes → ältestes. | wartet
@@ -292,7 +292,7 @@ Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A3
 - K-A15) Navigation: „Freie Arbeiten“ → „Werke“; Reiter „WERKE“ aufteilen in
   „Kunst am Bau (profan, sakral)“ und „Werke (Glas, Malerei, Email)“. | offen
 
-- K-A17) Rechtschreibung „Maße“ prüfen und korrigieren — sitewide. | offen
+- K-A17) Rechtschreibung „Maße“ prüfen und korrigieren — sitewide. | fertig (29.12.2026: Mojibake „MaÃŸe“ in FWLayout.astro:213 gefixt)
 
 - K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
   Metainformationsfeld (analog „Ort“). | offen
