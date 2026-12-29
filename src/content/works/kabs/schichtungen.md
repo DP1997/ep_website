@@ -4,6 +4,7 @@ location: 'Hauskapelle JVA, Wittlich'
 description: 'Sicherheitsglas, Echtantikgläser, geätzt,gesandstrahlt, laminiert, 8 Fenster je 120 x 450cm'
 short: 'Fenstergestaltung'
 date: "2008"
+sortOrder: 7700
 client: 'Staatsbauamt Trier'
 image_layout: "1-3"
 image_dir: 'schichtungen'

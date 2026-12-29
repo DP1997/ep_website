@@ -23,32 +23,29 @@ B2.3   | Status: wartet
 B2.4   | Status: wartet
 B2.10  | Status: wartet
 
-KORREKTUREN 15./17.12.2026 (Details: Abschnitt „KORREKTUREN HOMEPAGE“):
-K-A1   | Status: fertig
+KORREKTUREN 15./17.12.2026 (Details: Abschnitt „KORREKTUREN HOMEPAGE“).
+Erledigt (29.12.2026): K-A1, K-A2, K-A7, K-A10, K-A11, K-A12, K-A14, K-A17, K-A19,
+K-B1, K-B2, K-B3.4, K-B3.6, K-B3.15 — Details im Abschnitt ABGEARBEITET.
+Offen/wartend bleiben:
 K-A4   | Status: offen
 K-A5   | Status: offen
 K-A6   | Status: offen
-K-A7   | Status: offen
+K-A8   | Status: wartet
 K-A9   | Status: offen
-K-A10  | Status: offen
-K-A11  | Status: fertig
-K-A12  | Status: fertig
-K-A14  | Status: offen
+K-A13  | Status: wartet
 K-A15  | Status: offen
-K-A17  | Status: fertig
 K-A18  | Status: offen
-K-A19  | Status: offen
+K-A20  | Status: wartet
 K-A22  | Status: offen
 K-A23  | Status: offen
 K-A24  | Status: offen
+K-A29  | Status: wartet
 K-A32  | Status: offen
 K-A34  | Status: offen
-K-B1   | Status: offen
-K-B2   | Status: offen
+K-B1b  | Status: offen
 K-B3.1 | Status: offen
 K-B3.2 | Status: offen
-K-B3.4 | Status: fertig
-K-B3.6 | Status: fertig
+K-B3.3 | Status: wartet
 K-B3.7 | Status: offen
 K-B3.8 | Status: offen
 K-B3.9 | Status: offen
@@ -56,18 +53,16 @@ K-B3.10| Status: wartet
 K-B3.12| Status: offen
 K-B3.13| Status: offen
 K-B3.14| Status: wartet
-K-B3.15| Status: fertig
 K-B3.16| Status: offen
 K-B3.17| Status: offen
+K-KLÄR | Status: wartet
 
-K-A2   | Status: wartet
 K-A3   | Status: wartet
 K-A8   | Status: wartet
 K-A13  | Status: wartet
 K-A20  | Status: wartet
 K-A29  | Status: wartet
 K-B3.3 | Status: wartet
-
 
 Überlappungen: B3.2 enthält A2.12 (Paramente); B2.12a = B2.12 (Durchbruch,
 technischer Teil — erledigt, offen bleibt nur der Text). A2.9 ist in A1.7
@@ -86,6 +81,31 @@ ABGEARBEITET
 =================================================
 
 Inhalt & Texte:
+
+- K-A1 Biographie: Portraitfoto-Credit „Karl Jotter“ ergänzt; Portrait auf der
+  Landingpage ist jetzt Link zur Biografie (Hover/Focus/Touch) (29.12.2026)
+- K-A2 KAB-Referenzen geordnet: Profan chronologisch absteigend, Sakral nach K-B1;
+  Bio-Referenzliste mit Spalte „Profan/Sakral“ (29.12.2026)
+- K-A7 „Störche & Frösche“ von Projektstudien zu den profanen KAB-Projekten
+  verschoben (erste Karte im Profan-Abschnitt, Jahr 2003/2025) (29.12.2026)
+- K-A11 Dschungel: Jahr 2024, Auftraggeber Stadt Mainz (29.12.2026)
+- K-A12 Entwicklung: Auftraggeber Stadt Wörth a. Rhein (29.12.2026)
+- K-A14 Stadttor und Skydance archiviert (Arbeiten mit Stefan Kindel) (29.12.2026)
+- K-A17 „Maße“-Mojibake in FWLayout.astro gefixt (29.12.2026)
+- K-A19 K1/K2-Varianten konsolidiert: überall K1, Villa Fuss + Impuls = K2;
+  50 Variantendateien archiviert; K1/K2-Kästchen aus den Werk-Karten entfernt;
+  glied -> brueckenglied, himmelspforten -> himmelspforte (29.12.2026)
+- K-B1 Sakral-Reihenfolge (manuell, Künstlerin) umgesetzt — via sortOrder (29.12.2026)
+- K-B2 „Version 1“: nur noch je eine Variante pro Werk (29.12.2026)
+- K-B3.4 Lot: Jahr 2010 gesetzt (29.12.2026)
+- K-B3.6 Ernte: Auftraggeber Evang. Kirche Hessen-Nassau (29.12.2026)
+- K-B3.15 Zeichen: Auftraggeber Evang. Kirche Bodenseekreis (29.12.2026)
+- Projektstudien chronologisch absteigend sortiert (29.12.2026)
+
+- K-A1 Biographie: Portraitfoto-Credit „Karl Jotter“ ergänzt (29.12.2026)
+- K-A2 KAB-Referenzen geordnet: Profan chronologisch absteigend, Sakral nach K-B1;
+  Bio-Referenzliste mit Spalte „Profan/Sakral“ (29.12.2026)
+- K-A17 „Maße“-Mojibake in FWLayout.astro gefixt (29.12.2026)
 - B3.3 Filter-Kategorie-Bugfix (4 Zuordnungen)
 - B3.5 Ort in allen Werk-Karten
 - Auftraggeber-Ergänzungen (A1.6, A2.6, A2.7, A2.8, B2.1, B2.5, B2.6, B2.9,
@@ -252,12 +272,6 @@ Status: offen = technisch erledigbar | wartet = braucht Künstlerin-Input (Text/
 Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A31, A33, B3.5, B3.11).
 -------------------------------------------------
 
-- K-A1) Biographie: Portraitfoto kennzeichnen mit Fotografen-Name „Karl Jotter“. | fertig (29.12.2026)
-
-- K-A2) Kunst-am-Bau-Referenzen ordnen: entweder chronologisch oder nach Rubriken
-  (z. B. Schulen, Krankenhäuser); Werke-Übersicht jüngstes → ältestes. | wartet
-  (Entscheidung: welche der beiden Varianten)
-
 - K-A3) KABP-Übersicht: Karteikarten grau oder ganz ohne Rahmen (Rahmen zieht zu
   viel Aufmerksamkeit auf den Text). | wartet (Design-Entscheidung)
 
@@ -292,12 +306,8 @@ Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A3
 - K-A15) Navigation: „Freie Arbeiten“ → „Werke“; Reiter „WERKE“ aufteilen in
   „Kunst am Bau (profan, sakral)“ und „Werke (Glas, Malerei, Email)“. | offen
 
-- K-A17) Rechtschreibung „Maße“ prüfen und korrigieren — sitewide. | fertig (29.12.2026: Mojibake „MaÃŸe“ in FWLayout.astro:213 gefixt)
-
 - K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
   Metainformationsfeld (analog „Ort“). | offen
-
-- K-A19) Kunst am Bau: überall Variation K1 außer bei Villa Fuss und Impuls. | offen
 
 - K-A20) Marathon: weitere Fotos ergänzen (Stick). | wartet (Bilder)
 
@@ -322,12 +332,7 @@ Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A3
 KORREKTUREN HOMEPAGE — 17.12.2026 (Block B)
 -------------------------------------------------
 
-- K-B1) Sakral: Werke nach Bedeutung ordnen (nicht chronologisch); Überschriften
-  vergrößern. Reihenfolge: 1 Himmelspforte, 2 Himmelsband, 3 Maria, 4 Lot,
-  5 Schwelle, 6 Ernte, 7 Durchbruch, 8 Atem, 9 Ecce homo, 10 Nimm, 11 Brückenglied,
-  12 Weite, 13 Zeichen, 14 Schichtungen, 15 Gleiten. | offen
-
-- K-B2) Von allen Werken die Variante „Version 1“ wählen. | offen
+- K-B1b) Sakral: Überschriften vergrößern. | offen
 
 - K-B3.1) Himmelspforten: Jahr 2009; Blick in den Chorraum hervorheben;
   mitgelieferte Texte (Dr. Markus Zink / Stadtkirche Groß-Gerau) abgleichen und
@@ -374,6 +379,11 @@ KORREKTUREN HOMEPAGE — 17.12.2026 (Block B)
 
 - K-B3.17) Gleiten: Primärbild = 2. Detailbild (rechts unten); Titel → „Panta Rhei“;
   Textkorrektur (Schmelzglastechnik/Fusing) + Textinhalt Panta rhei beachten. | offen
+
+- K-KLÄR) Rückfrage an die Künstlerin: Der Bio-Referenz-Eintrag „Aussegnungshalle
+  Frickingen (Bodenseekreis)“, 2003, hat keine Werkseite. Ist es ein eigenes Werk
+  oder eine Verwechslung mit „Weite“ (Ostrach, 2002) bzw. „Zeichen“ (Bürgerhaus,
+  2003)? Beide liegen ebenfalls im Bodenseekreis. | wartet
 
 =================================================
 HINWEISE

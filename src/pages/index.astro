@@ -124,13 +124,21 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
     <h2 class="section-title">Künstlerische Position</h2>
     <div class="intro__grid">
       <figure class="intro__portrait">
-        <Image
-          src={portrait}
-          alt="Porträt Elke Pfaffmann"
-          widths={[300, 600]}
-          sizes="(min-width: 901px) 300px, 60vw"
-          loading="lazy"
-        />
+        <a
+          class="intro__portrait-link"
+          href={`${BASE_URL}bio`}
+          aria-label="Zur Biographie von Elke Pfaffmann"
+        >
+          <Image
+            src={portrait}
+            alt="Porträt Elke Pfaffmann"
+            widths={[300, 600]}
+            sizes="(min-width: 901px) 300px, 60vw"
+            loading="lazy"
+          />
+          <span class="intro__portrait-overlay" aria-hidden="true">Zur Biographie</span>
+        </a>
+        <figcaption class="intro__portrait-credit">Foto: Karl Jotter</figcaption>
       </figure>
       <div class="intro__body">
         <p class="intro__text">
@@ -154,7 +162,6 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
           werden soll. Immer ist es meine Absicht, die leisen Zwischentöne zu erspüren, die der Raum
           braucht um ein ganz besonderer Ort mit einer außergewöhnlichen Ausstrahlung zu werden
         </p>
-        <a class="intro__link" href={`${BASE_URL}bio`}>Zur Biographie</a>
       </div>
     </div>
   </section>
@@ -576,11 +583,87 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
     margin: 0;
   }
 
-  .intro__portrait img {
+  /* Portrait ist klickbar: Hover/Focus blendet den Hinweis "Zur Biographie" ein. */
+  .intro__portrait-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .intro__portrait-link img {
     display: block;
     width: 100%;
     height: auto;
     border: 1px solid var(--color-border);
+    transition: transform 0.35s ease;
+  }
+
+  /* Haarfeine Petrol-Linie als Klick-Hinweis (wie bei den Werk-Detailbildern). */
+  .intro__portrait-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .intro__portrait-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans-serif);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    font-variant: small-caps;
+    color: var(--color-bg);
+    background: rgba(74, 154, 154, 0.55);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .intro__portrait-link:hover img,
+  .intro__portrait-link:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  .intro__portrait-link:hover::after,
+  .intro__portrait-link:focus-visible::after {
+    border-color: var(--color-primary);
+  }
+
+  .intro__portrait-link:hover .intro__portrait-overlay,
+  .intro__portrait-link:focus-visible .intro__portrait-overlay {
+    opacity: 1;
+  }
+
+  .intro__portrait-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  /* Fotografen-Credit: dezent unter dem Portrait, linksbuendig am Bild. */
+  .intro__portrait-credit {
+    margin-top: 0.6rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--color-base);
+    opacity: 0.65;
+  }
+
+  /* Touch: kein Hover -> Hinweis dauerhaft dezent sichtbar. */
+  @media (hover: none) {
+    .intro__portrait-overlay {
+      opacity: 1;
+      align-items: flex-end;
+      padding-bottom: 0.9rem;
+      background: linear-gradient(to top, rgba(20, 20, 20, 0.65), rgba(20, 20, 20, 0) 55%);
+    }
   }
 
   .intro__body {
@@ -595,27 +678,6 @@ const malereiCards = malereiWerke.map(toCard).filter((w) => w.img);
     text-align: justify;
     hyphens: auto;
     margin: 0 0 1.2rem;
-  }
-
-  .intro__link {
-    display: inline-block;
-    font-family: var(--font-sans-serif);
-    font-size: 1.1rem;
-    letter-spacing: 0.08em;
-    text-transform: lowercase;
-    font-variant: small-caps;
-    color: var(--color-base);
-    text-decoration: none;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 0.6rem 1.5rem;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .intro__link:hover {
-    background: var(--color-primary);
-    color: var(--color-bg);
-    border-color: var(--color-primary);
   }
 
   /* Section title */

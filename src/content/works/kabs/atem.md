@@ -4,6 +4,7 @@ location: 'Kapelle Lotte-Lemke-Haus, Bad Kreuznach'
 description: 'Fenster- und Altargestaltung'
 short: 'Fenster- und Altargestaltung'
 date: "2004"
+sortOrder: 8300
 client: 'Arbeiterwohlfahrt Bad Kreuznach'
 image_layout: "1-3"
 image_dir: 'atem'

@@ -266,7 +266,7 @@ css
 /* Kunst am Bau – Referenzen: Werkverzeichnis-Liste, Zebra-Streifen */
 .bio-cat-row {
   display: grid;
-  grid-template-columns: 90px 1fr 70px;
+  grid-template-columns: 90px 1fr 90px 70px;
   gap: 1rem;
   padding: 0.6rem 0.8rem;
   font-family: var(--font-serif);
@@ -318,6 +318,14 @@ a.bio-cat-main:focus-visible {
   border-radius: 2px;
 }
 
+/* Kontext (Profan/Sakral): gleiche dezente Optik wie die Materialspalte. */
+.bio-cat-kontext {
+  text-align: right;
+  opacity: 0.6;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
 .bio-cat-material {
   text-align: right;
   opacity: 0.6;
@@ -358,20 +366,6 @@ a.bio-cat-main:focus-visible {
   line-height: 1.4;
   color: var(--color-base);
   margin-bottom: 0.5rem;
-}
-
-.bio-art-card-variant {
-  display: inline-block;
-  margin-left: 0.45em;
-  padding: 0.04em 0.35em;
-  border: 1px solid var(--color-primary);
-  border-radius: 2px;
-  font-family: var(--font-sans-serif);
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--color-primary);
-  vertical-align: middle;
 }
 
 .bio-art-card-desc {
@@ -457,6 +451,7 @@ a.bio-cat-main:focus-visible {
     grid-template-columns: 70px 1fr;
   }
 
+  .bio-cat-kontext,
   .bio-cat-material {
     display: none;
   }

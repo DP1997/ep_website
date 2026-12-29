@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'Villa Fuss'
 location: 'Überlingen, Bodensee'
 description: 'Gestaltung mit Glas, Mosaik, Wandmalerei und Putzrelief'
@@ -15,6 +15,9 @@ tags:
   kontext: ['Profan']
   gebaeudetyp: ['Privat']
   material: ['Glas', 'Mosaik']
+dim: true
+dim_layout: stack
+stack_copy_stacked: true
 ---
 
 Die Villa am Bodensee zeigt ein Gesamtkunstwerk aus Glas - Mosaik - und Wandgestaltung : Glastrennwände aus Sicherheitsglas im Fitnessraum, Schwimmbad und Sauna sowie leuchtende Medaillons aus Fusingglas; Schwimmbecken, Dusche  und Whirlpool aus Mosaik und Wandmalerei auf Putzrelief z.T. vergoldet.

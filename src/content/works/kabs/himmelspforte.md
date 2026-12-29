@@ -1,17 +1,17 @@
 ---
-title: 'Himmelspforten'
+title: 'Himmelspforte'
 location: 'Evangelische Stadtkirche, Groß-Gerau'
 description: 't.b.d.'
 short: 'Fenstergestaltung'
-date: "t.b.d."
+date: "2009"
+sortOrder: 9000
 client: 'Evang. Kirche Hessen-Nassau'
 image_layout: "1-3e"
 image_dir: 'himmelspforten'
 lightbox_max: true
-canonical: K3
-variant_of: 'himmelspforten'
-layout_mode: 'k3'
-copy_align: bottom
+canonical: K1
+layout_mode: 'brow'
+copy_stacked: true
 tags:
   kategorie: ['Kunst am Bau']
   kontext: ['Sakral']

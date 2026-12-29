@@ -6,12 +6,9 @@ import { getImage } from './work-images';
 // Kommentar; hier zentral, damit Einzelseite und Kombiseite dieselbe
 // Layout-/Fit-Entscheidung treffen.)
 const KEEP_LAYOUT = new Set([
-  'schichtungen', 'maria', 'nimm', 'quell', 'glied', 'ernte', 'atem', 'lot',
+  'schichtungen', 'maria', 'nimm', 'quell', 'brueckenglied', 'ernte', 'atem', 'lot',
   'säulen', 'bademaxx', 'bildungsspirale', 'platine', 'regenwald',
-  'paragraph',
-  'dornenkrone-dim', 'schwelle-dim', 'ecce_homo-dim', 'himmelspforten-dim',
-  'himmelsband-dim', 'weite-dim', 'christophorus-dim',
-  'scribere-dim', 'impuls-dim', 'gleiten-dim'
+  'paragraph'
 ]);
 
 const gapFrac = 0.015;

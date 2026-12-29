@@ -4,6 +4,7 @@ location: 'Evangelische Kirche, Hochdorf-Assenheim'
 description: 'Neugestaltung der Paramente für Altar und Kanzel'
 short: 'Paramente für Altar und Kanzel'
 date: "2000"
+sortOrder: 1130
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'quell'

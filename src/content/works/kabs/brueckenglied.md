@@ -4,6 +4,7 @@ location: 'Versöhnungskirche, Frankenthal'
 description: 'Bausteine und Brückenglieder, 25 Fenster aus Strukturglas, Echtantikglas und Floatglas, bemalt und graviert, je 70 x 100cm'
 short: 'Fenstergestaltung'
 date: "1995"
+sortOrder: 8000
 client: 'Evangelische Versoehnungskirchengemeinde Frankenthal'
 image_layout: "1-3"
 image_dir: 'glied'

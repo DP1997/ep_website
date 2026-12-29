@@ -4,6 +4,7 @@ location: 'Bischöfliche Andachtskapelle, Mainz'
 description: 'Fenstergestaltung mit Überfanggläsern, opak und opal, geätzt, bemalt, verbleit, ca. 60 x 300cm'
 short: 'Fenstergestaltung'
 date: "2017"
+sortOrder: 8900
 client: 'Bischoefliches Bauamt Mainz'
 image_layout: "1-3"
 image_dir: 'himmelsband'

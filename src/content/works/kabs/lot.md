@@ -4,6 +4,7 @@ location: 'Evangelische Kirche, Schotten-Rainrod'
 description: 't.b.d.'
 short: 'Fenstergestaltung'
 date: "2010"
+sortOrder: 8700
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'lot'

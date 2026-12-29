@@ -39,43 +39,48 @@ const memberships = [
 ];
 
 const kabReferences = [
-  { location: "Egbert-Grundschule Trier", description: "Wandrelief aus Stahlemail", year: "2026", material: "Email", href: null },
-  { location: "Bienenwaldstadion Kandel", description: "Wandrelief aus Stahlemail", year: "2025", material: "Email", href: `${BASE_URL}kabp/marathon` },
-  { location: "Kreisverwaltung Südliche Weinstraße, Landau", description: "Edelstahl-Außenplastik", year: "2024", material: "Stahl", href: `${BASE_URL}kabp/säulen` },
-  { location: "IGS Maifeld, Polch", description: "Wandgestaltung mit Email (in Zusammenarbeit mit Stefan Kindel)", year: "2021/22", material: "Email", href: `${BASE_URL}kabp/aufbruch` },
-  { location: "Bürgerhaus Gusterath", description: "Fenstergestaltung", year: "2021", material: "Glas", href: `${BASE_URL}kabp/glut` },
-  { location: "Schulsporthalle der Verbandsgemeinde Bad Bergzabern", description: "Emailplastik", year: "2019", material: "Email", href: null },
-  { location: "Christophorus-Grundschule Mülheim-Kärlich", description: "Fassadengestaltung mit Email (in Zusammenarbeit mit Stefan Kindel)", year: "2016/2017", material: "Email, Rockpanel", href: `${BASE_URL}kabp/christophorus` },
-  { location: "Kombibad „Bademaxx“ Speyer", description: "Email-Wandgestaltung Schwimmhalle/Cafeteria", year: "2007/09", material: "Email, Mosaik", href: `${BASE_URL}kabp/bademaxx` },
-  { location: "Grundschule Essingen", description: "Emailgestaltung im Foyer", year: "2005", material: "Email", href: null },
-  { location: "Realschule Limburgerhof", description: "Stahlemail-Außenplastik", year: "2002/2003", material: "Email, Stahl", href: `${BASE_URL}kabp/bildungsspirale` },
-  { location: "Bürgerhaus Gemeinde Arnach", description: "Fenstergestaltung", year: "2002", material: "Glas", href: null },
-  { location: "Privathaus Überlingen", description: "Glas- und Mosaikgestaltung", year: "2002", material: "Glas, Mosaik", href: `${BASE_URL}kabp/villa_fuss` },
-  { location: "VR-Bank Germersheim", description: "Wandgestaltung aus Glasemail", year: "2000", material: "Email", href: null },
-  { location: "Heilpädagogischer Kindergarten Landstuhl", description: "Wandmalerei mit Emailelementen", year: "2000", material: "Email, Malerei", href: `${BASE_URL}kabp/arche` },
-  { location: "Diakonie Krankenhaus Bad Kreuznach", description: "Lichtdecken im Foyer", year: "1996", material: "Glas", href: `${BASE_URL}kabp/regenwald` },
-  { location: "Alten- und Pflegeheim Ludwigshafen/Rh.", description: "Emailgestaltung", year: "1998", material: "Email", href: `${BASE_URL}kabp/lebensbaum` },
-  { location: "Grundschule Flammersfeld/Westerwald", description: "Fassadengestaltung mit Email", year: "1999", material: "Email", href: `${BASE_URL}kabp/scribere` },
-  { location: "Fachhochschule für Elektrotechnik und Maschinenbau Koblenz", description: "Emailwandgestaltung im Foyer", year: "1998/99", material: "Email", href: `${BASE_URL}kabp/platine` },
-  { location: "Amtsgericht Worms", description: "Glasgestaltung", year: "1998", material: "Glas", href: `${BASE_URL}kabp/paragraph` },
-  { location: "Bischöfliche Andachtskapelle, Mainz", description: "Fenstergestaltung", year: "2017", material: "Glas", href: `${BASE_URL}kabs/himmelsband` },
-  { location: "Flughafenkapelle Bruck", description: "Fenstergestaltung", year: "2017", material: "Glas", href: null },
-  { location: "Evang. Stadtkirche Groß-Gerau", description: "Fenstergestaltung", year: "2009", material: "Glas", href: `${BASE_URL}kabs/himmelspforten` },
-  { location: "Evang. Kirche Schotten-Rainrod", description: "Paramente (2012), Fenstergestaltung (2010)", year: "2010", material: "Glas", href: `${BASE_URL}kabs/lot` },
-  { location: "Evang. Kirchengemeinde Hochdorf-Assenheim", description: "Paramente für Altar und Kanzel", year: "2012", material: "Textil", href: `${BASE_URL}kabs/quell` },
-  { location: "Kirche St. Georg, Kirchmohr", description: "Fenstergestaltung", year: "2008", material: "Glas", href: null },
-  { location: "Justizvollzugsanstalt Wittlich", description: "Fenstergestaltung", year: "2009", material: "Glas", href: `${BASE_URL}kabs/schichtungen` },
-  { location: "Josefspflege Ludwigshafen-Mundenheim", description: "Kapellenfenster und Glastrennwände", year: "2002/2003", material: "Glas", href: `${BASE_URL}kabs/nimm` },
-  { location: "BG-Unfallklinik Ludwigshafen/Rh", description: "Glasgestaltung Kapelle", year: "2002/2003", material: "Glas", href: `${BASE_URL}kabs/gleiten` },
-  { location: "Aussegnungshalle Frickingen (Bodenseekreis)", description: "Fenstergestaltung", year: "2003", material: "Glas", href: null },
-  { location: "Aussegnungshalle Ostrach (Bodenseekreis)", description: "Fenstergestaltung", year: "2002", material: "Glas", href: `${BASE_URL}kabs/weite` },
-  { location: "Kath. Kirche Maria vom Frieden, Hertlingshausen/Pfalz", description: "Fenstergestaltung", year: "2000", material: "Glas", href: `${BASE_URL}kabs/maria` },
-  { location: "Evang. Versöhnungskirche Frankenthal", description: "Fenstergestaltung", year: "1994", material: "Glas", href: `${BASE_URL}kabs/glied` },
-  { location: "Kloster der Ewigen Anbetung Mainz", description: "Apsisfenster und Chorschranke", year: "1996", material: "Glas", href: `${BASE_URL}kabs/schwelle` },
-  { location: "Martin-Niemöller-Haus Rüsselsheim", description: "Glasgestaltung und textile Wandgestaltung", year: "1994/1999", material: "Glas, Textil", href: `${BASE_URL}kabs/dornenkrone` },
-  { location: "Kath. Hochschulgemeinde St. Albertus, Mainz", description: "Fenstergestaltung", year: "1991/93", material: "Glas", href: `${BASE_URL}kabs/durchbruch` },
-  { location: "Universität Mainz", description: "Glasgestaltung Universitätskapelle", year: "1989", material: "Glas", href: null },
-  { location: "Katharinenkirche Frankfurt", description: "„ecce homo“ Installation Stahl/Plexiglas (in Zusammenarbeit mit dem Fachbereich Bildende Kunst, Mainz)", year: "1987", material: "Plexiglas", href: `${BASE_URL}kabs/ecce_homo` },
+  // Profan: chronologisch absteigend (juengstes zuerst).
+  { location: "Egbert-Grundschule Trier", description: "Wandrelief aus Stahlemail", year: "2026", material: "Email", kontext: "Profan", href: null },
+  { location: "Bienenwaldstadion Kandel", description: "Wandrelief aus Stahlemail", year: "2025", material: "Email", kontext: "Profan", href: `${BASE_URL}kabp/marathon` },
+  { location: "Kreisverwaltung S\u00fcdliche Weinstra\u00dfe, Landau", description: "Edelstahl-Au\u00dfenplastik", year: "2024", material: "Stahl", kontext: "Profan", href: `${BASE_URL}kabp/s\u00e4ulen` },
+  { location: "IGS Maifeld, Polch", description: "Wandgestaltung mit Email (in Zusammenarbeit mit Stefan Kindel)", year: "2021/22", material: "Email", kontext: "Profan", href: `${BASE_URL}kabp/aufbruch` },
+  { location: "B\u00fcrgerhaus Gusterath", description: "Fenstergestaltung", year: "2021", material: "Glas", kontext: "Profan", href: `${BASE_URL}kabp/glut` },
+  { location: "Schulsporthalle der Verbandsgemeinde Bad Bergzabern", description: "Emailplastik", year: "2019", material: "Email", kontext: "Profan", href: null },
+  { location: "Christophorus-Grundschule M\u00fclheim-K\u00e4rlich", description: "Fassadengestaltung mit Email (in Zusammenarbeit mit Stefan Kindel)", year: "2016/2017", material: "Email, Rockpanel", kontext: "Profan", href: `${BASE_URL}kabp/christophorus` },
+  { location: "Kombibad \u201eBademaxx\u201c Speyer", description: "Email-Wandgestaltung Schwimmhalle/Cafeteria", year: "2007/09", material: "Email, Mosaik", kontext: "Profan", href: `${BASE_URL}kabp/bademaxx` },
+  { location: "Grundschule Essingen", description: "Emailgestaltung im Foyer", year: "2005", material: "Email", kontext: "Profan", href: null },
+  { location: "Realschule Limburgerhof", description: "Stahlemail-Au\u00dfenplastik", year: "2002/2003", material: "Email, Stahl", kontext: "Profan", href: `${BASE_URL}kabp/bildungsspirale` },
+  { location: "B\u00fcrgerhaus Gemeinde Arnach", description: "Fenstergestaltung", year: "2002", material: "Glas", kontext: "Profan", href: null },
+  { location: "Privathaus \u00dcberlingen", description: "Glas- und Mosaikgestaltung", year: "2002", material: "Glas, Mosaik", kontext: "Profan", href: `${BASE_URL}kabp/villa_fuss` },
+  { location: "VR-Bank Germersheim", description: "Wandgestaltung aus Glasemail", year: "2000", material: "Email", kontext: "Profan", href: null },
+  { location: "Heilp\u00e4dagogischer Kindergarten Landstuhl", description: "Wandmalerei mit Emailelementen", year: "2000", material: "Email, Malerei", kontext: "Profan", href: `${BASE_URL}kabp/arche` },
+  { location: "Grundschule Flammersfeld/Westerwald", description: "Fassadengestaltung mit Email", year: "1999", material: "Email", kontext: "Profan", href: `${BASE_URL}kabp/scribere` },
+  { location: "Fachhochschule f\u00fcr Elektrotechnik und Maschinenbau Koblenz", description: "Emailwandgestaltung im Foyer", year: "1998/99", material: "Email", kontext: "Profan", href: `${BASE_URL}kabp/platine` },
+  { location: "Alten- und Pflegeheim Ludwigshafen/Rh.", description: "Emailgestaltung", year: "1998", material: "Email", kontext: "Profan", href: `${BASE_URL}kabp/lebensbaum` },
+  { location: "Amtsgericht Worms", description: "Glasgestaltung", year: "1998", material: "Glas", kontext: "Profan", href: `${BASE_URL}kabp/paragraph` },
+  { location: "Diakonie Krankenhaus Bad Kreuznach", description: "Lichtdecken im Foyer", year: "1996", material: "Glas", kontext: "Profan", href: `${BASE_URL}kabp/regenwald` },
+  // Sakral: manuell festgelegte Reihenfolge der K\u00fcnstlerin (Bedeutung, nicht chronologisch).
+  { location: "Evang. Stadtkirche Gro\u00df-Gerau", description: "Fenstergestaltung", year: "2009", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/himmelspforte` },
+  { location: "Bisch\u00f6fliche Andachtskapelle, Mainz", description: "Fenstergestaltung", year: "2017", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/himmelsband` },
+  { location: "Kath. Kirche Maria vom Frieden, Hertlingshausen/Pfalz", description: "Fenstergestaltung", year: "2000", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/maria` },
+  { location: "Evang. Kirche Schotten-Rainrod", description: "Paramente (2012), Fenstergestaltung (2010)", year: "2010", material: "Glas, Textil", kontext: "Sakral", href: `${BASE_URL}kabs/lot` },
+  { location: "Kloster der Ewigen Anbetung Mainz", description: "Apsisfenster und Chorschranke", year: "1996", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/schwelle` },
+  { location: "Martin-Niem\u00f6ller-Haus R\u00fcsselsheim", description: "Glasgestaltung und textile Wandgestaltung", year: "1994/1999", material: "Glas, Textil", kontext: "Sakral", href: `${BASE_URL}kabs/ernte-dornenkrone` },
+  { location: "Kath. Hochschulgemeinde St. Albertus, Mainz", description: "Fenstergestaltung", year: "1991/93", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/durchbruch` },
+  { location: "Kapelle Lotte-Lemke-Haus, Bad Kreuznach", description: "Fenster- und Altargestaltung", year: "2004", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/atem` },
+  { location: "Katharinenkirche Frankfurt", description: "\u201eecce homo\u201c Installation Stahl/Plexiglas (in Zusammenarbeit mit dem Fachbereich Bildende Kunst, Mainz)", year: "1987", material: "Plexiglas", kontext: "Sakral", href: `${BASE_URL}kabs/ecce_homo` },
+  { location: "Josefspflege Ludwigshafen-Mundenheim", description: "Kapellenfenster und Glastrennw\u00e4nde", year: "2002/2003", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/nimm` },
+  { location: "Evang. Vers\u00f6hnungskirche Frankenthal", description: "Fenstergestaltung", year: "1994", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/brueckenglied` },
+  { location: "Aussegnungshalle Ostrach (Bodenseekreis)", description: "Fenstergestaltung", year: "2002", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/weite` },
+  { location: "B\u00fcrgerhaus, Bodenseekreis", description: "Fenstergestaltung", year: "2003", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/zeichen` },
+  { location: "Justizvollzugsanstalt Wittlich", description: "Fenstergestaltung", year: "2009", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/schichtungen` },
+  { location: "BG-Unfallklinik Ludwigshafen/Rh", description: "Glasgestaltung Kapelle", year: "2002/2003", material: "Glas", kontext: "Sakral", href: `${BASE_URL}kabs/gleiten` },
+  // Sakral, nicht in der K\u00fcnstlerin-Reihenfolge genannt (nach Jahr absteigend):
+  { location: "Evang. Kirchengemeinde Hochdorf-Assenheim", description: "Paramente f\u00fcr Altar und Kanzel", year: "2012", material: "Textil", kontext: "Sakral", href: `${BASE_URL}kabs/quell` },
+  { location: "Aussegnungshalle Frickingen (Bodenseekreis)", description: "Fenstergestaltung", year: "2003", material: "Glas", kontext: "Sakral", href: null },
+  { location: "Flughafenkapelle Bruck", description: "Fenstergestaltung", year: "2017", material: "Glas", kontext: "Sakral", href: null },
+  { location: "Kirche St. Georg, Kirchmohr", description: "Fenstergestaltung", year: "2008", material: "Glas", kontext: "Sakral", href: null },
+  { location: "Universit\u00e4t Mainz", description: "Glasgestaltung Universit\u00e4tskapelle", year: "1989", material: "Glas", kontext: "Sakral", href: null },
 ];
 
 const exhibitions = [
@@ -352,6 +357,7 @@ const exhibitions = [
                       <span class="bio-cat-desc">{ref.description}</span>
                     </span>
                   )}
+                  <span class="bio-cat-kontext">{ref.kontext}</span>
                   <span class="bio-cat-material">{ref.material}</span>
                 </div>
               ))}
