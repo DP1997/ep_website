@@ -2,7 +2,7 @@
 const BASE_URL = import.meta.env.BASE_URL;
 
 // Aktiver Navigationszustand: erste Pfadstufe nach dem Basis-Pfad.
-// Projektstudien und Katalog gehoeren zum Bereich WERKE.
+// Projektstudien gehoeren zum Bereich KUNST AM BAU.
 const path = Astro.url.pathname;
 const rel = (path.startsWith(BASE_URL) ? path.slice(BASE_URL.length) : path).replace(/^\//, '');
 const seg = rel.split('/')[0];
@@ -11,7 +11,7 @@ const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
 // Hover-Panel-Inhalte je Hauptpunkt (KUNST AM BAU, WERKE und BIOGRAPHIE —
 // KONTAKT bleibt ein einfacher Link, die Impressum-Abschnitte stehen ohnehin
 // direkt untereinander). Der Hash zeigt auf eine Sektions-ID der Zielseite.
-const menus: Record<string, { label: string; hash: string; path?: string }[]> = {
+const menus: Record<string, { label: string; hash: string }[]> = {
   kunstAmBau: [
     { label: 'Profan', hash: 'profan' },
     { label: 'Sakral', hash: 'sakral' },

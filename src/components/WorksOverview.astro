@@ -14,7 +14,7 @@ interface CategoryCatalog {
   href: string;
 }
 
-export interface Category {
+interface Category {
   id: string;
   title: string;
   isGroup: boolean;
@@ -32,7 +32,9 @@ interface Props {
 const { categories, showFilter, showProjektstudien = false } = Astro.props;
 
 const allWorks = (await getCollection('works')).filter((w) => !w.data.hidden);
-const projektstudien = await getCollection('projektstudien');
+const projektstudien: CollectionEntry<'projektstudien'>[] = showProjektstudien
+  ? await getCollection('projektstudien')
+  : [];
 // Stoerche & Froesche gehoert laut K-A7 zu den profanen Kunst-am-Bau-Projekten.
 const stoerche = projektstudien.find((p) => p.id.split('/').pop() === 'stoerche-froesche');
 const projektstudienGrid = projektstudien
@@ -61,51 +63,6 @@ function getCatalogCover(id: string) {
   return key ? allImages[key].default : null;
 }
 
-// Schlüsselbegriffe: absteigend nach Relevanz sortieren, wobei Relevanz die
-// Anzahl der Kunst-am-Bau-Projekte ist, die diesen Begriff teilen. Der Begriff
-// mit den meisten Kunst-am-Bau-Treffern steht zuerst. Bei Gleichstand bleibt
-// die Eingabereihenfolge (alphabetisch) erhalten — sort ist stabil.
-const kabWorks = allWorks.filter(w => w.data.tags.kategorie.includes('Kunst am Bau'));
-
-function sortByRelevanceDesc(tags: string[], key: string): string[] {
-  const count = (tag: string) => kabWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
-  return tags.slice().sort((a, b) => count(b) - count(a));
-}
-
-const kategorieTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.kategorie).filter(Boolean))], 'kategorie');
-const kontextTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.kontext).filter(Boolean))], 'kontext');
-const gebaeudetypTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.gebaeudetyp).filter(Boolean))], 'gebaeudetyp');
-const materialTags = sortByRelevanceDesc([...new Set(allWorks.flatMap(w => w.data.tags.material).filter(Boolean))], 'material');
-
-// Trefferzahlen pro Schlüsselbegriff (Anzahl Werke, die den Begriff tragen).
-// Wird am Chip als dezentes Label angezeigt (State of the Art bei Facet-Filtern).
-function tagCount(tag: string, key: string): number {
-  return allWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
-}
-const materialCounts = Object.fromEntries(materialTags.map(t => [t, tagCount(t, 'material')]));
-const kategorieCounts = Object.fromEntries(kategorieTags.map(t => [t, tagCount(t, 'kategorie')]));
-const kontextCounts = Object.fromEntries(kontextTags.map(t => [t, tagCount(t, 'kontext')]));
-const gebaeudetypCounts = Object.fromEntries(gebaeudetypTags.map(t => [t, tagCount(t, 'gebaeudetyp')]));
-const tagCounts: Record<string, Record<string, number>> = {
-  kategorie: kategorieCounts,
-  kontext: kontextCounts,
-  gebaeudetyp: gebaeudetypCounts,
-  material: materialCounts,
-};
-
-// Tag groups for display
-// single: XOR-Auswahl innerhalb der Gruppe — ein Werk ist nie gleichzeitig
-// z. B. Schule und Kapelle, Sakral und Profan oder Kunst am Bau und frei.
-// Material erlaubt Mehrfachwerte (Email + Stahl) und bleibt Multi-Select.
-const tagGroups = [
-  { label: 'Kategorie', key: 'kategorie', tags: kategorieTags, single: true },
-  { label: 'Kontext', key: 'kontext', tags: kontextTags, single: true },
-  { label: 'Gebäudetyp', key: 'gebaeudetyp', tags: gebaeudetypTags, single: true },
-  { label: 'Material', key: 'material', tags: materialTags, single: false },
-];
-
-// Sort key: erste Jahreszahl; Werke ohne Datum (z. B. "t.b.d.") bekommen 0 und landen hinten.
-
 // Build works per category
 function getWorksForCategory(cat: Category) {
   if ('filter' in cat && cat.filter) {
@@ -130,8 +87,61 @@ const worksByCategory = Object.fromEntries(
   categories.map(cat => [cat.id, getWorksForCategory(cat)])
 );
 
-// Flat, date-sorted list of all works for the filtered result view
-const allWorksSorted = sortWorksWithVariants([...allWorks]);
+// Werke, die auf dieser Seite tatsaechlich sichtbar sind: Basis fuer
+// Chip-Listen, Trefferzahlen und Relevanz-Sortierung.
+const visibleWorksMap = new Map<string, CollectionEntry<'works'>>();
+categories.forEach(cat => {
+  const works = 'subsections' in cat && cat.subsections
+    ? allWorks.filter(w => cat.subsections!.some(sub => w.data.tags.kontext.includes(sub.tag)))
+    : 'filter' in cat && cat.filter
+      ? allWorks.filter(cat.filter)
+      : [];
+  works.forEach(w => visibleWorksMap.set(w.id, w));
+});
+const visibleWorks = [...visibleWorksMap.values()];
+
+// Schlüsselbegriffe: absteigend nach Relevanz sortieren, wobei Relevanz die
+// Anzahl der Kunst-am-Bau-Projekte ist, die diesen Begriff teilen. Der Begriff
+// mit den meisten Kunst-am-Bau-Treffern steht zuerst. Bei Gleichstand bleibt
+// die Eingabereihenfolge (alphabetisch) erhalten — sort ist stabil.
+function sortByRelevanceDesc(tags: string[], key: string): string[] {
+  const count = (tag: string) => visibleWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
+  return tags.slice().sort((a, b) => count(b) - count(a));
+}
+
+const kategorieTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.kategorie).filter(Boolean))], 'kategorie');
+const kontextTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.kontext).filter(Boolean))], 'kontext');
+const gebaeudetypTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.gebaeudetyp).filter(Boolean))], 'gebaeudetyp');
+const materialTags = sortByRelevanceDesc([...new Set(visibleWorks.flatMap(w => w.data.tags.material).filter(Boolean))], 'material');
+
+// Trefferzahlen pro Schlüsselbegriff (Anzahl Werke, die den Begriff tragen).
+// Wird am Chip als dezentes Label angezeigt (State of the Art bei Facet-Filtern).
+function tagCount(tag: string, key: string): number {
+  return visibleWorks.filter(w => (w.data.tags as any)[key]?.includes(tag)).length;
+}
+const materialCounts = Object.fromEntries(materialTags.map(t => [t, tagCount(t, 'material')]));
+const kategorieCounts = Object.fromEntries(kategorieTags.map(t => [t, tagCount(t, 'kategorie')]));
+const kontextCounts = Object.fromEntries(kontextTags.map(t => [t, tagCount(t, 'kontext')]));
+const gebaeudetypCounts = Object.fromEntries(gebaeudetypTags.map(t => [t, tagCount(t, 'gebaeudetyp')]));
+const tagCounts: Record<string, Record<string, number>> = {
+  kategorie: kategorieCounts,
+  kontext: kontextCounts,
+  gebaeudetyp: gebaeudetypCounts,
+  material: materialCounts,
+};
+
+// Tag groups for display
+// single: XOR-Auswahl innerhalb der Gruppe — ein Werk ist nie gleichzeitig
+// z. B. Schule und Kapelle, Sakral und Profan oder Kunst am Bau und frei.
+// Material erlaubt Mehrfachwerte (Email + Stahl) und bleibt Multi-Select.
+const tagGroups = [
+  { label: 'Kategorie', key: 'kategorie', tags: kategorieTags, single: true },
+  { label: 'Kontext', key: 'kontext', tags: kontextTags, single: true },
+  { label: 'Gebäudetyp', key: 'gebaeudetyp', tags: gebaeudetypTags, single: true },
+  { label: 'Material', key: 'material', tags: materialTags, single: false },
+];
+
+// Sort key: erste Jahreszahl; Werke ohne Datum (z. B. "t.b.d.") bekommen 0 und landen hinten.
 ---
 
 <div class="bio-section work-layout">
@@ -576,6 +586,22 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     var categorySections = document.querySelectorAll('.category-section');
     var filterAnchor = document.getElementById('filter-anchor');
     var filterDrawer = document.getElementById('filter-drawer');
+    // Scope-Attribut fuer JS-erzeugte Elemente (Astro-CSS) zur Laufzeit vom
+    // Drawer ableiten statt einen Hash hardzucoden.
+    var scopeAttr = null;
+    if (filterDrawer) {
+      filterDrawer.getAttributeNames().some(function(name) {
+        if (name.indexOf('data-astro-cid') === 0) {
+          scopeAttr = name;
+          return true;
+        }
+        return false;
+      });
+    }
+    function applyScope(el) {
+      if (scopeAttr) el.setAttribute(scopeAttr, '');
+      return el;
+    }
     var filterDrawerClose = document.getElementById('filter-drawer-close');
     var filterScrim = document.getElementById('filter-scrim');
     var filterCount = null;
@@ -753,15 +779,15 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
           // Astro-scoped CSS matcht nur mit data-astro-cid-Attribut — das
           // statische HTML bekommt es automatisch, JS-erzeugte Elemente
           // müssen es selbst tragen.
-          chip.setAttribute('data-astro-cid-6czinv5l', '');
+          applyScope(chip);
           // Text + rotes X als eigene Spans (X klickbar, Text petrol/weiß).
           var text = document.createElement('span');
           text.className = 'filter-statusbar-chip-text';
-          text.setAttribute('data-astro-cid-6czinv5l', '');
+          applyScope(text);
           text.textContent = tag;
           var x = document.createElement('span');
           x.className = 'filter-statusbar-chip-x';
-          x.setAttribute('data-astro-cid-6czinv5l', '');
+          applyScope(x);
           x.setAttribute('aria-hidden', 'true');
           x.textContent = '×';
           chip.appendChild(text);
