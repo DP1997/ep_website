@@ -8,18 +8,18 @@ const rel = (path.startsWith(BASE_URL) ? path.slice(BASE_URL.length) : path).rep
 const seg = rel.split('/')[0];
 const is = (...sections) => (sections.includes(seg) ? 'nav-current' : '');
 
-// Hover-Panel-Inhalte je Hauptpunkt (nur WERKE und BIOGRAPHIE — KONTAKT
-// bleibt ein einfacher Link, die Impressum-Abschnitte stehen ohnehin direkt
-// untereinander). Der Hash zeigt auf eine Sektions-ID der Zielseite.
+// Hover-Panel-Inhalte je Hauptpunkt (KUNST AM BAU, WERKE und BIOGRAPHIE —
+// KONTAKT bleibt ein einfacher Link, die Impressum-Abschnitte stehen ohnehin
+// direkt untereinander). Der Hash zeigt auf eine Sektions-ID der Zielseite.
 const menus: Record<string, { label: string; hash: string; path?: string }[]> = {
-  work: [
-    { label: 'Kunst am Bau – profan', hash: 'profan' },
-    { label: 'Kunst am Bau – sakral', hash: 'sakral' },
-    { label: 'Freie Glasarbeiten', hash: 'glas' },
-    { label: 'Freie Malerei', hash: 'malerei' },
-    { label: 'Projektstudien', hash: 'projektstudien' },
-    // Referenzliste liegt in der Biografie (bestehende Liste + PDF-Druck).
-    { label: 'Referenzliste', hash: 'referenzen', path: 'bio' }
+  kunstAmBau: [
+    { label: 'Profan', hash: 'profan' },
+    { label: 'Sakral', hash: 'sakral' },
+    { label: 'Projektstudien', hash: 'projektstudien' }
+  ],
+  werke: [
+    { label: 'Glas', hash: 'glas' },
+    { label: 'Malerei', hash: 'malerei' }
   ],
   bio: [
     { label: 'Vita', hash: 'vita' },
@@ -36,13 +36,23 @@ const menus: Record<string, { label: string; hash: string; path?: string }[]> = 
         <li class={`nav-home ${is('')}`.trim()}>
             <a href={BASE_URL} aria-current={seg === '' ? 'page' : undefined}>HOME</a>
         </li>
-        <li class={`nav-home nav-has-menu ${is('work', 'projektstudien', 'katalog', 'glas', 'malerei')}`.trim()}>
-            <a href={`${BASE_URL}work`} class="nav-trigger"
-               aria-expanded="false" aria-controls="nav-menu-work"
-               aria-current={seg === 'work' ? 'page' : undefined}>WERKE</a>
-            <ul class="nav-submenu" id="nav-menu-work">
-                {menus.work.map((m) => (
-                    <li><a href={`${BASE_URL}${m.path ?? 'work'}#${m.hash}`}>{m.label}</a></li>
+        <li class={`nav-home nav-has-menu ${is('kunst-am-bau', 'kabp', 'kabs', 'projektstudien')}`.trim()}>
+            <a href={`${BASE_URL}kunst-am-bau`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-kunst-am-bau"
+               aria-current={seg === 'kunst-am-bau' ? 'page' : undefined}>KUNST AM BAU</a>
+            <ul class="nav-submenu" id="nav-menu-kunst-am-bau">
+                {menus.kunstAmBau.map((m) => (
+                    <li><a href={`${BASE_URL}kunst-am-bau#${m.hash}`}>{m.label}</a></li>
+                ))}
+            </ul>
+        </li>
+        <li class={`nav-home nav-has-menu ${is('werke', 'fw', 'katalog', 'glas', 'malerei')}`.trim()}>
+            <a href={`${BASE_URL}werke`} class="nav-trigger"
+               aria-expanded="false" aria-controls="nav-menu-werke"
+               aria-current={seg === 'werke' ? 'page' : undefined}>WERKE</a>
+            <ul class="nav-submenu" id="nav-menu-werke">
+                {menus.werke.map((m) => (
+                    <li><a href={`${BASE_URL}werke#${m.hash}`}>{m.label}</a></li>
                 ))}
             </ul>
         </li>
