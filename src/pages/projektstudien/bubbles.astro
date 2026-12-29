@@ -1,19 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjektstudienNav from '../../components/ProjektstudienNav.astro';
+import PsFigure from '../../components/PsFigure.astro';
+import WorkLightbox from '../../components/WorkLightbox.astro';
+import { lightboxSrc } from '../../lib/lightbox-src';
 import { Image } from 'astro:assets';
 import img1 from '../../assets/projektstudien/bubbles/1.png';
-import img2 from '../../assets/projektstudien/bubbles/2.png';
-import img3 from '../../assets/projektstudien/bubbles/3.png';
-import img4 from '../../assets/projektstudien/bubbles/4.png';
+import img2 from '../../assets/projektstudien/bubbles/detail-1.png';
+import img3 from '../../assets/projektstudien/bubbles/detail-2.png';
+import img4 from '../../assets/projektstudien/bubbles/detail-3.png';
+
+const lbItems = [
+  { img: img1, alt: 'Bubbles – Lichtsimulation der künstlerischen Gestaltung im Gesamtzusammenhang, Maßstab 1:50' },
+  { img: img4, alt: 'Bubbles – Detail 3' },
+  { img: img3, alt: 'Bubbles – Detail 2' },
+  { img: img2, alt: 'Bubbles – Detail 1' },
+];
+const lightboxData = await Promise.all(
+  lbItems.map(async (it) => ({ src: await lightboxSrc(it.img), alt: it.alt }))
+);
 ---
 <BaseLayout>
   <article class="ps-detail ps-detail--bubbles">
     <div class="ps-bubbles">
       <div class="ps-bubbles-grid">
-        <figure class="ps-bubbles-figure">
-          <Image src={img1} alt="Bubbles – Lichtsimulation der künstlerischen Gestaltung im Gesamtzusammenhang, Maßstab 1:50" widths={[900, 1200]} sizes="60vw" />
-        </figure>
+        <PsFigure img={img1} alt="Bubbles – Lichtsimulation der künstlerischen Gestaltung im Gesamtzusammenhang, Maßstab 1:50" index={0} figureClass="ps-bubbles-figure" widths={[900, 1200]} sizes="60vw" />
 
         <div class="ps-bubbles-textcol">
           <header class="ps-bubbles-header">
@@ -46,14 +57,16 @@ import img4 from '../../assets/projektstudien/bubbles/4.png';
         </div>
 
         <div class="ps-bubbles-details">
-          <Image src={img4} alt="Bubbles – Detail 3" widths={[200, 400]} sizes="14vw" />
-          <Image src={img3} alt="Bubbles – Detail 2" widths={[200, 400]} sizes="14vw" />
-          <Image src={img2} alt="Bubbles – Detail 1" widths={[200, 400]} sizes="14vw" />
+          <Image src={img4} alt="Bubbles – Detail 3" widths={[200, 400]} sizes="14vw" data-lightbox="1" />
+          <Image src={img3} alt="Bubbles – Detail 2" widths={[200, 400]} sizes="14vw" data-lightbox="2" />
+          <Image src={img2} alt="Bubbles – Detail 1" widths={[200, 400]} sizes="14vw" data-lightbox="3" />
         </div>
       </div>
     </div>
     <ProjektstudienNav slug="bubbles" />
   </article>
+
+  <WorkLightbox lightboxData={lightboxData} lightboxMax={true} />
 
   <script>
     const fitBubbleText = () => {

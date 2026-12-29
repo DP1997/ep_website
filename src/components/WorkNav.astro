@@ -16,11 +16,16 @@ const allWorkImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
-function previewImage(work: { data: { image_dir: string } }) {
-  const dir = work.data.image_dir;
+function previewImage(work: { data: { image_dir: string; preview?: string } }) {
   const keys = Object.keys(allWorkImages);
+  if (work.data.preview) {
+    const pk = keys.find((p) => p.endsWith(`/${work.data.preview}`));
+    if (pk) return allWorkImages[pk].default;
+  }
+  const dir = work.data.image_dir;
   const key =
     keys.find((path) => path.endsWith(`/${dir}/1.jpg`)) ??
+    keys.find((path) => path.endsWith(`/${dir}/1.png`)) ??
     keys.find((path) => path.includes(`/${dir}/`));
   return key ? allWorkImages[key].default : null;
 }
@@ -31,27 +36,85 @@ const works = sortWorksWithVariants(
   await getCollection('works', (entry) => entry.id.startsWith(category + '/') && !entry.data.hidden)
 );
 
-const currentIndex = works.findIndex((work) => work.id.split('/').pop() === slug);
-const prevWork =
-  currentIndex > -1 && works.length > 1
-    ? works[(currentIndex - 1 + works.length) % works.length]
-    : null;
-const nextWork =
-  currentIndex > -1 && works.length > 1
-    ? works[(currentIndex + 1) % works.length]
-    : null;
-const prevImage = prevWork ? previewImage(prevWork) : null;
-const nextImage = nextWork ? previewImage(nextWork) : null;
+type NavItem =
+  | { kind: 'work'; work: (typeof works)[number] }
+  | { kind: 'extra'; entry: { title: string; date: string; href: string; image_dir?: string; preview?: string; current: boolean } };
 
-const hrefFor = (work: (typeof works)[number]) =>
-  `${BASE_URL}${category}/${work.id.split('/').pop()}`;
+// Grundliste als NavItems + optionaler Extra-Eintrag, danach chronologisch
+// absteigend mischen (sortWorksWithVariants liefert bereits date-sortiert;
+// der Extra-Eintrag wird anhand seines date-Strings passend eingefügt).
+let items: NavItem[] = works.map((work) => ({ kind: 'work', work }));
+
+// K-A7: Stoerche & Froesche liegt als Projektstudie vor, gehoert aber zu den
+// profanen Kunst-am-Bau-Projekten. Es wird in JEDER kabp-Blaetterfolge an
+// seiner chronologischen Position (2025) eingefuegt.
+const STOERCH_ENTRY = {
+  title: 'Störche & Frösche',
+  date: '2003/2025',
+  href: `${BASE_URL}projektstudien/stoerche-froesche`,
+  image_dir: 'projektstudien/stoerche-froesche',
+  preview: 'projektstudien/stoerche-froesche/preview.jpg',
+};
+
+if (category === 'kabp') {
+  const yearOf = (d: string) => {
+    const m = d.match(/(\d{4})/g);
+    return m ? parseInt(m[m.length - 1], 10) : 0;
+  };
+  const extraYear = yearOf(STOERCH_ENTRY.date);
+  const idx = items.findIndex(
+    (it) => it.kind === 'work' && yearOf(it.work.data.date) < extraYear
+  );
+  const pos = idx === -1 ? items.length : idx;
+  items = [
+    ...items.slice(0, pos),
+    { kind: 'extra', entry: { ...STOERCH_ENTRY, current: slug === 'stoerche-froesche' } },
+    ...items.slice(pos),
+  ];
+}
+
+const itemTitle = (it: NavItem) => (it.kind === 'work' ? it.work.data.title : it.entry.title);
+const itemDate = (it: NavItem) => (it.kind === 'work' ? it.work.data.date : it.entry.date);
+const itemLocation = (it: NavItem) =>
+  it.kind === 'work' ? (it.work.data as { location?: string }).location : undefined;
+const itemHref = (it: NavItem) =>
+  it.kind === 'work' ? `${BASE_URL}${category}/${it.work.id.split('/').pop()}` : it.entry.href;
+const itemImage = (it: NavItem) =>
+  it.kind === 'work'
+    ? previewImage(it.work)
+    : (() => {
+        const keys = Object.keys(allWorkImages);
+        const p = it.entry.preview
+          ? keys.find((k) => k.endsWith(`/${it.entry.preview}`))
+          : undefined;
+        const k = p ?? keys.find((x) => x.includes(`/${it.entry.image_dir}/1.`));
+        return k ? allWorkImages[k].default : null;
+      })();
+
+const currentIndex = items.findIndex(
+  (it) =>
+    (it.kind === 'work' && it.work.id.split('/').pop() === slug) ||
+    (it.kind === 'extra' && it.entry.current === true)
+);
+const prevItem =
+  currentIndex > -1 && items.length > 1
+    ? items[(currentIndex - 1 + items.length) % items.length]
+    : null;
+const nextItem =
+  currentIndex > -1 && items.length > 1
+    ? items[(currentIndex + 1) % items.length]
+    : null;
+const prevWork = prevItem;
+const nextWork = nextItem;
+const prevImage = prevItem ? itemImage(prevItem) : null;
+const nextImage = nextItem ? itemImage(nextItem) : null;
 ---
 
 {prevWork && prevImage && (
   <a
-    href={hrefFor(prevWork)}
+    href={itemHref(prevWork)}
     class="wc-nav wc-nav--prev"
-    aria-label={`Vorheriges Werk: ${prevWork.data.title}`}
+    aria-label={`Vorheriges Werk: ${itemTitle(prevWork)}`}
   >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 18 8.5 12 14.5 6"/></svg>
     <span class="wc-nav__preview">
@@ -59,10 +122,10 @@ const hrefFor = (work: (typeof works)[number]) =>
         <span class="bio-art-card-image">
           <Image src={prevImage} alt="" width={400} sizes="280px" loading="lazy" />
         </span>
-        <span class="bio-art-card-year">{prevWork.data.date || '–'}</span>
-        <span class="bio-art-card-title">{prevWork.data.title}<span class:list={['bio-art-card-variant', prevWork.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{prevWork.data.canonical ?? (prevWork.data.dim ? 'K2' : 'K1')}</span></span>
-        {prevWork.data.location && (
-          <span class="bio-art-card-location">{prevWork.data.location}</span>
+        <span class="bio-art-card-year">{itemDate(prevWork) || '–'}</span>
+        <span class="bio-art-card-title">{itemTitle(prevWork)}</span>
+        {itemLocation(prevWork) && (
+          <span class="bio-art-card-location">{itemLocation(prevWork)}</span>
         )}
       </span>
     </span>
@@ -70,19 +133,19 @@ const hrefFor = (work: (typeof works)[number]) =>
 )}
 {nextWork && nextImage && (
   <a
-    href={hrefFor(nextWork)}
+    href={itemHref(nextWork)}
     class="wc-nav wc-nav--next"
-    aria-label={`Nächstes Werk: ${nextWork.data.title}`}
+    aria-label={`Nächstes Werk: ${itemTitle(nextWork)}`}
   >
     <span class="wc-nav__preview">
       <span class="bio-art-card wc-nav__card">
         <span class="bio-art-card-image">
           <Image src={nextImage} alt="" width={400} sizes="280px" loading="lazy" />
         </span>
-        <span class="bio-art-card-year">{nextWork.data.date || '–'}</span>
-        <span class="bio-art-card-title">{nextWork.data.title}<span class:list={['bio-art-card-variant', nextWork.data.dim ? 'bio-art-card-variant--b' : 'bio-art-card-variant--a']}>{nextWork.data.canonical ?? (nextWork.data.dim ? 'K2' : 'K1')}</span></span>
-        {nextWork.data.location && (
-          <span class="bio-art-card-location">{nextWork.data.location}</span>
+        <span class="bio-art-card-year">{itemDate(nextWork) || '–'}</span>
+        <span class="bio-art-card-title">{itemTitle(nextWork)}</span>
+        {itemLocation(nextWork) && (
+          <span class="bio-art-card-location">{itemLocation(nextWork)}</span>
         )}
       </span>
     </span>
@@ -103,7 +166,9 @@ const hrefFor = (work: (typeof works)[number]) =>
       if (node && node.parentElement !== document.body) document.body.appendChild(node);
     });
 
-    const sheet = document.querySelector('.wc');
+    // Bezugsblatt: KAB nutzt `.wc`; die Stoerche-Seite gehoert zu Kunst am
+    // Bau, hat aber ein Projektstudien-Layout (`.ps-stoerche`).
+    const sheet = document.querySelector('.wc') ?? document.querySelector('.ps-stoerche');
     if (!sheet) return;
 
     const size = 44;

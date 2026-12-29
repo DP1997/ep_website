@@ -1065,3 +1065,19 @@
 .ps-detail--stadttor .ps-label__value { white-space: nowrap; }
 
 .ps-detail--skydance .ps-skydance-fig1 figcaption { font-size: 1.025vw; font-family: var(--font-sans-serif); font-weight: 400; }
+
+/* ================================================================
+ * Klickbare Projektstudien-Bilder: Lupen-Cursor + petrol-Innenrahmen.
+ * Rein additiv (nur cursor/box-shadow) - beeinflusst KEIN Layout.
+ * ================================================================ */
+.ps-detail img[data-lightbox] {
+  cursor: zoom-in;
+}
+/* Petrol-Rahmen als outline (liegt ueber dem Bild, im Gegensatz zu einem
+   inset-Schatten, der unter dem Bildinhalt verschwindet) - layoutneutral,
+   da outline keine Positionierung/Ausmasse aendert. */
+.ps-detail img[data-lightbox]:hover,
+.ps-detail img[data-lightbox]:focus-visible {
+  outline: 3px solid var(--color-primary) !important;
+  outline-offset: -3px;
+}

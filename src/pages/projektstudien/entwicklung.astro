@@ -1,15 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjektstudienNav from '../../components/ProjektstudienNav.astro';
-import { Image } from 'astro:assets';
+import PsFigure from '../../components/PsFigure.astro';
+import WorkLightbox from '../../components/WorkLightbox.astro';
+import { lightboxSrc } from '../../lib/lightbox-src';
 import img1 from '../../assets/projektstudien/entwicklung/1.png';
+
+const lightboxData = await Promise.all(
+  [{ img: img1, alt: 'Entwicklung – Fassadengestaltung' }].map(async (it) => ({ src: await lightboxSrc(it.img), alt: it.alt }))
+);
 ---
 <BaseLayout>
   <article class="ps-detail ps-detail--entwicklung">
     <div class="ps-entwicklung">
-      <figure class="ps-entwicklung-fig">
-        <Image src={img1} alt="Entwicklung – Fassadengestaltung" widths={[1200]} sizes="90vw" />
-      </figure>
+      <PsFigure img={img1} alt="Entwicklung – Fassadengestaltung" index={0} figureClass="ps-entwicklung-fig" widths={[1200]} sizes="90vw" eager />
       <div class="ps-entwicklung-side">
         <div class="ps-text">
           <h1 class="ps-title">Entwicklung</h1>
@@ -41,4 +45,5 @@ import img1 from '../../assets/projektstudien/entwicklung/1.png';
     </div>
     <ProjektstudienNav slug="entwicklung" />
   </article>
+  <WorkLightbox lightboxData={lightboxData} lightboxMax={true} />
 </BaseLayout>

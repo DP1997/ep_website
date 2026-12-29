@@ -1,11 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjektstudienNav from '../../components/ProjektstudienNav.astro';
-import { Image } from 'astro:assets';
+import PsFigure from '../../components/PsFigure.astro';
+import WorkLightbox from '../../components/WorkLightbox.astro';
+import { lightboxSrc } from '../../lib/lightbox-src';
 import img1 from '../../assets/projektstudien/dschungel/1.png';
 import img2 from '../../assets/projektstudien/dschungel/2.png';
 import img3 from '../../assets/projektstudien/dschungel/3.png';
 import img4 from '../../assets/projektstudien/dschungel/4.png';
+
+const lbItems = [
+  { img: img2, alt: 'Dschungel – Orang-Utan' },
+  { img: img1, alt: 'Dschungel – Fassade' },
+  { img: img3, alt: 'Dschungel – Roter Ara' },
+  { img: img4, alt: 'Dschungel – Tukan' },
+];
+const lightboxData = await Promise.all(
+  lbItems.map(async (it) => ({ src: await lightboxSrc(it.img), alt: it.alt }))
+);
 ---
 <BaseLayout>
   <article class="ps-detail ps-detail--dschungel">
@@ -33,26 +45,19 @@ import img4 from '../../assets/projektstudien/dschungel/4.png';
         </div>
       </header>
 
-      <figure class="ps-dschungel-orang">
-        <Image src={img2} alt="Dschungel – Orang-Utan" widths={[500]} sizes="16vw" />
-      </figure>
+      <PsFigure img={img2} alt="Dschungel – Orang-Utan" index={0} figureClass="ps-dschungel-orang" widths={[500]} sizes="16vw" />
 
-      <figure class="ps-dschungel-main">
-        <Image src={img1} alt="Dschungel – Fassade" widths={[1200]} sizes="60vw" />
-      </figure>
+      <PsFigure img={img1} alt="Dschungel – Fassade" index={1} figureClass="ps-dschungel-main" widths={[1200]} sizes="60vw" eager />
 
       <div class="ps-dschungel-text">
         <p>Durch die malerische Dschungelkulisse fühlt man sich unmittelbar hineinversetzt in das undurchdringliche Dickicht tropischer Bäume mit großen Blättern von Farnen, Rhododendren, Lianen und Blumengirlanden. Hier ist der Lebensraum von unzähligen Tieren und Insekten: Stellvertretend sind ausgewählte Tiere an der Fassade sichtbar: Roter Ara, Kolibri, Scheinkröte, Orang-Utan und Rotbauchunke. Die bunten Tierfiguren aus Email lassen die Fassade lebendig werden und haben eine&nbsp;weithin sichtbare&nbsp;Wirkung.</p>
       </div>
 
-      <figure class="ps-dschungel-fig4">
-        <Image src={img3} alt="Dschungel – Roter Ara" widths={[400]} sizes="12vw" />
-      </figure>
+      <PsFigure img={img3} alt="Dschungel – Roter Ara" index={2} figureClass="ps-dschungel-fig4" widths={[400]} sizes="12vw" />
 
-      <figure class="ps-dschungel-fig5">
-        <Image src={img4} alt="Dschungel – Tukan" widths={[450]} sizes="12vw" />
-      </figure>
+      <PsFigure img={img4} alt="Dschungel – Tukan" index={3} figureClass="ps-dschungel-fig5" widths={[450]} sizes="12vw" />
     </div>
     <ProjektstudienNav slug="dschungel" />
   </article>
+  <WorkLightbox lightboxData={lightboxData} lightboxMax={true} />
 </BaseLayout>

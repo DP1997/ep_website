@@ -16,8 +16,11 @@ const allImages = import.meta.glob<{ default: ImageMetadata }>(
 
 // Blättern in derselben Reihenfolge wie die Uebersicht auf /work
 // (glob-Sortierung = alphabetisch nach Dateiname), mit Rundlauf.
+// K-A7: Stoerche & Froesche gehoert zu den profanen Kunst-am-Bau-Projekten
+// und wird dort geblaettert - hier also ausgenommen.
 const entries = (await getCollection('projektstudien'))
   .slice()
+  .filter((e) => e.id.split('/').pop() !== 'stoerche-froesche')
   .sort((a, b) => a.id.localeCompare(b.id));
 
 const currentIndex = entries.findIndex((entry) => entry.id.split('/').pop() === slug);
@@ -161,6 +164,10 @@ const hrefFor = (entry: (typeof entries)[number]) =>
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    // Solange die Lightbox offen ist, gehoeren die Pfeiltasten ihr (Bild-
+    // wechsel innerhalb des Projekts) - nicht der Projekt-Navigation.
+    const lb = document.getElementById('work-lightbox');
+    if (lb instanceof HTMLDialogElement && lb.open) return;
     const target = event.target;
     if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
     const link = document.querySelector(event.key === 'ArrowLeft' ? '.ps-nav--prev' : '.ps-nav--next');

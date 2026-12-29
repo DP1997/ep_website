@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// Projektstudien-Bild als klickbares Bild: Lupen-Cursor + petrol-Innenrahmen
+// als Klick-Hinweis, Oeffnen der grossen Ansicht ueber die Lightbox (der
+// delegierte Handler in WorkLightbox.astro prueft [data-lightbox]).
+//
+// KRITISCH: Diese Komponente erzeugt GENAU DIESELBE DOM-STRUKTUR wie das
+// urspruengliche Markup (figure > img, optional figcaption). Es wird KEIN
+// Wrapper (Button/Div) eingefuegt und KEIN CSS gesetzt, das die Anordnung
+// beeinflusst - lediglich das Attribut data-lightbox kommt hinzu. Dadurch
+// bleiben alle .ps-*-Regeln (Grid, Flex, position:absolute) unveraendert.
+interface Props {
+  img: ImageMetadata;
+  alt: string;
+  index: number;
+  figureClass?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { img, alt, index, figureClass, widths, sizes, eager } = Astro.props;
+const hasCaption = Astro.slots.has('caption');
+---
+
+<figure class={figureClass}>
+  <Image
+    src={img}
+    alt={alt}
+    widths={widths ?? [400, 800, 1200]}
+    sizes={sizes ?? '(min-width: 901px) 40vw, 92vw'}
+    loading={eager ? 'eager' : 'lazy'}
+    data-lightbox={index}
+  />
+  {hasCaption && <figcaption><slot name="caption" /></figcaption>}
+</figure>

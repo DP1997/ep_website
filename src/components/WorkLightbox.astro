@@ -125,7 +125,14 @@ const { lightboxData, lightboxMax } = Astro.props;
     cursor: pointer;
     transition: background 0.2s ease;
   }
-  .work-lightbox__close:hover { background: rgba(255, 255, 255, 0.25); }
+  .work-lightbox__close:hover,
+  .work-lightbox__close:focus-visible {
+    background: rgba(255, 255, 255, 0.25);
+    /* Petrol-Ring als einzelner Akzent (kein Doppelrahmen): der weisse
+       Border bleibt, der Ring sitzt innen. Globalen Button-Hover neutralisieren. */
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+    color: #fff !important;
+  }
   .work-lightbox__close svg { width: 20px; height: 20px; }
   .work-lightbox__nav {
     position: fixed;
@@ -145,15 +152,23 @@ const { lightboxData, lightboxMax } = Astro.props;
     cursor: pointer;
     transition: background 0.2s ease;
   }
-  .work-lightbox__nav:hover { background: rgba(255, 255, 255, 0.25); }
+  .work-lightbox__nav:hover,
+  .work-lightbox__nav:focus-visible {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+    color: #fff !important;
+  }
   .work-lightbox__nav--prev { left: 1.5rem; }
   .work-lightbox__nav--next { right: 1.5rem; }
   .work-lightbox__nav svg { width: 22px; height: 22px; }
   .work-lightbox__nav[hidden] { display: none; }
+  /* Sicherheitsrand, damit das Bild NIE unter die Navigationspfeile laeuft
+     (Pfeile 48px + 1.5rem Rand => ~2*80px Abstand). Gilt fuer KAB, Projekt-
+     studien und Stoerche gleichermassen. */
   .work-lightbox--max .work-lightbox__stage,
   .work-lightbox--max .work-lightbox__stage img {
-    max-width: 100vw;
-    max-height: 100dvh;
+    max-width: calc(100vw - 160px);
+    max-height: 92vh;
   }
   @media (max-width: 740px) {
     .work-lightbox__close { top: 1rem; right: 1rem; }

@@ -1,17 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjektstudienNav from '../../components/ProjektstudienNav.astro';
-import { Image } from 'astro:assets';
+import PsFigure from '../../components/PsFigure.astro';
+import WorkLightbox from '../../components/WorkLightbox.astro';
+import { lightboxSrc } from '../../lib/lightbox-src';
 import img1 from '../../assets/projektstudien/sportler-in-bewegung/1.png';
 import img2 from '../../assets/projektstudien/sportler-in-bewegung/2.png';
+
+const lbItems = [
+  { img: img1, alt: 'Sportler in Bewegung – Standort 1, Foyer' },
+  { img: img2, alt: 'Sportler in Bewegung – Standort 2, Besuchereingang' },
+];
+const lightboxData = await Promise.all(
+  lbItems.map(async (it) => ({ src: await lightboxSrc(it.img), alt: it.alt }))
+);
 ---
 <BaseLayout>
   <article class="ps-detail ps-detail--sportler">
     <div class="ps-sportler">
-      <figure class="ps-sportler-fig1">
-        <Image src={img1} alt="Sportler in Bewegung – Standort 1, Foyer" widths={[1200]} sizes="100vw" />
-        <figcaption>Standort 1: Sportlereingang</figcaption>
-      </figure>
+      <PsFigure img={img1} alt="Sportler in Bewegung – Standort 1, Foyer" index={0} figureClass="ps-sportler-fig1" widths={[1200]} sizes="100vw" eager>
+        <span slot="caption">Standort 1: Sportlereingang</span>
+      </PsFigure>
       <div class="ps-sportler-left">
         <div class="ps-sportler-side">
           <div class="ps-text">
@@ -40,11 +49,11 @@ import img2 from '../../assets/projektstudien/sportler-in-bewegung/2.png';
           <p>Alle drei Entwürfe thematisieren Sportler in Bewegung, die Freude am Spiel, Dynamik und Konzentration zeigen.</p>
         </div>
       </div>
-      <figure class="ps-sportler-fig2">
-        <Image src={img2} alt="Sportler in Bewegung – Standort 2, Besuchereingang" widths={[900]} sizes="60vw" />
-        <figcaption>Standort 2: Besuchereingang</figcaption>
-      </figure>
+      <PsFigure img={img2} alt="Sportler in Bewegung – Standort 2, Besuchereingang" index={1} figureClass="ps-sportler-fig2" widths={[900]} sizes="60vw">
+        <span slot="caption">Standort 2: Besuchereingang</span>
+      </PsFigure>
     </div>
     <ProjektstudienNav slug="sportler-in-bewegung" />
   </article>
+  <WorkLightbox lightboxData={lightboxData} lightboxMax={true} />
 </BaseLayout>

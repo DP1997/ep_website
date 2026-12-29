@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjektstudienNav from '../../components/ProjektstudienNav.astro';
+import WorkNav from '../../components/WorkNav.astro';
+import WorkLightbox from '../../components/WorkLightbox.astro';
+import { lightboxSrc } from '../../lib/lightbox-src';
 import { Image } from 'astro:assets';
+const BASE_URL = import.meta.env.BASE_URL;
 import img1 from '../../assets/projektstudien/stoerche-froesche/1.png';
 import img2 from '../../assets/projektstudien/stoerche-froesche/2.png';
 import img3 from '../../assets/projektstudien/stoerche-froesche/3.png';
@@ -10,6 +14,20 @@ import img5 from '../../assets/projektstudien/stoerche-froesche/5.png';
 import img6 from '../../assets/projektstudien/stoerche-froesche/6.png';
 import img7 from '../../assets/projektstudien/stoerche-froesche/7.png';
 import img8 from '../../assets/projektstudien/stoerche-froesche/8.png';
+
+const lbItems = [
+  { img: img2, alt: 'Störche & Frösche – Rankbogen mit Straße' },
+  { img: img4, alt: 'Störche & Frösche – Storchengasse' },
+  { img: img3, alt: 'Störche & Frösche – Storch auf Stange' },
+  { img: img1, alt: 'Störche & Frösche – Rankbogen' },
+  { img: img5, alt: 'Störche & Frösche – Detail' },
+  { img: img6, alt: 'Störche & Frösche – Rankbogen am Ortseingang' },
+  { img: img7, alt: 'Störche & Frösche – Figurinen in der Werkstatt' },
+  { img: img8, alt: 'Störche & Frösche – Frösche, Detail' },
+];
+const lightboxData = await Promise.all(
+  lbItems.map(async (it) => ({ src: await lightboxSrc(it.img), alt: it.alt }))
+);
 ---
 <BaseLayout>
   <article class="ps-detail ps-detail--stoerche">
@@ -39,24 +57,41 @@ import img8 from '../../assets/projektstudien/stoerche-froesche/8.png';
           <p>Die Verbandsgemeine Offenbach wünschte sich die Darstellung ihrer Maskottchen „Störche &amp; Frösche" auf den Rankbögen der Ortseingänge. Ausgeführt sind die Figurinen mit emaillierten und gewölbten Stahlblechen, dauerhaft witterungsfest und in lichtechter&nbsp;Farbigkeit.</p>
         </div>
       </div>
-      <!-- Referenzcollage: fuenf Hochformatbilder oben rechts -->
+      <!-- Referenzcollage: fuenf Hochformatbilder oben rechts.
+           Klickbarkeit direkt am Bild (kein Wrapper => Layout unveraendert). -->
       <div class="ps-stoerche-row">
-        <Image src={img2} alt="Störche & Frösche – Rankbogen mit Straße" widths={[400]} sizes="13vw" />
-        <Image src={img4} alt="Störche & Frösche – Storchengasse" widths={[400]} sizes="13vw" />
-        <Image src={img3} alt="Störche & Frösche – Storch auf Stange" widths={[400]} sizes="13vw" />
-        <Image src={img1} alt="Störche & Frösche – Rankbogen" widths={[400]} sizes="13vw" />
-        <Image src={img5} alt="Störche & Frösche – Detail" widths={[400]} sizes="13vw" />
+        <Image src={img2} alt="Störche & Frösche – Rankbogen mit Straße" widths={[400]} sizes="13vw" data-lightbox="0" />
+        <Image src={img4} alt="Störche & Frösche – Storchengasse" widths={[400]} sizes="13vw" data-lightbox="1" />
+        <Image src={img3} alt="Störche & Frösche – Storch auf Stange" widths={[400]} sizes="13vw" data-lightbox="2" />
+        <Image src={img1} alt="Störche & Frösche – Rankbogen" widths={[400]} sizes="13vw" data-lightbox="3" />
+        <Image src={img5} alt="Störche & Frösche – Detail" widths={[400]} sizes="13vw" data-lightbox="4" />
       </div>
       <figure class="ps-stoerche-fig6">
-        <Image src={img6} alt="Störche & Frösche – Rankbogen am Ortseingang" widths={[700]} sizes="34vw" />
+        <Image src={img6} alt="Störche & Frösche – Rankbogen am Ortseingang" widths={[700]} sizes="34vw" data-lightbox="5" />
       </figure>
       <figure class="ps-stoerche-fig7">
-        <Image src={img7} alt="Störche & Frösche – Figurinen in der Werkstatt" widths={[900]} sizes="66vw" />
+        <Image src={img7} alt="Störche & Frösche – Figurinen in der Werkstatt" widths={[900]} sizes="66vw" data-lightbox="6" />
       </figure>
       <figure class="ps-stoerche-fig8">
-        <Image src={img8} alt="Störche & Frösche – Frösche, Detail" widths={[200]} sizes="13vw" />
+        <Image src={img8} alt="Störche & Frösche – Frösche, Detail" widths={[200]} sizes="13vw" data-lightbox="7" />
       </figure>
     </div>
-    <ProjektstudienNav slug="stoerche-froesche" />
+    <!-- Bluettert in der Folge der profanen Kunst-am-Bau-Projekte (K-A7). -->
+    <WorkNav category="kabp" slug="stoerche-froesche" />
   </article>
+  <WorkLightbox lightboxData={lightboxData} lightboxMax={true} />
+
+  <style>
+    /* Klick-Hinweis wie bei allen Kunst-am-Bau-Bildern: Lupen-Cursor +
+       petrol-Innenrahmen als outline (liegt ueber dem Bild). KEINE
+       Positionierung => das bestehende absolute Layout bleibt unberuehrt. */
+    .ps-stoerche img[data-lightbox] {
+      cursor: zoom-in;
+    }
+    .ps-stoerche img[data-lightbox]:hover,
+    .ps-stoerche img[data-lightbox]:focus-visible {
+      outline: 3px solid var(--color-primary) !important;
+      outline-offset: -3px;
+    }
+  </style>
 </BaseLayout>

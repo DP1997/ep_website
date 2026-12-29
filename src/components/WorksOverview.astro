@@ -252,25 +252,40 @@ const tagGroups = [
             <h2 class="bio-section-title bio-section-title--group">{cat.title}</h2>
             {cat.subsections.map(sub => {
               const subWorks = sortWorksWithVariants(allWorks.filter(w => w.data.tags.kontext.includes(sub.tag)));
-              const showStoerche = sub.tag === 'Profan' && !!stoerche;
+              // K-A7: Stoerche & Froesche gehoert zu den profanen Kunst-am-Bau-Projekten
+              // und wird chronologisch (juengstes zuerst) zwischen die Profan-Werke
+              // gemischt - nicht mehr als feste erste Karte. Effektives Jahr 2025.
+              const subItems = sub.tag === 'Profan' && stoerche
+                ? [
+                    ...subWorks.map((w) => ({ kind: 'work' as const, work: w })),
+                    { kind: 'stoerche' as const, year: 2025 },
+                  ].sort((a, b) => {
+                    const ya = a.kind === 'work' ? yearNum(a.work.data.date) : a.year;
+                    const yb = b.kind === 'work' ? yearNum(b.work.data.date) : b.year;
+                    return yb - ya;
+                  })
+                : subWorks.map((w) => ({ kind: 'work' as const, work: w }));
               const subId = cat.id + '_' + sub.id;
               return (
                 <div class="category-section" data-category={subId} data-category-tag={sub.tag} id={sub.id}>
                   <h3 class="bio-section-subtitle">{sub.title}</h3>
                   <div class="bio-art-grid" data-expand={subId}>
-                    {showStoerche && (
-                      <a href={`${BASE_URL}projektstudien/stoerche-froesche`} class="bio-art-card" data-tags="Kunst am Bau,Profan">
-                        {getHeroImage('projektstudien/stoerche-froesche', stoerche.data.preview) && (
-                          <div class="bio-art-card-image">
-                            <Image src={getHeroImage('projektstudien/stoerche-froesche', stoerche.data.preview)!} alt={stoerche.data.title} widths={[400]} sizes="280px" loading="lazy" />
-                          </div>
-                        )}
-                        <div class="bio-art-card-year">{stoerche.data.year}</div>
-                        <div class="bio-art-card-title">{stoerche.data.title}</div>
-                        {stoerche.data.location && <div class="bio-art-card-location">{stoerche.data.location}</div>}
-                      </a>
-                    )}
-                    {subWorks.map((item) => {
+                    {subItems.map((it) => {
+                      if (it.kind === 'stoerche') {
+                        return (
+                          <a href={`${BASE_URL}projektstudien/stoerche-froesche`} class="bio-art-card" data-tags="Kunst am Bau,Profan">
+                            {getHeroImage('projektstudien/stoerche-froesche', stoerche!.data.preview) && (
+                              <div class="bio-art-card-image">
+                                <Image src={getHeroImage('projektstudien/stoerche-froesche', stoerche!.data.preview)!} alt={stoerche!.data.title} widths={[400]} sizes="280px" loading="lazy" />
+                              </div>
+                            )}
+                            <div class="bio-art-card-year">{stoerche!.data.year}</div>
+                            <div class="bio-art-card-title">{stoerche!.data.title}</div>
+                            {stoerche!.data.location && <div class="bio-art-card-location">{stoerche!.data.location}</div>}
+                          </a>
+                        );
+                      }
+                      const item = it.work;
                       const slug = item.id.split('/').pop();
                       const category = item.id.split('/')[0];
                       const heroImg = getHeroImage(item.data.image_dir, item.data.preview);
