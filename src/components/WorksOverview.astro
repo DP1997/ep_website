@@ -14,7 +14,7 @@ interface CategoryCatalog {
   href: string;
 }
 
-interface Category {
+export interface Category {
   id: string;
   title: string;
   isGroup: boolean;
@@ -26,9 +26,10 @@ interface Category {
 interface Props {
   categories: Category[];
   showFilter: boolean;
+  showProjektstudien?: boolean;
 }
 
-const { categories, showFilter } = Astro.props;
+const { categories, showFilter, showProjektstudien = false } = Astro.props;
 
 const allWorks = (await getCollection('works')).filter((w) => !w.data.hidden);
 const projektstudien = await getCollection('projektstudien');
@@ -215,15 +216,19 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   )}
 
     <div class="work-content">
-      <!-- Flat filtered results (shown only when a filter is active) -->
-      <div class="filter-results" id="filter-results" hidden>
-        <!-- Statuszeile: zeigt aktive Filter + Entfernen-Buttons (Vorschlag 4) -->
-        <div class="filter-statusbar" id="filter-statusbar" hidden>
-          <span class="filter-statusbar-label">Gefiltert nach:</span>
-          <span class="filter-statusbar-chips" id="filter-statusbar-chips"></span>
+      {showFilter && (
+        <Fragment>
+        <!-- Flat filtered results (shown only when a filter is active) -->
+        <div class="filter-results" id="filter-results" hidden>
+          <!-- Statuszeile: zeigt aktive Filter + Entfernen-Buttons (Vorschlag 4) -->
+          <div class="filter-statusbar" id="filter-statusbar" hidden>
+            <span class="filter-statusbar-label">Gefiltert nach:</span>
+            <span class="filter-statusbar-chips" id="filter-statusbar-chips"></span>
+          </div>
+          <div class="bio-art-grid" id="filter-results-grid"></div>
         </div>
-        <div class="bio-art-grid" id="filter-results-grid"></div>
-      </div>
+        </Fragment>
+      )}
 
     {categories.map(cat => {
       if ('isGroup' in cat && cat.isGroup && 'subsections' in cat && cat.subsections) {
@@ -361,6 +366,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       );
     })}
 
+    {showProjektstudien && (
     <div class="category-section" data-category="projektstudien" id="projektstudien">
       <h2 class="bio-section-title">Projektstudien</h2>
       <div class="bio-art-grid">
@@ -382,6 +388,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         })}
       </div>
     </div>
+    )}
     </div>
   </div>
   
@@ -395,6 +402,121 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
     e.preventDefault();
     window.openCatalogModal(catalogId);
   });
+</script>
+
+<script>
+  // Aufklapp-Logik + Hash-Ziel: laeuft auf beiden Uebersichten (mit/ohne Filter).
+  function countColumns(grid) {
+    var style = getComputedStyle(grid);
+    var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0;
+    var width = grid.clientWidth;
+    return Math.max(1, Math.floor((width + gap) / (280 + gap)));
+  }
+
+  function hasActiveFilter() {
+    return document.querySelectorAll('.tag-chip[aria-pressed="true"]').length > 0;
+  }
+
+  function updateGrid(grid) {
+    var gridId = grid.getAttribute('data-expand');
+    var btn = document.querySelector('.expand-btn[data-target="' + gridId + '"]');
+    if (!btn) return;
+
+    var visibleCards = Array.from(grid.querySelectorAll('.bio-art-card:not(.tag-hidden)'));
+    var cols = countColumns(grid);
+    var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    var isFiltering = hasActiveFilter();
+
+    // When a filter is active, show ALL matching cards (user knows what they want)
+    // When no filter, use expand/collapse logic (show first row only)
+    visibleCards.forEach(function(card, i) {
+      if (isFiltering || isExpanded || i < cols) {
+        card.classList.remove('is-hidden');
+      } else {
+        card.classList.add('is-hidden');
+      }
+    });
+
+    // Ensure tag-hidden cards stay hidden
+    var hiddenByTag = Array.from(grid.querySelectorAll('.bio-art-card.tag-hidden'));
+    hiddenByTag.forEach(function(card) {
+      card.classList.add('is-hidden');
+    });
+
+    // Hide expand button when filtering (all cards already visible)
+    if (isFiltering) {
+      btn.style.display = 'none';
+    } else {
+      btn.style.display = visibleCards.length <= cols ? 'none' : '';
+    }
+  }
+
+  function setupWorkGrids() {
+    // Doppelbindung unterbinden (gleiches Muster wie data-filter-init).
+    if (document.body.getAttribute('data-expand-init') === '1') return;
+    document.body.setAttribute('data-expand-init', '1');
+
+    var grids = document.querySelectorAll('[data-expand]');
+    var buttons = document.querySelectorAll('.expand-btn');
+
+    grids.forEach(function(grid) { updateGrid(grid); });
+
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-target');
+        var grid = document.querySelector('[data-expand="' + targetId + '"]');
+        if (!grid) return;
+
+        var expanding = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', expanding ? 'true' : 'false');
+        btn.querySelector('.expand-btn-text').textContent = expanding ? 'Weniger anzeigen' : 'Mehr anzeigen';
+        btn.querySelector('.expand-btn-arrow').classList.toggle('rotated', expanding);
+
+        updateGrid(grid);
+      });
+    });
+
+    var observer = new ResizeObserver(function() {
+      grids.forEach(function(grid) { updateGrid(grid); });
+    });
+    grids.forEach(function(grid) { observer.observe(grid); });
+  }
+
+  // Filter-Skript meldet Filterwechsel, damit die Grids neu berechnet werden.
+  document.addEventListener('works:grids-refresh', function() {
+    document.querySelectorAll('[data-expand]').forEach(function(grid) { updateGrid(grid); });
+  });
+
+  // Direkter Aufruf beim initialen Laden + astro:page-load für jede View-
+  // Transition. setupWorkGrids markiert den body selbst (Guard): Nach einer
+  // View-Transition ersetzt Astro den body, der Guard zieht auf das frische
+  // Document um und bindet die Listener an die neuen Elemente.
+  setupWorkGrids();
+  document.addEventListener('astro:page-load', setupWorkGrids);
+
+  // Hash-Ziel (z. B. /werke#glas): Sektion unter den Header scrollen und ggf.
+  // aufklappen. Der Aufklapp-Zustand haengt an aria-expanded der .expand-btn
+  // (kein Klassenname) — dieselbe Bedingung wie im bestehenden Expander.
+  var reduceMotionHash = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyHashTarget() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var section = document.querySelector('.category-section[data-category="' + id + '"]')
+      || document.getElementById(id);
+    if (!section) return;
+    var btn = section.querySelector('.expand-btn');
+    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    requestAnimationFrame(function () {
+      section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
+    });
+  }
+  // Direkter Aufruf wie bei setupWorkGrids: deckt den ersten Besuch ab, bei
+  // dem das Skript erst waehrend der View-Transition geladen wird (der
+  // astro:page-load-Listener kommt sonst zu spaet und das Hash-Ziel wird
+  // nicht aufgeklappt/angescrollt). hashchange deckt Hash-only-Wechsel ab.
+  applyHashTarget();
+  window.addEventListener('hashchange', applyHashTarget);
+  document.addEventListener('astro:page-load', applyHashTarget);
 </script>
 
 {showFilter && (
@@ -610,9 +732,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
         categorySections.forEach(function(section) {
           section.classList.remove('category-hidden');
         });
-        document.querySelectorAll('[data-expand]').forEach(function(grid) {
-          updateGrid(grid);
-        });
+        document.dispatchEvent(new CustomEvent('works:grids-refresh'));
       }
 
       updateFilterUI(activeTags);
@@ -1165,76 +1285,6 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       }
     });
 
-    // --- Expandable Grids ---
-    var grids = document.querySelectorAll('[data-expand]');
-    var buttons = document.querySelectorAll('.expand-btn');
-
-    function countColumns(grid) {
-      var style = getComputedStyle(grid);
-      var gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0;
-      var width = grid.clientWidth;
-      return Math.max(1, Math.floor((width + gap) / (280 + gap)));
-    }
-
-    function hasActiveFilter() {
-      return document.querySelectorAll('.tag-chip[aria-pressed="true"]').length > 0;
-    }
-
-    function updateGrid(grid) {
-      var gridId = grid.getAttribute('data-expand');
-      var btn = document.querySelector('.expand-btn[data-target="' + gridId + '"]');
-      if (!btn) return;
-
-      var visibleCards = Array.from(grid.querySelectorAll('.bio-art-card:not(.tag-hidden)'));
-      var cols = countColumns(grid);
-      var isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      var isFiltering = hasActiveFilter();
-
-      // When a filter is active, show ALL matching cards (user knows what they want)
-      // When no filter, use expand/collapse logic (show first row only)
-      visibleCards.forEach(function(card, i) {
-        if (isFiltering || isExpanded || i < cols) {
-          card.classList.remove('is-hidden');
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
-
-      // Ensure tag-hidden cards stay hidden
-      var hiddenByTag = Array.from(grid.querySelectorAll('.bio-art-card.tag-hidden'));
-      hiddenByTag.forEach(function(card) {
-        card.classList.add('is-hidden');
-      });
-
-      // Hide expand button when filtering (all cards already visible)
-      if (isFiltering) {
-        btn.style.display = 'none';
-      } else {
-        btn.style.display = visibleCards.length <= cols ? 'none' : '';
-      }
-    }
-
-    grids.forEach(function(grid) { updateGrid(grid); });
-
-    buttons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var targetId = btn.getAttribute('data-target');
-        var grid = document.querySelector('[data-expand="' + targetId + '"]');
-        if (!grid) return;
-
-        var expanding = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', expanding ? 'true' : 'false');
-        btn.querySelector('.expand-btn-text').textContent = expanding ? 'Weniger anzeigen' : 'Mehr anzeigen';
-        btn.querySelector('.expand-btn-arrow').classList.toggle('rotated', expanding);
-
-        updateGrid(grid);
-      });
-    });
-
-    var observer = new ResizeObserver(function() {
-      grids.forEach(function(grid) { updateGrid(grid); });
-    });
-    grids.forEach(function(grid) { observer.observe(grid); });
   }
 
   // Direkter Aufruf beim initialen Laden + astro:page-load für jede View-
@@ -1243,30 +1293,6 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
   // Document um und bindet die Listener an die neuen Elemente.
   setupWorkPage();
   document.addEventListener('astro:page-load', setupWorkPage);
-
-  // Hash-Ziel (z. B. /work#glas): Sektion unter den Header scrollen und ggf.
-  // aufklappen. Der Aufklapp-Zustand haengt an aria-expanded der .expand-btn
-  // (kein Klassenname) — dieselbe Bedingung wie im bestehenden Expander.
-  var reduceMotionHash = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function applyHashTarget() {
-    var id = location.hash.slice(1);
-    if (!id) return;
-    var section = document.querySelector('.category-section[data-category="' + id + '"]')
-      || document.getElementById(id);
-    if (!section) return;
-    var btn = section.querySelector('.expand-btn');
-    if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
-    requestAnimationFrame(function () {
-      section.scrollIntoView({ block: 'start', behavior: reduceMotionHash.matches ? 'auto' : 'smooth' });
-    });
-  }
-  // Direkter Aufruf wie bei setupWorkPage: deckt den ersten Besuch ab, bei
-  // dem das Skript erst waehrend der View-Transition geladen wird (der
-  // astro:page-load-Listener kommt sonst zu spaet und das Hash-Ziel wird
-  // nicht aufgeklappt/angescrollt). hashchange deckt Hash-only-Wechsel ab.
-  applyHashTarget();
-  window.addEventListener('hashchange', applyHashTarget);
-  document.addEventListener('astro:page-load', applyHashTarget);
 
 </script>
 )}
