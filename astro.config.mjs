@@ -7,5 +7,5 @@ export default defineConfig({
   output: 'static',
   site: 'https://DP1997.github.io/ep_website',
   base: '/ep_website/',
-  redirects: { '/work': '/kunst-am-bau' },
+  redirects: { '/work': '/ep_website/kunst-am-bau' },
 });
