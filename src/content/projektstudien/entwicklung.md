@@ -5,7 +5,7 @@ year: '2021'
 material: 'Emaillierte Stahlbleche, 9,50 x 2,50 m'
 image_dir: 'projektstudien/entwicklung'
 images: ['1.png']
-client: 't.b.d.'
+client: 'Stadt Wörth a. Rhein'
 ---
 
 Die Fassadengestaltung besteht aus farbig emaillierten Stahlblechen unterschiedlicher Formelemente. Ein sich entfaltendes, junges Farnblatt steht dabei im Zentrum der künstlerischen Gestaltung.

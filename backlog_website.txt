@@ -31,8 +31,8 @@ K-A6   | Status: offen
 K-A7   | Status: offen
 K-A9   | Status: offen
 K-A10  | Status: offen
-K-A11  | Status: offen
-K-A12  | Status: offen
+K-A11  | Status: fertig
+K-A12  | Status: fertig
 K-A14  | Status: offen
 K-A15  | Status: offen
 K-A17  | Status: offen
@@ -47,16 +47,16 @@ K-B1   | Status: offen
 K-B2   | Status: offen
 K-B3.1 | Status: offen
 K-B3.2 | Status: offen
-K-B3.4 | Status: offen
-K-B3.6 | Status: offen
+K-B3.4 | Status: fertig
+K-B3.6 | Status: fertig
 K-B3.7 | Status: offen
 K-B3.8 | Status: offen
 K-B3.9 | Status: offen
-K-B3.10| Status: offen
+K-B3.10| Status: wartet
 K-B3.12| Status: offen
 K-B3.13| Status: offen
-K-B3.14| Status: offen
-K-B3.15| Status: offen
+K-B3.14| Status: wartet
+K-B3.15| Status: fertig
 K-B3.16| Status: offen
 K-B3.17| Status: offen
 
@@ -242,6 +242,11 @@ OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
 
 =================================================
 KORREKTUREN HOMEPAGE — 15.12.2026 (Block A)
+Stand 29.12.2026: Metadaten-Eingriffe erledigt (Atem Jahr/client/Ort, Weite Jahr/client,
+Ernte client, Himmelspforten Jahr, Lot Jahr, Dschungel Jahr/client, Entwicklung client,
+Bubbles client - Projektstudien zusaetzlich in den .astro-Detailseiten hartcodiert).
+Rest offen: Atem-Titel/Text (Künstlerin), Weite-Foto, Lot client, Gleiten client+Jahr,
+Nimm client, Quell client, Impuls client.
 Quelle: "Korrekturen Homepage.docx" (Künstlerin); Block A = 15.12.2026, Block B = 17.12.2026.
 Status: offen = technisch erledigbar | wartet = braucht Künstlerin-Input (Text/Bild/Entscheidung).
 Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A31, A33, B3.5, B3.11).

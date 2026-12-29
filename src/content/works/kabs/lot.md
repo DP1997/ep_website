@@ -3,7 +3,7 @@ title: 'Lot'
 location: 'Evangelische Kirche, Schotten-Rainrod'
 description: 't.b.d.'
 short: 'Fenstergestaltung'
-date: "t.b.d."
+date: "2010"
 client: 't.b.d.'
 image_layout: "1-3"
 image_dir: 'lot'
