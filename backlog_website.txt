@@ -1,395 +1,236 @@
 GESAMT-BACKLOG
 ==============
-Stand: 10.12.2026 — verifiziert gegen Git-Historie, Code und Live-Site.
+Stand: 29.12.2026 — verifiziert gegen Git-Historie, Code und Live-Site.
 
-STATUS-REGISTRY (maschinenlesbar — Orchestrator A arbeitet mit dieser Liste)
----------------------------------------------------------------------------
-Format: ID | Status: offen | in_progress | fertig | wartet
-
-OFFEN (ohne Input erledigbar):
-DEV-11 | Status: offen
-DEV-1  | Status: in_progress
-DEV-5  | Status: offen
-DEV-12 | Status: offen
-
-WARTET (auf Künstlerin-Text):
-A1.6   | Status: wartet
-A1.7   | Status: wartet
-B2.8   | Status: wartet
-B2.12  | Status: wartet
-B3.2   | Status: wartet
-A1.8   | Status: wartet
-B2.3   | Status: wartet
-B2.4   | Status: wartet
-B2.10  | Status: wartet
-
-KORREKTUREN 15./17.12.2026 (Details: Abschnitt „KORREKTUREN HOMEPAGE“).
-Erledigt (29.12.2026): K-A1, K-A2, K-A7, K-A10, K-A11, K-A12, K-A14, K-A17, K-A19,
-K-B1, K-B2, K-B3.4, K-B3.6, K-B3.15 — Details im Abschnitt ABGEARBEITET.
-Offen/wartend bleiben:
-K-A4   | Status: offen
-K-A5   | Status: offen
-K-A6   | Status: offen
-K-A8   | Status: wartet
-K-A9   | Status: offen
-K-A13  | Status: wartet
-K-A15  | Status: offen
-K-A18  | Status: offen
-K-A20  | Status: wartet
-K-A22  | Status: offen
-K-A23  | Status: offen
-K-A24  | Status: offen
-K-A29  | Status: wartet
-K-A32  | Status: offen
-K-A34  | Status: offen
-K-B1b  | Status: offen
-K-B3.1 | Status: offen
-K-B3.2 | Status: offen
-K-B3.3 | Status: wartet
-K-B3.7 | Status: offen
-K-B3.8 | Status: offen
-K-B3.9 | Status: offen
-K-B3.10| Status: wartet
-K-B3.12| Status: offen
-K-B3.13| Status: offen
-K-B3.14| Status: wartet
-K-B3.16| Status: offen
-K-B3.17| Status: offen
-K-KLÄR | Status: wartet
-
-K-A3   | Status: wartet
-K-A8   | Status: wartet
-K-A13  | Status: wartet
-K-A20  | Status: wartet
-K-A29  | Status: wartet
-K-B3.3 | Status: wartet
-
-Überlappungen: B3.2 enthält A2.12 (Paramente); B2.12a = B2.12 (Durchbruch,
-technischer Teil — erledigt, offen bleibt nur der Text). A2.9 ist in A1.7
-aufgegangen (Impuls/Uniklinik Mainz).
-  Neu: K-A34 = A1.7 (Impuls/Tanz), K-B3.10 = A1.8 (Atem),
-  K-B3.13 = B2.10 (Brückenglied), K-B3.15 = B2.4 (Zeichen),
-  K-B3.8 = B3.2 (Lot/Paramente), K-B3.9 = B2.12 (Durchbruch).
+STRUKTUR: Drei disjunkte Abschnitte — jedes To-Do steht in genau EINEM:
+  ABGEARBEITET = erledigt
+  OFFEN        = technisch durch den Entwickler umsetzbar
+  BLOCKIERT    = wartet auf Rückmeldung/Input der Künstlerin
 
 Quellen:
 - TEIL A/B: Handschriftliche Notizen (Künstlerin), hochgeladen 24./25.08.2026
 - DEV: Manuell ergänzte Punkte des Entwicklers
-- KORREKTUREN: Korrekturen Homepage.docx (Künstlerin), 15./17.12.2026
+- KORREKTUREN: „Korrekturen Homepage.docx“ (Künstlerin), 15./17.12.2026
 
 =================================================
 ABGEARBEITET
 =================================================
 
-Inhalt & Texte:
-
-- K-A1 Biographie: Portraitfoto-Credit „Karl Jotter“ ergänzt; Portrait auf der
-  Landingpage ist jetzt Link zur Biografie (Hover/Focus/Touch) (29.12.2026)
-- K-A2 KAB-Referenzen geordnet: Profan chronologisch absteigend, Sakral nach K-B1;
-  Bio-Referenzliste mit Spalte „Profan/Sakral“ (29.12.2026)
-- K-A7 „Störche & Frösche“ von Projektstudien zu den profanen KAB-Projekten
-  verschoben (erste Karte im Profan-Abschnitt, Jahr 2003/2025) (29.12.2026)
-- K-A11 Dschungel: Jahr 2024, Auftraggeber Stadt Mainz (29.12.2026)
-- K-A12 Entwicklung: Auftraggeber Stadt Wörth a. Rhein (29.12.2026)
-- K-A14 Stadttor und Skydance archiviert (Arbeiten mit Stefan Kindel) (29.12.2026)
-- K-A17 „Maße“-Mojibake in FWLayout.astro gefixt (29.12.2026)
-- K-A19 K1/K2-Varianten konsolidiert: überall K1, Villa Fuss + Impuls = K2;
-  50 Variantendateien archiviert; K1/K2-Kästchen aus den Werk-Karten entfernt;
-  glied -> brueckenglied, himmelspforten -> himmelspforte (29.12.2026)
-- K-B1 Sakral-Reihenfolge (manuell, Künstlerin) umgesetzt — via sortOrder (29.12.2026)
-- K-B2 „Version 1“: nur noch je eine Variante pro Werk (29.12.2026)
-- K-B3.4 Lot: Jahr 2010 gesetzt (29.12.2026)
-- K-B3.6 Ernte: Auftraggeber Evang. Kirche Hessen-Nassau (29.12.2026)
-- K-B3.15 Zeichen: Auftraggeber Evang. Kirche Bodenseekreis (29.12.2026)
-- Projektstudien chronologisch absteigend sortiert (29.12.2026)
-
-- K-A1 Biographie: Portraitfoto-Credit „Karl Jotter“ ergänzt (29.12.2026)
-- K-A2 KAB-Referenzen geordnet: Profan chronologisch absteigend, Sakral nach K-B1;
-  Bio-Referenzliste mit Spalte „Profan/Sakral“ (29.12.2026)
-- K-A17 „Maße“-Mojibake in FWLayout.astro gefixt (29.12.2026)
+Kunst am Bau — Inhalt, Metadaten, Struktur:
+- A3.3 Maßangabe „Große Kosmonautin“ → 190×125 cm
+- A1.11 Stefan Kindel erwähnen
+- A2.10 Gleiten → Sakral
+- B1.8 Hintergrund dunkler
 - B3.3 Filter-Kategorie-Bugfix (4 Zuordnungen)
+- B3.4 Himmelsband: Gebäudetyp → „Kapelle“
 - B3.5 Ort in allen Werk-Karten
 - Auftraggeber-Ergänzungen (A1.6, A2.6, A2.7, A2.8, B2.1, B2.5, B2.6, B2.9,
   B2.10, B2.13, B3.1)
-- A3.3 Maßangabe "Große Kosmonautin" → 190×125 cm
-- A1.11 Stefan Kindel erwähnen
-- A2.10 Gleiten → Sakral
-- B2.7 "Nimm zu" statt "Nimm zu dir"
-- B1.8 Hintergrund dunkler
-- B3.4 Himmelsband: Gebäudetyp → "Kapelle"
-- B2.3/B2.4 Zeichen: Auftraggeber "Evang. Kirche Bodenseekreis"
-- B2.12 Durchbruch: Auftraggeber "Bischöfl. Bauamt Mainz (MZ)"
+- B2.3/B2.4 Zeichen: Auftraggeber „Evang. Kirche Bodenseekreis“
+- B2.12 Durchbruch: Auftraggeber „Bischöfl. Bauamt Mainz (MZ)“
+- B2.11 Lebensbaum: Auftraggeber/Layout geklärt und umgesetzt
+- B2.11a Lebensbaum: Bildausschnitt korrigiert (10.12.2026)
+- A2.11 Ernte + Dornenkrone: zu einer Werkseite zusammengelegt
 - A3.1/B2.2 keine Änderung nötig
+
+KORREKTUREN HOMEPAGE (15./17.12.2026) — abgearbeitet 29.12.2026:
+- K-A1 Biographie: Portraitfoto-Credit „Karl Jotter“; Portrait auf der Landingpage
+  ist Link zur Biografie (Hover/Focus/Touch)
+- K-A2 KAB-Referenzen geordnet: Profan chronologisch absteigend, Sakral nach
+  Künstlerin-Reihenfolge; Bio-Referenzliste mit Spalte „Profan/Sakral“
+- K-A4 Ausstellungen formatiert (Titel fett, Punkt, Orte ausgeschrieben)
+- K-A5 Vita chronologisch alt → jung + zwei Zeilen ergänzt
+- K-A6 Projektstudien chronologisch absteigend sortiert
+- K-A7 „Störche & Frösche“ zu den profanen KAB-Projekten verschoben
+- K-A10 Bubbles: Auftraggeber VG Flammersfeld eingetragen
+- K-A11 Dschungel: Jahr 2024, Auftraggeber Stadt Mainz
+- K-A12 Entwicklung: Auftraggeber Stadt Wörth a. Rhein
+- K-A14 Stadttor und Skydance archiviert (Arbeiten mit Stefan Kindel)
+- K-A17 „Maße“-Mojibake in FWLayout.astro gefixt
+- K-A19 K1/K2-Varianten konsolidiert: überall K1, Villa Fuss + Impuls = K2;
+  50 Variantendateien archiviert; K1/K2-Kästchen aus den Werk-Karten entfernt;
+  glied → brueckenglied, himmelspforten → himmelspforte
+- K-B1 Sakral-Reihenfolge (Künstlerin) via sortOrder umgesetzt
+- K-B2 „Version 1“: nur noch je eine Variante pro Werk; Kästchen entfernt
+- K-B3.4 Lot: Jahr 2010 gesetzt
+- K-B3.6 Ernte: Auftraggeber Evang. Kirche Hessen-Nassau
+- K-B3.15 Zeichen: Auftraggeber Evang. Kirche Bodenseekreis
+- Metadaten Gruppe 1: Atem (Jahr 2004, Arbeiterwohlfahrt, Ort), Weite (Jahr 2002,
+  Evang. Kirche Bodenseekreis)
 
 Bilder & Galerien:
 - A1.2 Gesamtansicht bei Klick (Lightbox)
-- A1.5 Bademaxx: Gesamtbild + Nahaufnahme (image_layout "1-5", 6 Bilder)
+- A1.5 Bademaxx: Gesamtbild + Nahaufnahme (image_layout „1-5“)
 - A1.10 Maria: Bilder kleiner (gallery_max_height 480)
 - A2.1 Bildungsspirale: Fotos getauscht (Galerie-Reverse)
 - A2.3 Platine: Fotos getauscht (Galerie-Reverse)
 - A2.5 Scribere: Fotos getauscht (Galerie-Reverse)
 - A4.2 Referenzen (Polch): 2 kleine links, großes rechts (Galerie-Reverse)
-- A2.2 Villa Fuss: oberen Bildteil zeigen (gallery_main_position "top")
+- A2.2 Villa Fuss: oberen Bildteil zeigen (gallery_main_position „top“)
 - B3.1 Himmelspforten: 3 Abbildungen gleich groß + Chor-Gesamtanblick
-  (image_layout "1-3e", Lightbox-Max, AI-Upscale kleiner KAB-Bilder)
 - A1.9 Himmelspforte: weitere Bilder im Chor
-- A1.4 + A1.3 Säulen/Marathon: Hochskalierte Gesamtansicht ist bereits live
-  (verifiziert 23.11.2026: Hero lädt säulen/1-4x.jpg 3200x1801 bzw.
-  marathon/1-4x.jpg 3200x1811; WorkLayout bevorzugt 16x/4x. Ein 1-16x
-  existiert nicht — 4x ist die beste Quelle, mehr gibt das Material nicht her.)
-- B2.12a Durchbruch: Fensterabfolge zeigt alle 5 Fenster (image_layout
-  "1-4w": Hero 1 + Galerie 2–5, im Browser 5 Bilder gemessen; vorher "1-3")
-- A2.4 Regenwald: Deckenabwicklung ist bereits enthalten (verifiziert
-  23.11.2026 in der Detailansicht: 1 = Decke im Foyer, 2 + 3 = Abwicklung als
-  Panel-Raster, 4 = zweiter Foyerbereich; alle 4 Bilder live, keine Ergänzung
-  nötig)
-- A4.3 + DEV-2 Großbild/Passepartout: erledigt (10.12.2026) — Bilder stehen
-  vollständig im Passepartout-Rahmen, keine Streckung/Verzerrung, keine
-  Cut-outs; KAB-Seiten haben individualisierte Layouts, Lightbox-Umbau war
-  bereits umgesetzt
-- B2.11a Lebensbaum: Bildausschnitt korrigiert (neues Layout, 10.12.2026)
+- A1.4 + A1.3 Säulen/Marathon: hochskalierte Gesamtansicht live (4x beste Quelle)
+- B2.12a Durchbruch: Fensterabfolge zeigt alle 5 Fenster (image_layout „1-4w“)
+- A2.4 Regenwald: Deckenabwicklung ist enthalten (verifiziert 23.11.2026)
+- A4.3 + DEV-2 Großbild/Passepartout: erledigt (10.12.2026)
 
 Navigation & Struktur:
-- A1.1 Vita: nur rechts auflisten, Reihenfolge (JGU Mainz zuerst, Akademie
-  Stuttgart 1990–1992), BBK-Logo größer
-- B1.5 Freie Werke: "Große Kosmonautin" → Bubble, "Lichtblick 16/12" →
-  Lichtblick I an erste Stelle (sortOrder)
+- A1.1 Vita: nur rechts, Reihenfolge (JGU Mainz zuerst, Akademie Stuttgart 1990–1992),
+  BBK-Logo größer
+- B1.5 Freie Werke: „Große Kosmonautin“ → Bubble, Lichtblick I an erste Stelle
 - A3.4 Schrifttype geändert, Untertitel/Description fett
-- A3.10 + B1.1 Menüpunkt "KONTAKT" aufgenommen
+- A3.10 + B1.1 Menüpunkt „KONTAKT“ aufgenommen
 - A3.3 Galerie-Navigation (Freie Werke): Pfeile ohne Oszillation + Rundlauf
 - DEV-4 Freie Werke: Blog-artiges Umblättern bugfixed
 - DEV-3 Landingpage: Hero zeigt die vollen Bilder (keine Ausschnitte)
-- A3.6 Landingpage: Vorschlag "Himmelsband als einziges Element" verworfen —
-  aktueller Zustand ist korrekt
-- B2.11 Lebensbaum: Auftraggeber/Layout geklärt und umgesetzt
-- A2.11 Ernte + Dornenkrone: zu einer Werkseite zusammengelegt (zwei
-  Abschnitte, Ernte zuerst, je eigenes Meta/Bildraster; Basis + dim)
-- DEV-14 Werk-Detailbilder: kein Hover-Zoom/Lift mehr; petrol-Innenrahmen
-  als Klick-Hinweis (KAB, Projektstudien, FW). Abgerundete Ecken bleiben
-  (Nutzer-Entscheidung 12.12.2026), Übersichten unverändert.
-- DEV-5 Referenzliste: "Als PDF speichern" in Bio → Kunst am Bau – Referenzen
-  (druckfertige Tabelle) + Einstieg über WERKE-Dropdown „Referenzliste"
-- DEV-15 Impressum & Datenschutz: Typo/Größen an die Site-Baseline angeglichen
-  (Body 14 px, h1 24 px, h2 16 px, h3 13 px, Zeilenmaß 70ch); die
-  Typo-Varianten A/B/C wirken jetzt auch dort.
+- A3.6 Landingpage: „Himmelsband als einziges Element“ verworfen — Zustand korrekt
 
 Seiten & Features:
-- A4.1 Filteroptionen: Filter-Drawer komplett überarbeitet (Anker, Ripple,
-  Drag & Drop, Layout-Push, Chip-gekoppelte Breite, Papier-Optik)
-- DEV-8 Impressum & Datenschutz: Rechtsgrundlagen DDG/MStV, ODR entfernt,
-  Hoster generisch, CDN erwähnt, fehlende DSGVO-Abschnitte, Inhaltsverzeichnis,
-  gemeinsame legal.css
-- A3.7 + B1.4 + B1.6 + DEV-9 Biografie-Seite: Fly-in beim Scrollen, größere
-  Fonts, Timeline einheitlich rechts, Portrait links, KAB-Referenzen-Liste,
-  Vita neu sortiert, Jurorin ergänzt
-- DEV-10 "Aktuelles"-Seite: entfällt (10.12.2026) — wird nicht umgesetzt;
-  Reiter "AKTUELL" aus der Navigation und Route /news entfernt
-- A3.9 + B1.2 Erste Seite: Porträtfoto + künstlerische Position als eigener
-  Abschnitt auf der Landingpage (Porträt links, Text im Blocksatz rechts)
+- A4.1 Filteroptionen: Filter-Drawer überarbeitet (Anker, Ripple, Drag & Drop,
+  Layout-Push, Chip-gekoppelte Breite, Papier-Optik)
+- DEV-8 Impressum & Datenschutz: Rechtsgrundlagen DDG/MStV, ODR entfernt, Hoster
+  generisch, CDN erwähnt, DSGVO-Abschnitte, Inhaltsverzeichnis, legal.css
+- A3.7 + B1.4 + B1.6 + DEV-9 Biografie-Seite: Fly-in, größere Fonts, Timeline rechts,
+  Portrait links, KAB-Referenzen-Liste, Vita sortiert, Jurorin ergänzt
+- DEV-10 „Aktuelles“-Seite: entfällt (10.12.2026); Reiter + Route /news entfernt
+- A3.9 + B1.2 Erste Seite: Porträtfoto + künstlerische Position auf der Landingpage
+- DEV-5 Referenzliste: „Als PDF speichern“ in Bio + Einstieg über WERKE-Dropdown
+- DEV-12 Karte — erledigt (privacy-first Leaflet, Click-to-consent)
+- DEV-13 Schrifttyp-Optimierung: A/B/C live umschaltbar (?type=a|b|c);
+  Variantenwahl ist Künstlerin-Entscheidung
+- DEV-14 Werk-Detailbilder: kein Hover-Zoom/Lift; petrol-Innenrahmen als Klick-Hinweis
+- DEV-15 Impressum & Datenschutz: Typo/Größen auf Site-Baseline
 
 =================================================
-OFFEN — OHNE INPUT (technisch erledigbar)
+OFFEN — technisch erledigbar (Entwickler)
 =================================================
-
-- DEV-11) KAB-Referenzen: 9 Einträge ohne Detailseite — Detailansichten
-  einpflegen (Egbert-Grundschule Trier, Schulsporthalle Bad Bergzabern,
-  Grundschule Essingen, Bürgerhaus Arnach, VR-Bank Germersheim,
-  Flughafenkapelle Bruck, Kirche St. Georg Kirchmohr, Aussegnungshalle
-  Frickingen, Universität Mainz). In bio.astro aktuell href: null.
 
 - DEV-1) Mobile-Paradigma / Responsive: gesamte Site für Laptop- und
-  Smartphone-Breiten adäquat nutzbar machen.
-  (BEFUND 12.12.2026, gemessen bei 392 und 960 px: (a) Projektstudien-Seiten
-  kollabieren — `.ps-text` rendert mit 3,5 px/73 px Breite bei 392 px, weil die
-  Layouts in `cqh`/`cqw` gegen das Blatt rechnen; (b) Startseite: `.hero__dots`
-  sind 1023 px breit → Dots unerreichbar; (c) Touchziele: Burger 44×40,
-  Navigationslinks 25–35 px hoch, Typo-Umschalter 24×26 px (Soll 44×44);
-  (d) Impressum-Fließtext 10,5 px (Soll ≥12); (e) Breakpoints inkonsistent:
-  verwendet werden 480/500/600/740/800/850/900/901/980/1150/1199/1250 px,
-  `vars.css` definiert 1680/1280/980/740/480 (überwiegend ungenutzt).
-  Feasibility + Aufwand: siehe Chat-Analyse; empfohlene Matrix
-  1920/1440/1366 (Composition), 1024–1359 (Stack/Laptop), 768–1023 (Tablet),
-  ≤740 (Phone, Smoke 390/360).)
+  Smartphone-Breiten nutzbar machen. (Befund 12.12.2026 bei 392/960 px: (a) Projekt-
+  studien-Seiten kollabieren (.ps-text 3,5 px/73 px breit bei 392 px, cq-Layouts);
+  (b) Startseite .hero__dots 1023 px breit; (c) Touchziele <44 px; (d) Impressum-
+  Fließtext 10,5 px; (e) Breakpoints inkonsistent.) Umsetzung läuft im Worktree
+  „mobile-layout“ (siehe eigenes PLAN).
 
-- DEV-5 + B1.3 + A3.8) Referenzliste der KAB-Projekte, textbasiert:
-  tabellarisch UND chronologisch (Jahr, Ort, Titel, Auftraggeber), unter
-  "Werke" verlinkt und idealerweise als Download (PDF/Print) verfügbar.
-  (OFFEN: Platzierung — siehe Empfehlung im Chat; der Abschnitt
-  "Kunst am Bau – Referenzen" in bio.astro ist bereits die Liste.)
+- DEV-11) KAB-Referenzen: 9 Einträge ohne Detailseite — Detailansichten einpflegen
+  (Egbert-Grundschule Trier, Schulsporthalle Bad Bergzabern, Grundschule Essingen,
+  Bürgerhaus Arnach, VR-Bank Germersheim, Flughafenkapelle Bruck, Kirche St. Georg
+  Kirchmohr, Aussegnungshalle Frickingen, Universität Mainz). In bio.astro href: null.
 
-- DEV-12) Karte (Map): Werke geografisch aufarbeiten. Marker an den Orten der
-  Kunst-am-Bau-Projekte; Hover zeigt die Werk-Karteikarte wie in der
-  Werke-Übersicht, Klick öffnet die Detailseite. Startausschnitt
-  Rheinland-Pfalz/Deutschland.
-  (ANMERKUNG: kein Google Maps — Datenschutz. Vorschlag: Leaflet 2.x mit
-  OpenStreetMap-Tiles, lokal gebündelt, Karte erst nach Klick laden
-  (Click-to-consent), keine externen Requests im Grundzustand; Alternative:
-  self-hosted/statische Tiles. Koordinaten einmalig vorab geocodieren und im
-  Content/JSON ablegen — kein Client-Geocoding. Datenschutzerklärung um den
-  Tile-Anbieter ergänzen. Marker-Datenquelle: `location` der `kabp`/`kabs`-
-  Einträge.)
+- K-A9) Balla-Balla: das 2. Bild als Standbild verwenden.
 
-- DEV-13) Schrifttyp-Optimierung: erledigt (12.12.2026) — Libre-Franklin-Experiment
-  als A/B/C live umschaltbar (`?type=a|b|c` + Umschalter unten links,
-  auch im Production-Build). Die Auswahl der Variante ist eine reine
-  Entscheidung der Künstlerin, keine Implementierungsaufgabe mehr.
+- K-A15) Navigation: „Freie Arbeiten“ → „Werke“; Reiter „WERKE“ aufteilen in
+  „Kunst am Bau (profan, sakral)“ und „Werke (Glas, Malerei, Email)“.
+
+- K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
+  Metainformationsfeld (analog „Ort“).
+
+- K-A22) Aufbruch: „Arbeitsgemeinschaft mit Stefan Kindel“ ergänzen.
+
+- K-A23) Glut umbenennen in „Weg“ (Bürgerhaus Gusterath); korrigierter Text liegt
+  in der Korrektur-Datei vor (drei Stelen aus gefustem Glas …).
+
+- K-B1b) Sakral: Überschriften vergrößern.
+
+- K-B3.1) Himmelspforten: Blick in den Chorraum hervorheben; mitgelieferte Texte
+  (Dr. Markus Zink / Stadtkirche Groß-Gerau) abgleichen und einarbeiten.
+  (Jahr 2009 bereits gesetzt.)
+
+- K-B3.4) Lot: Paramente 2012; weitere Abbildungen im Ordner.
+
+- K-B3.6) Ernte: Kapelle und Aufbahrungsraum (linkes grünes Fenster besser in den
+  Rahmen setzen); Titel → „Lebensband“.
+
+- K-B3.7) Dornenkrone: als eigene Rubrik/Karteikarte separieren (zusammen mit den
+  Paramenten von Lot & Quell), Material „textil“.
+
+- K-B3.9) Durchbruch: Bildfolge tauschen — erst Foyer-Fensterabfolge, dann Kapelle
+  mit sitzender Person.
+
+- K-B3.12) Nimm: Titel ergänzen zu „Nimm zu dir“; Text ergänzen (Mt 1,20 …).
+
+- K-B3.13) Brückenglied: Textergänzung („Versöhnung kein sanfter Prozess …“).
+
+- K-B3.16) Schichtungen: Primärbild mit dem 2. Detailbild (Mitte der Detailzeile)
+  tauschen; Textinhalt beachten (JVA-Kapelle, Meistermann-Fenster).
+
+- K-B3.17) Gleiten: Primärbild = 2. Detailbild (rechts unten); Titel → „Panta Rhei“;
+  Textkorrektur (Schmelzglastechnik/Fusing) + Textinhalt Panta rhei beachten.
 
 =================================================
-OFFEN — WARTET AUF INPUT (Künstlerin-Text/Entscheidung)
+BLOCKIERT — wartet auf Künstlerin (Text/Bild/Entscheidung)
 =================================================
 
 - A1.6) Glut: Neuformulierung des Textes nötig.
 
-- A1.7) Impuls: Neuformulierung des Textes nötig. (client weiterhin t.b.d.;
-  nur 2 Bilder.)
+- A1.7) Impuls: Neuformulierung des Textes nötig. (client t.b.d.; nur 2 Bilder.)
+  Cross-ref K-A34.
 
-- B2.8) Quell: Neuformulierung des Textes nötig. (client weiterhin t.b.d.)
+- B2.8) Quell: Neuformulierung des Textes nötig. (client t.b.d.)
 
-- B2.12) Durchbruch: Neuformulierung des Textes nötig. (Fensterabfolge B2.12a
-  erledigt.)
+- B2.12) Durchbruch: Neuformulierung des Textes nötig. (Fensterabfolge B2.12a erledigt.)
 
-- B3.2) Lot (inkl. A2.12 Paramente): Neuformulierung des Textes nötig.
-  Der technische Teil ist unabhängig davon machbar: Blick in den
-  Gesamtkirchenraum + eigener Abschnitt "textile Gestaltung" mit allen
-  Paramenten-Entwürfen (lot/2–4.jpg vorhanden).
+- B3.2) Lot (inkl. A2.12 Paramente): Neuformulierung des Textes nötig. Der technische
+  Teil ist unabhängig machbar: Blick in den Gesamtkirchenraum + eigener Abschnitt
+  „textile Gestaltung“ mit den Paramenten-Entwürfen (lot/2–4.jpg vorhanden).
+  Cross-ref K-B3.7/K-B3.8.
 
 - A1.8) Atem: Neuformulierung von Titel und Beschreibung nötig. (client t.b.d.)
+  Cross-ref K-B3.10.
 
 - B2.3) Weihe: Neuformulierung des Textes nötig.
 
-- B2.4) Zeichen: Neuformulierung des Textes nötig.
+- B2.4) Zeichen: Neuformulierung des Textes nötig. Cross-ref K-B3.15.
 
-- B2.10) Brückenglied: Neuformulierung des Textes nötig.
+- B2.10) Brückenglied: Neuformulierung des Textes nötig. Cross-ref K-B3.13.
 
-=================================================
-KORREKTUREN HOMEPAGE — 15.12.2026 (Block A)
-Stand 29.12.2026: Metadaten-Eingriffe erledigt (Atem Jahr/client/Ort, Weite Jahr/client,
-Ernte client, Himmelspforten Jahr, Lot Jahr, Dschungel Jahr/client, Entwicklung client,
-Bubbles client - Projektstudien zusaetzlich in den .astro-Detailseiten hartcodiert).
-Rest offen: Atem-Titel/Text (Künstlerin), Weite-Foto, Lot client, Gleiten client+Jahr,
-Nimm client, Quell client, Impuls client.
-Quelle: "Korrekturen Homepage.docx" (Künstlerin); Block A = 15.12.2026, Block B = 17.12.2026.
-Status: offen = technisch erledigbar | wartet = braucht Künstlerin-Input (Text/Bild/Entscheidung).
-Reine ok-Punkte ohne Restaufgabe sind nicht übernommen (A21, A25–A28, A30, A31, A33, B3.5, B3.11).
--------------------------------------------------
+- K-A3) KABP-Übersicht: Karteikarten grau oder ganz ohne Rahmen (Design-Entscheidung).
 
-- K-A3) KABP-Übersicht: Karteikarten grau oder ganz ohne Rahmen (Rahmen zieht zu
-  viel Aufmerksamkeit auf den Text). | wartet (Design-Entscheidung)
+- K-A8) Neue Projektstudie ergänzen: Rheinwelle, Kirrweiler. (Bilder/Infos fehlen.)
 
-- K-A4) Ausstellungen: Struktur „Titel → Ausstellungstyp → Ort (Museum, Stadt)“;
-  Titel fett, danach ein Punkt. Beispiel: „Sinneswandeln II“ – APK im Kunsthaus
-  Frankenthal. | offen
+- K-A13) Sportler in Bewegung: Bild gegen „Standort 2“ auswechseln. (Bild/Stick.)
 
-- K-A5) Vita chronologisch alt → jung; zwei Zeilen ergänzen: „seit 1991:
-  Künstlerisch tätig mit Schwerpunkt Kunst am Bau“ und „seit 2023: Jurorin der
-  Berufsverbände BBK und Bündnis Kunsthandwerk Rheinland-Pfalz für Kunst am Bau“. | offen
-
-- K-A6) Projektstudien chronologisch ordnen. | offen
-
-- K-A7) „Störche und Frösche“ von Projektstudien zu den Kunst-am-Bau-Referenzen
-  verschieben. | offen
-
-- K-A8) Neue Projektstudie ergänzen: Rheinwelle, Kirrweiler. | wartet (Bilder/Infos)
-
-- K-A9) Balla-Balla: das 2. Bild als Standbild verwenden. | offen
-
-- K-A10) Bubbles: Auftraggeber VG Flammersfeld eintragen; Fotos sind verzerrt
-  (korrigieren). | offen
-
-- K-A11) Dschungel: Jahr 2024, Auftraggeber Stadt Mainz. | offen
-
-- K-A12) Entwicklung: Auftraggeber Stadt Würth a. Rhein. | offen
-
-- K-A13) Sportler in Bewegung: Bild gegen „Standort 2“ auswechseln. | wartet (Bild/Stick)
-
-- K-A14) Stadttor und Skydance entfernen (Arbeiten mit Stefan Kindel). | offen
-
-- K-A15) Navigation: „Freie Arbeiten“ → „Werke“; Reiter „WERKE“ aufteilen in
-  „Kunst am Bau (profan, sakral)“ und „Werke (Glas, Malerei, Email)“. | offen
-
-- K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
-  Metainformationsfeld (analog „Ort“). | offen
-
-- K-A20) Marathon: weitere Fotos ergänzen (Stick). | wartet (Bilder)
-
-- K-A22) Aufbruch: „Arbeitsgemeinschaft mit Stefan Kindel“ ergänzen. | offen
-
-- K-A23) Glut umbenennen in „Weg“ (Bürgerhaus Gusterath); korrigierter Text liegt in
-  der Korrektur-Datei vor (drei Stelen aus gefustem Glas …). | offen
+- K-A20) Marathon: weitere Fotos ergänzen (Stick).
 
 - K-A24) Christophorus: „Arbeitsgemeinschaft mit S. Kindel“ ergänzen + neues
-  Detailbild unten. | offen (Text) / Bild wartet
+  Detailbild unten. (Text liegt vor, Bild fehlt.)
 
 - K-A29) Regenwald: Gesamtansicht hinzufügen
-  (Lichtdecke_Kreuznach_Glaselemente_400x137_300dpi). | wartet (Bild)
+  (Lichtdecke_Kreuznach_Glaselemente_400x137_300dpi). (Bild.)
 
-- K-A32) Paragraph: weitere Fotos ergänzen; Textinhalt beachten (18 Fenster auf
-  drei Etagen, abstrahiertes Paragraphenzeichen …). | offen (Text) / Fotos wartet
+- K-A32) Paragraph: weitere Fotos ergänzen. (Fotos.) Zusätzlich technisch:
+  Textinhalt einarbeiten (18 Fenster auf drei Etagen, abstrahiertes Paragraphenzeichen).
 
-- K-A34) Impuls: umbenennen in „Tanz“ + neuer Text + weiteres Bild
-  (cross-ref A1.7). | Text offen / Bild wartet
+- K-A34) Impuls: Umbenennung in „Tanz“ + neuer Text + weiteres Bild. (Text
+  liegt vor, Bild fehlt. Cross-ref A1.7.)
 
-=================================================
-KORREKTUREN HOMEPAGE — 17.12.2026 (Block B)
--------------------------------------------------
-
-- K-B1b) Sakral: Überschriften vergrößern. | offen
-
-- K-B3.1) Himmelspforten: Jahr 2009; Blick in den Chorraum hervorheben;
-  mitgelieferte Texte (Dr. Markus Zink / Stadtkirche Groß-Gerau) abgleichen und
-  einarbeiten. | offen
-
-- K-B3.2) Himmelsband: Karteikarten-Preview muss ein bewusst gewählter, scharfer
-  Ausschnitt sein (aktuell unscharf); weitere Bilder im Ordner „homepage sakral“.
-  | offen (Crop) / Bilder wartet
+- K-B3.2) Himmelsband: weitere Bilder im Ordner „homepage sakral“. (Bilder.)
+  Zusätzlich technisch: Karteikarten-Preview als bewusst gewählter, scharfer Ausschnitt.
 
 - K-B3.3) Hertlingshausen „Maria“: Reihenfolge der Bilder evtl. ändern; mittlere
-  Bilder sauber zuschneiden; weitere Bilder im Ordner. | wartet (Bilder)
+  Bilder sauber zuschneiden; weitere Bilder im Ordner. (Bilder.)
 
-- K-B3.4) Lot: Jahr 2010, Paramente 2012; weitere Abbildungen im Ordner. | offen
+- K-B3.8) Lot/Paramente: Paramenten-Entwürfe als neue Detailbilder. (Entwürfe.)
+  Zusätzlich technisch: erstes Detailbild nach rechts, Material „Textil“, Satz
+  „Paramente setzen die Gestaltung der Glasfenster … fort“.
 
-- K-B3.6) Ernte: Auftraggeber „Evang. Kirche Hessen“; Kapelle und Aufbahrungsraum
-  (linkes grünes Fenster besser in den Rahmen setzen); Titel → „Lebensband“. | offen
+- K-B3.10) Atem: Titel und Text kommen von der Künstlerin. (Metadaten bereits
+  gesetzt: Auftraggeber Arbeiterwohlfahrt Bad Kreuznach, Jahr 2004, Ort Kapelle
+  Lotte-Lemke-Haus. Cross-ref A1.8.)
 
-- K-B3.7) Dornenkrone: als eigene Rubrik/Karteikarte separieren (zusammen mit den
-  Paramenten von Lot & Quell), Material „textil“. | offen
-
-- K-B3.8) Lot/Paramente: erstes Detailbild von links nach ganz rechts; Material
-  „Textil“; Satz „Paramente setzen die Gestaltung der Glasfenster … fort“ +
-  darunter die Paramenten-Entwürfe als neue Detailbilder. | offen (Satz) / Entwürfe wartet
-
-- K-B3.9) Durchbruch: Bildfolge tauschen — erst Foyer-Fensterabfolge, dann Kapelle
-  mit sitzender Person. | offen
-
-- K-B3.10) Atem: Titel und Text kommen von der Künstlerin (cross-ref A1.8);
-  Auftraggeber „Arbeiterwohlfahrt Bad Kreuznach“; Entstehungsjahr 2004; Ort
-  „Kapelle Lotte-Lemke-Haus, Bad Kreuznach“. | Metadaten offen / Text wartet
-
-- K-B3.12) Nimm: Titel ergänzen zu „Nimm zu dir“; Text ergänzen (Mt 1,20 …). | offen
-
-- K-B3.13) Brückenglied: Textergänzung („Versöhnung kein sanfter Prozess …“). | offen
-
-- K-B3.14) Weite: Entstehungsjahr 2002; Auftraggeber „Evang. Kirche Bodenseekreis“;
-  Werkangaben „Fusingglas, 5 Fenster je 50 × 180 cm“; anderes Foto vom fertigen
-  Raum (Stick). | Metadaten offen / Foto wartet
-
-- K-B3.15) Zeichen: Auftraggeber „Evang. Kirche Bodenseekreis“ ergänzen. | offen
-
-- K-B3.16) Schichtungen: Primärbild mit dem 2. Detailbild (Mitte der Detailzeile)
-  tauschen; Textinhalt beachten (JVA-Kapelle, Meistermann-Fenster). | offen
-
-- K-B3.17) Gleiten: Primärbild = 2. Detailbild (rechts unten); Titel → „Panta Rhei“;
-  Textkorrektur (Schmelzglastechnik/Fusing) + Textinhalt Panta rhei beachten. | offen
+- K-B3.14) Weite: anderes Foto vom fertigen Raum (Stick). (Metadaten bereits gesetzt:
+  Jahr 2002, Auftraggeber Evang. Kirche Bodenseekreis.)
 
 - K-KLÄR) Rückfrage an die Künstlerin: Der Bio-Referenz-Eintrag „Aussegnungshalle
   Frickingen (Bodenseekreis)“, 2003, hat keine Werkseite. Ist es ein eigenes Werk
   oder eine Verwechslung mit „Weite“ (Ostrach, 2002) bzw. „Zeichen“ (Bürgerhaus,
-  2003)? Beide liegen ebenfalls im Bodenseekreis. | wartet
+  2003)?
 
 =================================================
 HINWEISE
 =================================================
 
+- Jedes To-Do steht in genau EINEM Abschnitt (ABGEARBEITET | OFFEN | BLOCKIERT).
+- BLOCKIERT-Punkte nicht anfassen, bis Künstlerin-Input vorliegt.
 - B2.12a = B2.12 (Durchbruch) — technischer Teil erledigt; offen nur noch Text.
-- B3.2 (Lot) = Text + technischer Paramenten-Abschnitt — der technische Teil
-  ist unabhängig vom Text machbar.
-- Alle WARTET-Punkte: nicht anfassen, bis Künstlerin-Input vorliegt.
+- DEV-13: Variantenwahl A/B/C ist Künstlerin-Entscheidung, keine Implementierung.
