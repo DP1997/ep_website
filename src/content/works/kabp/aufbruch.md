@@ -1,7 +1,7 @@
 ---
 title: 'Aufbruch'
 location: 'IGS Maifeld, Polch'
-description: 'Figurinen aus geformten Stahlblechen, farbig emailliert, mit Schlagmetall belegt, 350 x 690cm'
+description: 'Figurinen aus geformten Stahlblechen, farbig emailliert, mit Schlagmetall belegt, 350 x 690cm (in Zusammenarbeit mit Stefan Kindel)'
 short: 'Wandgestaltung mit Email'
 date: "2021-2022"
 client: 'Verbandsgemeinde Mayen-Koblenz'

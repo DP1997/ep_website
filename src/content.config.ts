@@ -13,6 +13,9 @@ const works = defineCollection({
     client: z.string().optional(),
     image_layout: z.enum(['1-1', '1-2', '1-3', '1-3e', '1-4', '1-4w', '1-5']).optional(),
     image_dir: z.string(),
+    // Optionales Karten-Preview-Bild (bewusst gewaehlter Crop), Pfad relativ zu
+    // /src/assets, z.B. "himmelsband/preview.jpg".
+    preview: z.string().optional(),
     exclude_images: z.array(z.number().int()).optional(),
     gallery_reverse: z.boolean().optional(),
     gallery_swap: z.boolean().optional(),
@@ -88,6 +91,9 @@ const projektstudien = defineCollection({
     client: z.string().optional(),
     material: z.string().optional(),
     image_dir: z.string(),
+    // Optionales Karten-Preview-Bild (bewusst gewaehlter Crop), Pfad relativ zu
+    // /src/assets, z.B. "projektstudien/balla-balla/preview.jpg".
+    preview: z.string().optional(),
     images: z.array(z.string()).optional(),
   }),
 });

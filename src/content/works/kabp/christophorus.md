@@ -1,7 +1,7 @@
 ---
 title: 'Christophorus'
 location: 'Christophorus Grundschule, Mülheim-Kärlich'
-description: 'Fassadengestaltung mit Rockpanelplatten, graviert, emailliert, vergoldet, 1400 x 510cm'
+description: 'Fassadengestaltung mit Rockpanelplatten, graviert, emailliert, vergoldet, 1400 x 510cm (in Zusammenarbeit mit Stefan Kindel)'
 short: 'Fassadengestaltung mit Email'
 date: "2017"
 client: 'Verbandsgemeinde Weißenthurm'

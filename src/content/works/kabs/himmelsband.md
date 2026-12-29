@@ -8,6 +8,7 @@ sortOrder: 8900
 client: 'Bischoefliches Bauamt Mainz'
 image_layout: "1-3"
 image_dir: 'himmelsband'
+preview: 'himmelsband/preview.jpg'
 canonical: K1
 layout_mode: 'brow'
 copy_stacked: true

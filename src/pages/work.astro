@@ -19,7 +19,12 @@ const allImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
-function getHeroImage(dir: string) {
+function getHeroImage(dir: string, preview?: string) {
+  // Bewusst gewaehlter Karten-Ausschnitt hat Vorrang (Frontmatter `preview`).
+  if (preview) {
+    const pkey = Object.keys(allImages).find(k => k.endsWith(`/${preview}`));
+    if (pkey) return allImages[pkey].default;
+  }
   // Try direct file match first (e.g. 'freie_werke/bubbles-ii.jpg')
   let key = Object.keys(allImages).find(k => k.endsWith(`/${dir}`));
   if (key) return allImages[key].default;
@@ -246,9 +251,9 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
                   <div class="bio-art-grid" data-expand={subId}>
                     {showStoerche && (
                       <a href={`${BASE_URL}projektstudien/stoerche-froesche`} class="bio-art-card" data-tags="Kunst am Bau,Profan">
-                        {getHeroImage('projektstudien/stoerche-froesche') && (
+                        {getHeroImage('projektstudien/stoerche-froesche', stoerche.data.preview) && (
                           <div class="bio-art-card-image">
-                            <Image src={getHeroImage('projektstudien/stoerche-froesche')!} alt={stoerche.data.title} widths={[400]} sizes="280px" loading="lazy" />
+                            <Image src={getHeroImage('projektstudien/stoerche-froesche', stoerche.data.preview)!} alt={stoerche.data.title} widths={[400]} sizes="280px" loading="lazy" />
                           </div>
                         )}
                         <div class="bio-art-card-year">{stoerche.data.year}</div>
@@ -259,7 +264,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
                     {subWorks.map((item) => {
                       const slug = item.id.split('/').pop();
                       const category = item.id.split('/')[0];
-                      const heroImg = getHeroImage(item.data.image_dir);
+                      const heroImg = getHeroImage(item.data.image_dir, item.data.preview);
                       const allTags = [
                         ...item.data.tags.kategorie,
                         ...item.data.tags.kontext,
@@ -335,7 +340,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
             {worksByCategory[cat.id].map((item) => {
               const slug = item.id.split('/').pop();
               const category = item.id.split('/')[0];
-              const heroImg = getHeroImage(item.data.image_dir);
+              const heroImg = getHeroImage(item.data.image_dir, item.data.preview);
               const allTags = [
                 ...item.data.tags.kategorie,
                 ...item.data.tags.kontext,
@@ -372,7 +377,7 @@ const allWorksSorted = sortWorksWithVariants([...allWorks]);
       <div class="bio-art-grid">
         {projektstudienGrid.map((p) => {
           const slug = p.id.split('/').pop();
-          const heroImg = getHeroImage(`projektstudien/${slug}`);
+          const heroImg = getHeroImage(`projektstudien/${slug}`, p.data.preview);
           return (
             <a href={`${BASE_URL}projektstudien/${slug}`} class="bio-art-card">
               {heroImg && (
