@@ -49,7 +49,7 @@ KORREKTUREN HOMEPAGE (15./17.12.2026) — abgearbeitet 29.12.2026:
 - K-A17 „Maße“-Mojibake in FWLayout.astro gefixt
 - K-A19 K1/K2-Varianten konsolidiert: überall K1, Villa Fuss + Impuls = K2;
   50 Variantendateien archiviert; K1/K2-Kästchen aus den Werk-Karten entfernt;
-  glied → brueckenglied, himmelspforten → himmelspforte
+  glied → brueckenglied (himmelspforten bleibt Plural, s. 30.12.2026)
 - K-B1 Sakral-Reihenfolge (Künstlerin) via sortOrder umgesetzt
 - K-B2 „Version 1“: nur noch je eine Variante pro Werk; Kästchen entfernt
 - K-B3.4 Lot: Jahr 2010 gesetzt
@@ -117,8 +117,10 @@ UMBENENNUNGEN + METADATEN + TEXT (30.12.2026) — abgearbeitet:
   „Universitätsklinikum Mainz“. (Offen: weiteres Bild.)
 - K-B3.4 Lot: Jahr 2010 (bereits zuvor); Auftraggeber „Evangelische Kirche
   Schotten-Rainrod“ + Beschreibung „Fenstergestaltung (2010) und Paramente (2012)“.
-- K-B3.1 Himmelspforte: Beschreibung gesetzt (Drei Chorfenster, Überfang-/
-  Schmelzglas). (Offen: Chorraum-Bild + ergänzendes Zink-Zitat s. OFFEN.)
+- K-B3.1 Himmelspforten: Beschreibung gesetzt (Drei Chorfenster, Überfang-/
+  Schmelzglas); fehlender Zink-Block (PDF S.5, „Formal liegt die Aufmerksamkeit
+  … Lichtkreuz …“) als erster Zitatabsatz ergänzt. Titel/Datei/Slug/assets
+  auf Plural „Himmelspforten“ zurückgestellt.
 - Weite: Beschreibung „5 Fenster je ca. 50×180 cm“.
 - Arche Noah: Maß auf 25 × 2,40 m korrigiert (neuere HOMEPAGE.pdf).
 - K-B3.13 Brückenglied: Textergänzung (Nachkriegsgemeinde aus vielen Teilen
@@ -132,8 +134,8 @@ UMBENENNUNGEN + METADATEN + TEXT (30.12.2026) — abgearbeitet:
 - K-A22 Aufbruch / K-A24 Christophorus: „Arbeitsgemeinschaft mit Stefan Kindel“
   in Beschreibung vorhanden (verifiziert).
 - PDF-Abgleich (Referenzen/HOMEPAGE/Sakral): Detailtexte gesichtet; Website-
-  Texte sind wortgenau oder überarbeitet. Einzige inhaltliche Lücke: das
-  zusätzliche Zink-Zitat zu Himmelspforte (s. OFFEN).
+  Texte sind wortgenau oder überarbeitet (eine überarbeitete Fassung ist die
+  reichere). Keine inhaltliche Lücke mehr offen.
 
 =================================================
 OFFEN — technisch erledigbar (Entwickler)
@@ -157,11 +159,6 @@ OFFEN — technisch erledigbar (Entwickler)
   Metainformationsfeld (analog „Ort“).
 
 - K-B1b) Sakral: Überschriften vergrößern.
-
-- K-B3.1) Himmelspforten: Blick in den Chorraum hervorheben; das im PDF
-  zusätzliche Zink-Zitat (Stadtkirche Groß-Gerau, „Formal liegt die
-  Aufmerksamkeit ganz auf der Raumwahrnehmung … Lichtkreuz …“) fehlt noch
-  auf der Website und soll ergänzt werden. (Beschreibung + Jahr 2009 gesetzt.)
 
 - K-B3.6) Lebensband: linkes grünes Fenster besser in den Rahmen setzen.
   (Titel → „Lebensband“ bereits umgesetzt.)
