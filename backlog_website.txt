@@ -1,6 +1,6 @@
 GESAMT-BACKLOG
 ==============
-Stand: 29.12.2026 — verifiziert gegen Git-Historie, Code und Live-Site.
+Stand: 30.12.2026 — verifiziert gegen Git-Historie, Code und Live-Site.
 
 STRUKTUR: Drei disjunkte Abschnitte — jedes To-Do steht in genau EINEM:
   ABGEARBEITET = erledigt
@@ -102,6 +102,39 @@ Seiten & Features:
 - DEV-15 Impressum & Datenschutz: Typo/Größen auf Site-Baseline
 - K-A15 Navigation: `Kunst am Bau` (Profan, Sakral, Projektstudien) + `Werke` (Glas, Malerei); Übersicht auf `/kunst-am-bau` und `/werke` aufgeteilt (29.12.2026)
 
+UMBENENNUNGEN + METADATEN + TEXT (30.12.2026) — abgearbeitet:
+- Werk-Titel umbenannt (inkl. Slug/URL + image_dir/Asset-Ordner, alles titel-konform):
+  Gleiten → Panta Rhei, Nimm → Nimm zu dir, Ernte → Lebensband,
+  Glut → Weg, Impuls → Tanz.
+- K-B3.17 Panta Rhei: Titel + Text umgesetzt; Jahr 2003 + Maße (Glasfries
+  Andachtsraum, ca. 700×60 cm) ergänzt. (Offen: Primärbild = 2. Detailbild.)
+- K-B3.12 Nimm zu dir: Titel + Text umgesetzt; Auftraggeber
+  „Josefspflege Ludwigshafen-Mundenheim“ ergänzt.
+- K-B3.6 Lebensband: Titel umgesetzt; Compose-Seite „Lebensband/Dornenkrone“.
+  (Offen: linkes grünes Fenster besser in den Rahmen setzen.)
+- K-A23 Weg: Titel + Text (Korrektur-Fassung) umgesetzt.
+- K-A34/A1.7 Tanz: Titel + neuer Text umgesetzt; Auftraggeber
+  „Universitätsklinikum Mainz“. (Offen: weiteres Bild.)
+- K-B3.4 Lot: Jahr 2010 (bereits zuvor); Auftraggeber „Evangelische Kirche
+  Schotten-Rainrod“ + Beschreibung „Fenstergestaltung (2010) und Paramente (2012)“.
+- K-B3.1 Himmelspforte: Beschreibung gesetzt (Drei Chorfenster, Überfang-/
+  Schmelzglas). (Offen: Chorraum-Bild + ergänzendes Zink-Zitat s. OFFEN.)
+- Weite: Beschreibung „5 Fenster je ca. 50×180 cm“.
+- Arche Noah: Maß auf 25 × 2,40 m korrigiert (neuere HOMEPAGE.pdf).
+- K-B3.13 Brückenglied: Textergänzung (Nachkriegsgemeinde aus vielen Teilen
+  Deutschlands und Europas) umgesetzt.
+- K1/K2-Badge von den Werk-Detailseiten entfernt (WorkCopy.astro + CSS).
+- Abkürzungen/Klammern in Auftraggeber/Ort ausgeschrieben:
+  Bischoefl.→Bischöfliches, Evang./Ev.→Evangelische(r), VG→Verbandsgemeinde,
+  IGS→Integrierte Gesamtschule, JVA→Justizvollzugsanstalt,
+  LBB→Landesbetrieb Liegenschaft und Bau, a.R./i.d.P./a.M. ausgeschrieben;
+  Klammerzusätze (MZ), (Bodenseekreis) entfernt.
+- K-A22 Aufbruch / K-A24 Christophorus: „Arbeitsgemeinschaft mit Stefan Kindel“
+  in Beschreibung vorhanden (verifiziert).
+- PDF-Abgleich (Referenzen/HOMEPAGE/Sakral): Detailtexte gesichtet; Website-
+  Texte sind wortgenau oder überarbeitet. Einzige inhaltliche Lücke: das
+  zusätzliche Zink-Zitat zu Himmelspforte (s. OFFEN).
+
 =================================================
 OFFEN — technisch erledigbar (Entwickler)
 =================================================
@@ -123,21 +156,15 @@ OFFEN — technisch erledigbar (Entwickler)
 - K-A18) Maße bei allen KAB-Referenzen UND Projektstudien als eigenes
   Metainformationsfeld (analog „Ort“).
 
-- K-A22) Aufbruch: „Arbeitsgemeinschaft mit Stefan Kindel“ ergänzen.
-
-- K-A23) Glut umbenennen in „Weg“ (Bürgerhaus Gusterath); korrigierter Text liegt
-  in der Korrektur-Datei vor (drei Stelen aus gefustem Glas …).
-
 - K-B1b) Sakral: Überschriften vergrößern.
 
-- K-B3.1) Himmelspforten: Blick in den Chorraum hervorheben; mitgelieferte Texte
-  (Dr. Markus Zink / Stadtkirche Groß-Gerau) abgleichen und einarbeiten.
-  (Jahr 2009 bereits gesetzt.)
+- K-B3.1) Himmelspforten: Blick in den Chorraum hervorheben; das im PDF
+  zusätzliche Zink-Zitat (Stadtkirche Groß-Gerau, „Formal liegt die
+  Aufmerksamkeit ganz auf der Raumwahrnehmung … Lichtkreuz …“) fehlt noch
+  auf der Website und soll ergänzt werden. (Beschreibung + Jahr 2009 gesetzt.)
 
-- K-B3.4) Lot: Paramente 2012; weitere Abbildungen im Ordner.
-
-- K-B3.6) Ernte: Kapelle und Aufbahrungsraum (linkes grünes Fenster besser in den
-  Rahmen setzen); Titel → „Lebensband“.
+- K-B3.6) Lebensband: linkes grünes Fenster besser in den Rahmen setzen.
+  (Titel → „Lebensband“ bereits umgesetzt.)
 
 - K-B3.7) Dornenkrone: als eigene Rubrik/Karteikarte separieren (zusammen mit den
   Paramenten von Lot & Quell), Material „textil“.
@@ -145,24 +172,19 @@ OFFEN — technisch erledigbar (Entwickler)
 - K-B3.9) Durchbruch: Bildfolge tauschen — erst Foyer-Fensterabfolge, dann Kapelle
   mit sitzender Person.
 
-- K-B3.12) Nimm: Titel ergänzen zu „Nimm zu dir“; Text ergänzen (Mt 1,20 …).
-
-- K-B3.13) Brückenglied: Textergänzung („Versöhnung kein sanfter Prozess …“).
-
 - K-B3.16) Schichtungen: Primärbild mit dem 2. Detailbild (Mitte der Detailzeile)
   tauschen; Textinhalt beachten (JVA-Kapelle, Meistermann-Fenster).
 
-- K-B3.17) Gleiten: Primärbild = 2. Detailbild (rechts unten); Titel → „Panta Rhei“;
-  Textkorrektur (Schmelzglastechnik/Fusing) + Textinhalt Panta rhei beachten.
+- K-B3.17) Panta Rhei: Primärbild = 2. Detailbild (rechts unten).
+  (Titel, Text, Jahr 2003 + Maße bereits umgesetzt.)
+
 
 =================================================
 BLOCKIERT — wartet auf Künstlerin (Text/Bild/Entscheidung)
 =================================================
 
-- A1.6) Glut: Neuformulierung des Textes nötig.
-
-- A1.7) Impuls: Neuformulierung des Textes nötig. (client t.b.d.; nur 2 Bilder.)
-  Cross-ref K-A34.
+- A1.7) Tanz (ehem. Impuls): Titel + neuer Text umgesetzt; offen ist nur noch
+  das weitere Bild. Cross-ref K-A34.
 
 - B2.8) Quell: Neuformulierung des Textes nötig. (client t.b.d.)
 
@@ -179,8 +201,6 @@ BLOCKIERT — wartet auf Künstlerin (Text/Bild/Entscheidung)
 - B2.3) Weihe: Neuformulierung des Textes nötig.
 
 - B2.4) Zeichen: Neuformulierung des Textes nötig. Cross-ref K-B3.15.
-
-- B2.10) Brückenglied: Neuformulierung des Textes nötig. Cross-ref K-B3.13.
 
 - K-A3) KABP-Übersicht: Karteikarten grau oder ganz ohne Rahmen (Design-Entscheidung).
 
@@ -199,8 +219,8 @@ BLOCKIERT — wartet auf Künstlerin (Text/Bild/Entscheidung)
 - K-A32) Paragraph: weitere Fotos ergänzen. (Fotos.) Zusätzlich technisch:
   Textinhalt einarbeiten (18 Fenster auf drei Etagen, abstrahiertes Paragraphenzeichen).
 
-- K-A34) Impuls: Umbenennung in „Tanz“ + neuer Text + weiteres Bild. (Text
-  liegt vor, Bild fehlt. Cross-ref A1.7.)
+- K-A34) Tanz: Umbenennung in „Tanz“ + neuer Text umgesetzt; offen ist nur noch
+  das weitere Bild. Cross-ref A1.7.
 
 - K-B3.2) Himmelsband: weitere Bilder im Ordner „homepage sakral“. (Bilder.)
   Zusätzlich technisch: Karteikarten-Preview als bewusst gewählter, scharfer Ausschnitt.

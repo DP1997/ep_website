@@ -1,13 +1,13 @@
 ---
 title: 'Himmelspforte'
 location: 'Evangelische Stadtkirche, Groß-Gerau'
-description: 't.b.d.'
+description: 'Drei Chorfenster (Fenstertriptychon), Überfang- und Schmelzglas, geätzt, bemalt, Bleiverglasung'
 short: 'Fenstergestaltung'
 date: "2009"
 sortOrder: 9000
-client: 'Evang. Kirche Hessen-Nassau'
+client: 'Evangelische Kirche Hessen-Nassau'
 image_layout: "1-3e"
-image_dir: 'himmelspforten'
+image_dir: 'himmelspforte'
 lightbox_max: true
 canonical: K1
 layout_mode: 'brow'

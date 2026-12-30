@@ -5,7 +5,7 @@ description: 'Fenstergestaltung, Fusingglas, ca. 50 x 180cm'
 short: 'Fenstergestaltung'
 date: "2003"
 sortOrder: 7800
-client: 'Evang. Kirche Bodenseekreis'
+client: 'Evangelische Kirche Bodenseekreis'
 image_layout: "1-2"
 image_dir: 'zeichen'
 copy_stacked: true

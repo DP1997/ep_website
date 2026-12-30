@@ -5,7 +5,7 @@ description: 'Echtantik- und Strukturgläser, bemalt, geätzt, verbleit, 440 x 4
 short: 'Fenstergestaltung'
 date: "1992"
 sortOrder: 8400
-client: 'Bischoefl. Bauamt Mainz (MZ)'
+client: 'Bischöfliches Bauamt Mainz'
 image_layout: "1-4w"
 image_dir: 'durchbruch'
 exclude_images: [2, 3]

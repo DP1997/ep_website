@@ -1,7 +1,7 @@
 ---
 title: 'Arche Noah'
 location: 'Heilpädagogischer Kindergarten, Landstuhl'
-description: 'Wandgestaltung mit Malerei und plastischen Objekten aus Stahlemail, Glas und Industriegummi, 25 x 2.5m'
+description: 'Wandgestaltung mit Malerei und plastischen Objekten aus Stahlemail, Glas und Industriegummi, 25 x 2,40m'
 short: 'Wandmalerei mit Emailelementen'
 date: "1998"
 client: 'Diakonie Landstuhl'

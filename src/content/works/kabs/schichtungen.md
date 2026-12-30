@@ -1,6 +1,6 @@
 ---
 title: 'Schichtungen'
-location: 'Hauskapelle JVA, Wittlich'
+location: 'Hauskapelle Justizvollzugsanstalt, Wittlich'
 description: 'Sicherheitsglas, Echtantikgläser, geätzt,gesandstrahlt, laminiert, 8 Fenster je 120 x 450cm'
 short: 'Fenstergestaltung'
 date: "2008"

@@ -16,7 +16,7 @@ interface Props {
     meta_span?: number;
     hero_side?: boolean;
     villa?: boolean;
-    impuls?: boolean;
+    tanz?: boolean;
     stack_copy_stacked?: boolean;
     stack_copy_style?: string;
     stack_copy_swapped?: boolean;
@@ -24,8 +24,8 @@ interface Props {
     band_narrow_first?: boolean;
     band_reverse?: boolean;
     band_hero_first?: boolean;
-    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'stack4';
-    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'impulsB' | 'k3' | 'stack4';
+    dim_layout?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'tanzB' | 'k3' | 'stack4';
+    layout_mode?: 'kompakt' | 'stack' | 'reihen' | 'band' | 'heroleft' | 'threecol' | 'underhero' | 'mosaic4' | 'portraitgrid' | 'duo' | 'duorow' | 'brow' | 'duo-side' | 'quell' | 'browstack' | 'browstack-l' | 'brow2' | 'himmelB' | 'quad' | 'lotA' | 'tanzB' | 'k3' | 'stack4';
   };
   heroImg: ImageMetadata | null;
   gallery: { img: ImageMetadata; index: number; lb: number }[];
@@ -118,7 +118,7 @@ const firstArs = firstRow.map((g) => arOf(g.img));
 const firstSum = firstArs.reduce((a, b) => a + b, 0);
 // Ein einzelnes Detailbild liefert nur eine Spalte. Die Textzeile braucht
 // aber zwei (Meta | Text) - sonst kollabiert die Meta-Spalte auf 0 px und
-// Meta und Text ueberlappen (Glut, Impuls, Zeichen). Dort daher 1:2.
+// Meta und Text ueberlappen (Glut, Tanz, Zeichen). Dort daher 1:2.
 const colTemplate =
   firstArs.length === 1
     ? '1fr 2fr'
@@ -306,20 +306,20 @@ const villaTemplate = villaLayout
     : 'minmax(0, 1fr) minmax(0, 1fr)'
   : '';
 
-// --- Impuls: Width first ----------------------------------------------------
+// --- Tanz: Width first ----------------------------------------------------
 // Basis: 2x2 - Hero | Meta / Body | Detail. Das Hochformat sitzt rechts unten.
 // Dim: Hochformat gross links (wie Hero), rechts Meta + Text + Querformat
 // gestapelt. Andere Zeilen-/Spaltenzahl als die Basis.
-const impulsLayout =
-  frontmatter.impuls === true && heroImg !== null && gallery.length >= 1;
-const impulsPortrait = impulsLayout ? gallery[0] : null;
-const impulsPortraitAR = impulsPortrait ? arOf(impulsPortrait.img) : 1;
-const impulsBand = [
-  ...(impulsPortrait ? [impulsPortrait] : []),
+const tanzLayout =
+  frontmatter.tanz === true && heroImg !== null && gallery.length >= 1;
+const tanzPortrait = tanzLayout ? gallery[0] : null;
+const tanzPortraitAR = tanzPortrait ? arOf(tanzPortrait.img) : 1;
+const tanzBand = [
+  ...(tanzPortrait ? [tanzPortrait] : []),
   ...(heroImg ? [{ img: heroImg, index: 0, lb: heroLb }] : [])
 ];
-const impulsDimTemplate = '32% minmax(0, 1fr)';
-const impulsDimHeroHcqw = 32 / impulsPortraitAR;
+const tanzDimTemplate = '32% minmax(0, 1fr)';
+const tanzDimHeroHcqw = 32 / tanzPortraitAR;
 
 // --- Dim-Vergleichsvarianten -------------------------------------------------
 // 'kompakt': Hero | Copy in einer Zeile, Details in Zeilen darunter.
@@ -582,7 +582,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             widths={[400, 800, 1200]}
           />
         )}
-        <div class="wv-impuls-side" style="grid-column: 2;">
+        <div class="wv-tanz-side" style="grid-column: 2;">
           {threeOthers.map((g) => (
             <WorkFigure
               img={g.img}
@@ -745,11 +745,11 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     (() => {
       const c = Math.max(1, gallery.length);
       const heroSpan = Math.max(1, Math.ceil(c / 2));
-      const cropK3 = ['marathon','glut','christophorus'].includes(frontmatter.variant_of ?? '');
+      const cropK3 = ['marathon','weg','christophorus'].includes(frontmatter.variant_of ?? '');
       const copySpan = Math.max(0, c - heroSpan);
       const cols = gallery.length === 1 ? '2fr minmax(0, 1fr)' : rowTemplate(gallery);
       const k3H0Share: Record<string, number> = {
-        schichtungen: 58, maria: 63, brueckenglied: 62, ernte: 65,
+        schichtungen: 58, maria: 63, brueckenglied: 62, lebensband: 65,
         atem: 66, himmelspforte: 40, lot: 61, quell: 54
       };
       const tuneShare = k3H0Share[frontmatter.variant_of ?? ''] ?? null;
@@ -801,12 +801,12 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         </>
       );
     })()
-  ) : dimMode === 'impulsB' ? (
+  ) : dimMode === 'tanzB' ? (
     <>
       {heroImg && (
         <WorkFigure img={heroImg} alt={frontmatter.title} index={heroLb} figureClass="wc-hero" style={`width: min(100%, calc(100svh * ${duoHeroAR}));`} eager sizes="(min-width: 741px) 92vw, 94vw" widths={[800, 1200, 1600, 2000]} />
       )}
-      <div class="wv-impulsB">
+      <div class="wv-tanzB">
         {gallery[0] && (
           <WorkFigure img={gallery[0].img} alt={`${frontmatter.title} — Bild ${gallery[0].index}`} index={gallery[0].lb} sizes="(min-width: 741px) 45vw, 46vw" widths={[600, 900, 1200]} />
         )}
@@ -1249,15 +1249,15 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
         </div>
       ))}
     </>
-  ) : impulsLayout ? (
+  ) : tanzLayout ? (
     <>
       {dim ? (
-        <div class="wv-impuls" style={`grid-template-columns: ${impulsDimTemplate};`}>
-          {impulsPortrait && (
+        <div class="wv-tanz" style={`grid-template-columns: ${tanzDimTemplate};`}>
+          {tanzPortrait && (
             <WorkFigure
-              img={impulsPortrait.img}
-              alt={`${frontmatter.title} â€” Bild ${impulsPortrait.index}`}
-              index={impulsPortrait.lb}
+              img={tanzPortrait.img}
+              alt={`${frontmatter.title} â€” Bild ${tanzPortrait.index}`}
+              index={tanzPortrait.lb}
               figureClass="wc-hero"
               style="grid-column: 1; grid-row: 1;"
               eager
@@ -1269,8 +1269,8 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             frontmatter={frontmatter}
             dim={dim}
             variant="stacked"
-            copyClass="wc-copy--impuls-dim"
-            style={`grid-column: 2; grid-row: 1; height: min(${impulsDimHeroHcqw.toFixed(3)}cqw, 100svh); justify-content: space-between;`}
+            copyClass="wc-copy--tanz-dim"
+            style={`grid-column: 2; grid-row: 1; height: min(${tanzDimHeroHcqw.toFixed(3)}cqw, 100svh); justify-content: space-between;`}
           >
             <slot />
           </WorkCopy>
@@ -1286,12 +1286,12 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
           )}
         </div>
       ) : (
-        <div class="wv-impuls">
+        <div class="wv-tanz">
           <div
             class="wv-strip"
-            style={`grid-template-columns: ${rowTemplate(impulsBand)};`}
+            style={`grid-template-columns: ${rowTemplate(tanzBand)};`}
           >
-            {impulsBand.map((g) => (
+            {tanzBand.map((g) => (
               <WorkFigure
                 img={g.img}
                 alt={g.index === 0 ? frontmatter.title : `${frontmatter.title} â€” Bild ${g.index}`}
@@ -1307,7 +1307,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
             frontmatter={frontmatter}
             dim={dim}
             variant="split"
-            style={`grid-template-columns: ${rowTemplate(impulsBand)}; --meta-col: 1 / 2; --body-col: 2 / -1;`}
+            style={`grid-template-columns: ${rowTemplate(tanzBand)}; --meta-col: 1 / 2; --body-col: 2 / -1;`}
           >
             <slot />
           </WorkCopy>
@@ -1501,15 +1501,15 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     gap: var(--gap);
   }
 
-  /* Impuls: 2x2 (Basis) bzw. Hochformat links + rechte Stapelspalte (Dim). */
-  .wv-impuls {
+  /* Tanz: 2x2 (Basis) bzw. Hochformat links + rechte Stapelspalte (Dim). */
+  .wv-tanz {
     display: grid;
     column-gap: var(--gap);
     row-gap: var(--gap);
     align-items: stretch;
   }
 
-  .wv-impuls-side {
+  .wv-tanz-side {
     display: flex;
     flex-direction: column;
     gap: var(--gap);
@@ -1543,7 +1543,7 @@ const mosRow3 = (mosCol4 / (mosLand[1] ? arOf(mosLand[1].img) : 1)).toFixed(3);
     margin-top: auto;
   }
 
-  .wv-impulsB {
+  .wv-tanzB {
     display: grid;
     grid-template-columns: 45% minmax(0, 1fr);
     column-gap: var(--gap);

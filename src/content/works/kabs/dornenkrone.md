@@ -5,7 +5,7 @@ description: 'Textile Wandgestaltung mit Leinen, Leder, Seide und Stickerei, 340
 short: 'Textile Wandgestaltung'
 date: "2000"
 sortOrder: 1150
-client: 'Evang. Kirche Hessen-Nassau'
+client: 'Evangelische Kirche Hessen-Nassau'
 image_layout: "1-3"
 image_dir: 'dornenkrone'
 hidden: true

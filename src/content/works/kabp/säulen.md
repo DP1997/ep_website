@@ -1,6 +1,6 @@
 ---
 title: 'Säulen der Gesellschaft'
-location: 'Kreisverwaltung Südliche Weinstraße, Landau i.d.P.'
+location: 'Kreisverwaltung Südliche Weinstraße, Landau in der Pfalz'
 description: 'Vier Stelen aus Edelstahl, farbig gefasst, je 300 x 16cm'
 short: 'Edelstahl-Außenplastik'
 date: "2025"

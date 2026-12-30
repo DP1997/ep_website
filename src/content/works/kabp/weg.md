@@ -1,12 +1,12 @@
 ---
-title: 'Glut'
+title: 'Weg'
 location: 'Bürgerhaus, Gusterath'
 description: 'Stelen aus gefustem Glas, bemalt, geätzt, je 60 x 250 cm'
 short: 'Fenstergestaltung'
 date: "2019"
 client: 'Verbandsgemeinde Ruwer'
 image_layout: "1-1"
-image_dir: 'glut'
+image_dir: 'weg'
 copy_stacked: true
 canonical: K1
 layout_mode: 'brow'

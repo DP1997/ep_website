@@ -1,11 +1,11 @@
 ---
 title: 'Lot'
 location: 'Evangelische Kirche, Schotten-Rainrod'
-description: 't.b.d.'
+description: 'Fenstergestaltung (2010) und Paramente (2012)'
 short: 'Fenstergestaltung'
 date: "2010"
 sortOrder: 8700
-client: 't.b.d.'
+client: 'Evangelische Kirche Schotten-Rainrod'
 image_layout: "1-3"
 image_dir: 'lot'
 copy_stacked: true

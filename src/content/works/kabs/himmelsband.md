@@ -5,7 +5,7 @@ description: 'Fenstergestaltung mit Überfanggläsern, opak und opal, geätzt, b
 short: 'Fenstergestaltung'
 date: "2017"
 sortOrder: 8900
-client: 'Bischoefliches Bauamt Mainz'
+client: 'Bischöfliches Bauamt Mainz'
 image_layout: "1-3"
 image_dir: 'himmelsband'
 preview: 'himmelsband/preview.jpg'

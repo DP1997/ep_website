@@ -5,7 +5,7 @@ description: 'Chorfenster: Floatglas, bemalt, vorgespannt zu ESG, 98 x 350cm, Pa
 short: 'Apsisfenster und Chorschranke'
 date: "1996"
 sortOrder: 8600
-client: 'Bischoefl. Bauamt Mainz'
+client: 'Bischöfliches Bauamt Mainz'
 image_layout: "1-2"
 image_dir: 'schwelle'
 layout_mode: 'browstack'

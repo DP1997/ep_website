@@ -1,6 +1,6 @@
 ---
 title: 'Entwicklung'
-location: 'Kita zum Abtswald, Wörth/Rh.'
+location: 'Kita zum Abtswald, Wörth am Rhein'
 year: '2021'
 material: 'Emaillierte Stahlbleche, 9,50 x 2,50 m'
 image_dir: 'projektstudien/entwicklung'

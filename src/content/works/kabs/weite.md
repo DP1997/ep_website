@@ -1,11 +1,11 @@
 ---
 title: 'Weite'
-location: 'Aussegnungshalle, Ostrach (Bodenseekreis)'
-description: 'Fenstergestaltung, Fusingglas, ca. 50 x 180cm'
+location: 'Aussegnungshalle, Ostrach'
+description: 'Fenstergestaltung, Fusingglas, 5 Fenster je ca. 50 x 180cm'
 short: 'Fenstergestaltung'
 date: "2002"
 sortOrder: 7900
-client: 'Evang. Kirche Bodenseekreis'
+client: 'Evangelische Kirche Bodenseekreis'
 image_layout: "1-2"
 image_dir: 'weite'
 gallery_swap: true

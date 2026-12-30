@@ -1,6 +1,6 @@
 ---
 title: 'Aufbruch'
-location: 'IGS Maifeld, Polch'
+location: 'Integrierte Gesamtschule Maifeld, Polch'
 description: 'Figurinen aus geformten Stahlblechen, farbig emailliert, mit Schlagmetall belegt, 350 x 690cm (in Zusammenarbeit mit Stefan Kindel)'
 short: 'Wandgestaltung mit Email'
 date: "2021-2022"

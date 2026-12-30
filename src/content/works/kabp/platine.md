@@ -4,7 +4,7 @@ location: 'Fachhochschule für Elektrotechnik und Maschinenbau, Koblenz'
 description: 'Wandgestaltung aus Email auf Stahl, ca. 30 x 2.70m'
 short: 'Emailwandgestaltung im Foyer'
 date: "1999"
-client: 'Staatsbauamt/LBB-Niederlassung Koblenz'
+client: 'Staatsbauamt / Landesbetrieb Liegenschaft und Bau, Niederlassung Koblenz'
 image_layout: "1-3"
 image_dir: 'platine'
 copy_align: bottom

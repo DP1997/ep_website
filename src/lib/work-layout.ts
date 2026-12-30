@@ -6,7 +6,7 @@ import { getImage } from './work-images';
 // Kommentar; hier zentral, damit Einzelseite und Kombiseite dieselbe
 // Layout-/Fit-Entscheidung treffen.)
 const KEEP_LAYOUT = new Set([
-  'schichtungen', 'maria', 'nimm', 'quell', 'brueckenglied', 'ernte', 'atem', 'lot',
+  'schichtungen', 'maria', 'nimm-zu-dir', 'quell', 'brueckenglied', 'lebensband', 'atem', 'lot',
   'säulen', 'bademaxx', 'bildungsspirale', 'platine', 'regenwald',
   'paragraph'
 ]);
@@ -147,7 +147,7 @@ export function computeWorkMetrics({
   } else if (!keep && dimLayoutMode === 'reihen') {
     if (heroImg) fitAdd(heroAR, 1, 0);
     for (const ar of galleryAR) fitAdd(ar, 1, 0);
-  } else if (!keep && frontmatter.impuls === true && heroImg && gallery.length) {
+  } else if (!keep && frontmatter.tanz === true && heroImg && gallery.length) {
     const portraitAR = arOf(gallery[0].img);
     fitLimits.push(
       dim
